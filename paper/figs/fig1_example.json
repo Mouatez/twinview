@@ -1,0 +1,21 @@
+{
+ "script": "src/full/paper/fig1_data.py --example",
+ "views_run": "$WORK/runs/2026-12-05-2116-xv-views-f-srand",
+ "unit": {
+  "md5": "14945ada77eb969d70618ae53295c4f5",
+  "family": "gafgyt",
+  "isa": "ppc",
+  "part": "train",
+  "corpus": "paired"
+ },
+ "texts": {
+  "network": {
+   "unit": "14945ada77eb969d70618ae53295c4f5_087277769",
+   "text": "{\"endpoints\":{\"dst\":\"<ip> tcp/1738 pkts=195 no-answer public\",\"dst_net\":\"<net> tcp/1738 pkts=195\"},\"protocols\":{\"protocol\":\"tcp 1.00\",\"port\":\"tcp/1738 1.00\"}}"
+  },
+  "static": {
+   "unit": "edd6caa2efd73e3d643f05dec5da08ec6256461fcb93607a23c90e199b37132d",
+   "text": "{\"header\":{\"endian\":\"big\",\"class\":\"elf32\",\"type\":\"et_exec\",\"osabi\":\"elfosabi_linux\",\"flags\":\"0x0\",\"entry\":\"0x1074b0\"},\"strings\":{\"shell\":[\"wget http://`\",\"echo (\"],\"credential\":\"zlxx.\",\"xor_path\":\"/C)/\"},\"syscalls\":{\"sys\":[\"exit\",\"mmap\",\"write\"]},\"net_constants\":{\"const\":\"none\"},\"string_table\":{\"n\":\"many\",\"wordy\":\"256\",\"maxlen\":\"32\",\"len\":[\"<=4 512\",\"<=6 256\",\"<=8 64\",\"<=12 16\",\"<=16 4\",\"<=24 4\",\"<=32 2\"],\"cat\":[\"other many\",\"path 1\"]}}"
+  }
+ }
+}

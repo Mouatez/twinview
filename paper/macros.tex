@@ -1,0 +1,59 @@
+% Names and notation used in the whole paper.
+\newcommand{\sys}{\textsc{TwinView}\xspace}
+\newcommand{\Ds}{\textsf{D-ss}\xspace}
+\newcommand{\Dps}{\textsf{D-ps}\xspace}
+\newcommand{\Fss}{\textsf{F-ss}\xspace}
+\newcommand{\Fpp}{\textsf{F-pp}\xspace}
+\newcommand{\Fsp}{\textsf{F-sp}\xspace}
+\newcommand{\Fps}{\textsf{F-ps}\xspace}
+\newcommand{\Rsp}{\textsf{R}\,s$\rightarrow$p\xspace}
+\newcommand{\Rps}{\textsf{R}\,p$\rightarrow$s\xspace}
+\newcommand{\Srand}{\textsf{Random}\xspace}
+\newcommand{\Scamp}{\textsf{Campaign}\xspace}
+\newcommand{\Stime}{\textsf{Time}\xspace}
+\newcommand{\Sunk}{\textsf{VT-unknown}\xspace}
+\newcommand{\iotfw}{\textsf{Firmware}\xspace}
+\newcommand{\iotmal}{\textsf{StaticMal}\xspace}
+\newcommand{\msrc}{\textsf{SourceBuilt}\xspace}
+\newcommand{\mollvm}{\textsf{SourceOLLVM}\xspace}
+\newcommand{\iotobf}{\textsf{ObfSweep}\xspace}
+\newcommand{\obfO}{\textsf{ObfSweep-O}\xspace}
+\newcommand{\obfX}{\textsf{ObfSweep-X}\xspace}
+\newcommand{\upxpairs}{\textsf{UPXPairs}\xspace}
+\newcommand{\Lsp}{\mathcal{L}_{sp}}
+\newcommand{\Lss}{\mathcal{L}_{ss}}
+\newcommand{\Lpp}{\mathcal{L}_{pp}}
+\newcommand{\Lneg}{\mathcal{L}_{neg}}
+\newcommand{\Lfam}{\mathcal{L}_{fam}}
+\newcommand{\enc}{f_\theta}
+\newcommand{\sd}[2]{#1{\scriptsize$\pm$#2}}
+\newcommand{\RQ}[1]{\textbf{RQ#1}}
+\definecolor{cstat}{HTML}{257DE0}
+\definecolor{cnet}{HTML}{F47230}
+\definecolor{cben}{HTML}{8C8C8C}
+\definecolor{catk}{HTML}{EC4647}
+\definecolor{cdef}{HTML}{008A17}
+\definecolor{cink}{HTML}{191919}
+\definecolor{cgrey}{HTML}{666666}
+\definecolor{FAMg}{HTML}{257DE0}
+\definecolor{FAMm}{HTML}{F47230}
+\definecolor{FAMt}{HTML}{00B894}
+% Finding box at the end of each research question.
+\newtcolorbox{findingbox}{breakable,enhanced,colback=cstat!6,colframe=cstat!60,boxrule=0.5pt,arc=1pt,left=4pt,right=4pt,top=2pt,bottom=2pt,fontupper=\small}
+\newcommand{\finding}[2]{\begin{findingbox}\textbf{Finding #1.} #2\end{findingbox}}
+% Plain names of the attacks, defences and update strategies.
+\newcommand{\aTok}{\textsf{gradient tokens}\xspace}
+\newcommand{\aAdd}{\textsf{add benign}\xspace}
+\newcommand{\aPad}{\textsf{pad\,+\,add}\xspace}
+\newcommand{\aStrip}{\textsf{add\,+\,header\,+\,strip}\xspace}
+\newcommand{\aRand}{\textsf{random benign}\xspace}
+\newcommand{\aFlow}{\textsf{dummy flows}\xspace}
+\newcommand{\dMono}{\textsf{monotone}\xspace}
+\newcommand{\dGM}{\textsf{group-max}\xspace}
+\newcommand{\dCap}{\textsf{capped rendering}\xspace}
+\newcommand{\dInj}{\textsf{injection training}\xspace}
+
+% Public release (code, models, data).
+\newcommand{\codeurl}{\url{https://github.com/Mouatez/twinview}}
+\newcommand{\modelurl}{\url{https://huggingface.co/Mouatez/twinview-lora}}
+\newcommand{\dataurl}{\url{https://huggingface.co/datasets/Mouatez/twinview-iot-malware}}

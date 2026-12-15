@@ -1,0 +1,171 @@
+{
+ "_runs": [
+  "$WORK/runs/2026-12-08-1901-f5-agg-c/links/mollvm-srand/2026-12-05-2157-xv-f-srand-jv3-s0/score-obf",
+  "$WORK/runs/2026-12-08-1901-f5-agg-c/links/mollvm-srand/2026-12-05-2157-xv-f-srand-jv3-s1/score-obf",
+  "$WORK/runs/2026-12-08-1901-f5-agg-c/links/mollvm-srand/2026-12-05-2158-xv-f-srand-jv3-s2/score-obf",
+  "$WORK/runs/2026-12-08-1901-f5-agg-c/links/mollvm-srand/2026-12-05-2158-xv-f-srand-jv3-s3/score-obf",
+  "$WORK/runs/2026-12-08-1901-f5-agg-c/links/mollvm-srand/2026-12-05-2158-xv-f-srand-jv3-s4/score-obf"
+ ],
+ "mollvm|all": {
+  "cos_to_none_mean": {
+   "mean": 0.9844,
+   "sd": 0.0008,
+   "n": 5
+  },
+  "family_acc": {
+   "mean": 0.936,
+   "sd": 0.0121,
+   "n": 5
+  },
+  "n": {
+   "mean": 175.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "n_ref_pairs": {
+   "mean": 175.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "recall": {
+   "mean": 0.9874,
+   "sd": 0.0075,
+   "n": 5
+  }
+ },
+ "mollvm|bcf": {
+  "cos_to_none_mean": {
+   "mean": 0.9901,
+   "sd": 0.0007,
+   "n": 5
+  },
+  "family_acc": {
+   "mean": 0.9347,
+   "sd": 0.0099,
+   "n": 5
+  },
+  "n": {
+   "mean": 175.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "n_ref_pairs": {
+   "mean": 175.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "recall": {
+   "mean": 0.9874,
+   "sd": 0.0075,
+   "n": 5
+  }
+ },
+ "mollvm|fla": {
+  "cos_to_none_mean": {
+   "mean": 0.9931,
+   "sd": 0.0007,
+   "n": 5
+  },
+  "family_acc": {
+   "mean": 0.9293,
+   "sd": 0.0138,
+   "n": 5
+  },
+  "n": {
+   "mean": 175.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "n_ref_pairs": {
+   "mean": 175.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "recall": {
+   "mean": 0.9874,
+   "sd": 0.0075,
+   "n": 5
+  }
+ },
+ "mollvm|none": {
+  "cos_to_none_mean": {
+   "mean": null,
+   "sd": null,
+   "n": 0
+  },
+  "family_acc": {
+   "mean": 0.9344,
+   "sd": 0.0116,
+   "n": 5
+  },
+  "n": {
+   "mean": 870.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "n_ref_pairs": {
+   "mean": null,
+   "sd": null,
+   "n": 0
+  },
+  "recall": {
+   "mean": 0.9885,
+   "sd": 0.0058,
+   "n": 5
+  }
+ },
+ "mollvm|split": {
+  "cos_to_none_mean": {
+   "mean": 0.9931,
+   "sd": 0.0008,
+   "n": 5
+  },
+  "family_acc": {
+   "mean": 0.9333,
+   "sd": 0.0105,
+   "n": 5
+  },
+  "n": {
+   "mean": 175.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "n_ref_pairs": {
+   "mean": 175.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "recall": {
+   "mean": 0.9874,
+   "sd": 0.0075,
+   "n": 5
+  }
+ },
+ "mollvm|sub": {
+  "cos_to_none_mean": {
+   "mean": 0.999,
+   "sd": 0.0001,
+   "n": 5
+  },
+  "family_acc": {
+   "mean": 0.932,
+   "sd": 0.0119,
+   "n": 5
+  },
+  "n": {
+   "mean": 174.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "n_ref_pairs": {
+   "mean": 174.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "recall": {
+   "mean": 0.9874,
+   "sd": 0.0075,
+   "n": 5
+  }
+ }
+}

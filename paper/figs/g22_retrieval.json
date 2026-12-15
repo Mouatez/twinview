@@ -1,0 +1,218 @@
+{
+ "figure": "g22_retrieval",
+ "size_in": [
+  5.48,
+  2.3
+ ],
+ "git": "70b9942396726600153304b8b17ca1297669130e",
+ "work": "$WORK",
+ "generator": "src/full/paper/g22_*.py",
+ "shows": "(a, b) Recall@k per direction, TwinView vs CCA baselines and the frozen encoder, C2 string match (leak) at k = 1, 10; (c) rank of the true partner per ISA, both directions, TwinView 5 seeds pooled",
+ "sources": [
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/xeval-2/preds.jsonl.gz",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/xeval-2/preds.jsonl.gz",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/xeval-2/preds.jsonl.gz",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s3/xeval-2/preds.jsonl.gz",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s4/xeval-2/preds.jsonl.gz",
+  "$WORK/runs/2026-12-05-2222-bl-f-srand-cca-hc-s0/xeval/preds.jsonl.gz",
+  "$WORK/runs/2026-12-05-2300-bl-f-srand-cca-hc-s1/xeval/preds.jsonl.gz",
+  "$WORK/runs/2026-12-05-2352-bl-f-srand-cca-hc-s2/xeval/preds.jsonl.gz",
+  "$WORK/runs/2026-12-06-0041-bl-f-srand-cca-hc-s3/xeval/preds.jsonl.gz",
+  "$WORK/runs/2026-12-06-0106-bl-f-srand-cca-hc-s4/xeval/preds.jsonl.gz",
+  "$WORK/runs/2026-12-06-0437-xv-f-srand-x0-s0/xeval-2/preds.jsonl.gz",
+  "$WORK/runs/2026-12-06-1554-bl-f-srand-cca-frozen-s0/xeval/preds.jsonl.gz",
+  "$WORK/runs/2026-12-06-1554-bl-f-srand-cca-frozen-s2/xeval/preds.jsonl.gz",
+  "$WORK/runs/2026-12-06-1555-bl-f-srand-cca-frozen-s1/xeval/preds.jsonl.gz",
+  "$WORK/runs/2026-12-06-1555-bl-f-srand-cca-frozen-s3/xeval/preds.jsonl.gz",
+  "$WORK/runs/2026-12-06-1556-bl-f-srand-cca-frozen-s4/xeval/preds.jsonl.gz"
+ ],
+ "seeds": {
+  "TwinView": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "frozen encoder": [
+   0
+  ]
+ },
+ "values": {
+  "a": {
+   "TwinView": {
+    "R@1": 0.114245,
+    "R@10": 0.472518,
+    "R@50": 0.796547
+   },
+   "frozen encoder + CCA": {
+    "R@1": 0.115108,
+    "R@10": 0.425899,
+    "R@50": 0.733813
+   },
+   "hand-made features + CCA": {
+    "R@1": 0.089209,
+    "R@10": 0.378417,
+    "R@50": 0.706475
+   },
+   "frozen encoder, no CCA": {
+    "R@1": 0.007194,
+    "R@10": 0.084892,
+    "R@50": 0.328058
+   },
+   "C2 string match (leak)": {
+    "R@1": 0.5799,
+    "R@10": 0.8878
+   }
+  },
+  "b": {
+   "TwinView": {
+    "R@1": 0.136195,
+    "R@10": 0.544778,
+    "R@50": 0.812017
+   },
+   "frozen encoder + CCA": {
+    "R@1": 0.141631,
+    "R@10": 0.476395,
+    "R@50": 0.748212
+   },
+   "hand-made features + CCA": {
+    "R@1": 0.120172,
+    "R@10": 0.400572,
+    "R@50": 0.72103
+   },
+   "frozen encoder, no CCA": {
+    "R@1": 0.007153,
+    "R@10": 0.081545,
+    "R@50": 0.343348
+   },
+   "C2 string match (leak)": {
+    "R@1": 0.5193,
+    "R@10": 0.7911
+   }
+  },
+  "c": {
+   "mips": {
+    "s2p": {
+     "median_rank": 16.0,
+     "q1": 4.5,
+     "q3": 64.875,
+     "n_queries_pooled": 2130,
+     "MRR": 0.191237
+    },
+    "p2s": {
+     "median_rank": 13.0,
+     "q1": 4.0,
+     "q3": 55.875,
+     "n_queries_pooled": 2130,
+     "MRR": 0.218106
+    },
+    "gallery_per_seed_s2p_p2s": [
+     426,
+     426
+    ]
+   },
+   "arm": {
+    "s2p": {
+     "median_rank": 7.0,
+     "q1": 2.0,
+     "q3": 30.0,
+     "n_queries_pooled": 570,
+     "MRR": 0.27554
+    },
+    "p2s": {
+     "median_rank": 7.0,
+     "q1": 2.0,
+     "q3": 27.375,
+     "n_queries_pooled": 570,
+     "MRR": 0.287996
+    },
+    "gallery_per_seed_s2p_p2s": [
+     114,
+     114
+    ]
+   },
+   "x86": {
+    "s2p": {
+     "median_rank": 3.5,
+     "q1": 1.5,
+     "q3": 20.375,
+     "n_queries_pooled": 350,
+     "MRR": 0.40802
+    },
+    "p2s": {
+     "median_rank": 2.5,
+     "q1": 1.0,
+     "q3": 7.5,
+     "n_queries_pooled": 360,
+     "MRR": 0.485091
+    },
+    "gallery_per_seed_s2p_p2s": [
+     72,
+     70
+    ]
+   },
+   "x86_64": {
+    "s2p": {
+     "median_rank": 3.0,
+     "q1": 1.5,
+     "q3": 10.5,
+     "n_queries_pooled": 235,
+     "MRR": 0.417044
+    },
+    "p2s": {
+     "median_rank": 3.0,
+     "q1": 1.5,
+     "q3": 9.0,
+     "n_queries_pooled": 240,
+     "MRR": 0.431849
+    },
+    "gallery_per_seed_s2p_p2s": [
+     48,
+     47
+    ]
+   },
+   "mipsel": {
+    "s2p": {
+     "median_rank": 9.0,
+     "q1": 4.0,
+     "q3": 24.0,
+     "n_queries_pooled": 150,
+     "MRR": 0.241629
+    },
+    "p2s": {
+     "median_rank": 10.5,
+     "q1": 4.25,
+     "q3": 18.25,
+     "n_queries_pooled": 155,
+     "MRR": 0.212966
+    },
+    "gallery_per_seed_s2p_p2s": [
+     31,
+     30
+    ]
+   },
+   "ppc": {
+    "s2p": {
+     "median_rank": 1.5,
+     "q1": 1.0,
+     "q3": 3.0,
+     "n_queries_pooled": 40,
+     "MRR": 0.67875
+    },
+    "p2s": {
+     "median_rank": 1.0,
+     "q1": 1.0,
+     "q3": 2.0,
+     "n_queries_pooled": 40,
+     "MRR": 0.766667
+    },
+    "gallery_per_seed_s2p_p2s": [
+     8,
+     8
+    ]
+   }
+  }
+ },
+ "note": "legend numbers = runs; (a, b) band = min-max over runs; (c) box = IQR, line = median, whiskers = 5-95 %; ISA label: gallery size per seed s\u2192p / p\u2192s"
+}

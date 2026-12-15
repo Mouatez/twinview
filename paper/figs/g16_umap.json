@@ -1,0 +1,103 @@
+{
+ "figure": "g16_umap",
+ "size_in": [
+  5.48,
+  3.85
+ ],
+ "git": "0a75b47594b3bf227283af58cb33fdcb212385ad",
+ "work": "$WORK",
+ "generator": "src/full/paper/g16_*.py",
+ "shows": "UMAP of hand-made, frozen-encoder and TwinView spaces, static and network view, random-split test, seed-0 run",
+ "sources": [
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/cluster-2/umap_*_{static,network}.npy",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/cluster-2/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/units.jsonl",
+  "runs/*-bl-f-srand-cca-hc-s0/emb_net.npy (panel d)"
+ ],
+ "seed": 0,
+ "values": {
+  "static/handcrafted": {
+   "silhouette_cos_family": 0.024795,
+   "knn1_acc_family": 0.979231,
+   "n_family": 3900,
+   "n_points": 7564,
+   "counts": {
+    "mirai": 2799,
+    "gafgyt": 1083,
+    "none": 641,
+    "benign": 3000,
+    "other": 23,
+    "tsunami": 18
+   }
+  },
+  "static/frozen": {
+   "silhouette_cos_family": -0.157,
+   "knn1_acc_family": 0.980769,
+   "n_family": 3900,
+   "n_points": 7564,
+   "counts": {
+    "mirai": 2799,
+    "gafgyt": 1083,
+    "none": 641,
+    "benign": 3000,
+    "other": 23,
+    "tsunami": 18
+   }
+  },
+  "static/ours": {
+   "silhouette_cos_family": 0.356528,
+   "knn1_acc_family": 0.984103,
+   "n_family": 3900,
+   "n_points": 7564,
+   "counts": {
+    "mirai": 2799,
+    "gafgyt": 1083,
+    "none": 641,
+    "benign": 3000,
+    "other": 23,
+    "tsunami": 18
+   }
+  },
+  "network/handcrafted": {
+   "silhouette_cos_family": 0.061701,
+   "knn1_acc_family": 0.966102,
+   "n_family": 590,
+   "n_points": 699,
+   "counts": {
+    "mirai": 68,
+    "gafgyt": 511,
+    "none": 102,
+    "other": 7,
+    "tsunami": 11
+   },
+   "note": "*2026-12-05-2222-bl-f-srand-cca-hc-s0, scores computed here"
+  },
+  "network/frozen": {
+   "silhouette_cos_family": 0.197515,
+   "knn1_acc_family": 0.957627,
+   "n_family": 590,
+   "n_points": 699,
+   "counts": {
+    "mirai": 68,
+    "gafgyt": 511,
+    "none": 102,
+    "other": 7,
+    "tsunami": 11
+   }
+  },
+  "network/ours": {
+   "silhouette_cos_family": 0.370643,
+   "knn1_acc_family": 0.974576,
+   "n_family": 590,
+   "n_points": 699,
+   "counts": {
+    "mirai": 68,
+    "gafgyt": 511,
+    "none": 102,
+    "other": 7,
+    "tsunami": 11
+   }
+  }
+ },
+ "note": "iotfw benign drawn underneath in light grey; other/none in dark grey"
+}

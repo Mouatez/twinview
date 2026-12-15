@@ -1,0 +1,63 @@
+{
+ "figure": "g10_alluvial",
+ "size_in": [
+  5.48,
+  2.5
+ ],
+ "git": "0a75b47594b3bf227283af58cb33fdcb212385ad",
+ "work": "$WORK",
+ "generator": "src/full/paper/g10_*.py",
+ "shows": "F-ps fam3 flow: true family of the static test unit -> family predicted by the pcap-fit head",
+ "model": "cproto",
+ "sources": [
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/xeval-2/preds.jsonl.gz",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/xeval-2/preds.jsonl.gz",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/xeval-2/preds.jsonl.gz",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s3/xeval-2/preds.jsonl.gz",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s4/xeval-2/preds.jsonl.gz"
+ ],
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "values": {
+  "all": {
+   "mean_count_per_seed": {
+    "gafgyt->gafgyt": 1033.4,
+    "gafgyt->mirai": 46.0,
+    "gafgyt->tsunami": 3.6,
+    "mirai->gafgyt": 275.4,
+    "mirai->mirai": 2519.6,
+    "mirai->tsunami": 4.0,
+    "tsunami->tsunami": 18.0
+   },
+   "recall_per_family": {
+    "gafgyt": 0.954201,
+    "mirai": 0.900179,
+    "tsunami": 1.0
+   },
+   "mirai_as_gafgyt_share": 0.098392
+  },
+  "paired": {
+   "mean_count_per_seed": {
+    "gafgyt->gafgyt": 777.6,
+    "gafgyt->mirai": 0.4,
+    "gafgyt->tsunami": 2.0,
+    "mirai->gafgyt": 144.4,
+    "mirai->mirai": 141.0,
+    "mirai->tsunami": 3.6,
+    "tsunami->tsunami": 12.0
+   },
+   "recall_per_family": {
+    "gafgyt": 0.996923,
+    "mirai": 0.487889,
+    "tsunami": 1.0
+   },
+   "mirai_as_gafgyt_share": 0.499654
+  }
+ },
+ "note": "band width = mean count per seed (rounded); val-chosen model"
+}

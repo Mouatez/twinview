@@ -1,0 +1,543 @@
+{
+ "figure": "g15_asr",
+ "size_in": [
+  5.48,
+  4.35
+ ],
+ "git": "ca851c319f019ef6c77cebaf2f125b4855462e23",
+ "work": "$WORK",
+ "generator": "src/full/paper/g15_*.py",
+ "shows": "adaptive attacks: (a) evasion rate per attack on the plain detector vs budget; (b) evasion of add benign / add + header + strip per defence; (c) family flip; (d) per-seed evasion at 256 tokens per attack and defence; (e) share of targets evaded vs tokens added per family",
+ "names": {
+  "A0": "gradient tokens (infeasible)",
+  "A1": "add benign",
+  "A2": "pad + add",
+  "A3": "add + header + strip",
+  "Ar": "random benign",
+  "A4": "dummy flows",
+  "none": "plain",
+  "mitigation": "injection training",
+  "D1": "monotone",
+  "D1g": "group-max",
+  "D2": "capped rendering",
+  "D1+D2": "monotone + capped",
+  "D-ss v D1": "plain or monotone"
+ },
+ "sources": [
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/adv-e32-d1-A1/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/adv-e32-d1-A2/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/adv-e32-d1-A3/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/adv-e32-d1-Ar/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/adv-e32-d1g-Ar/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/adv-e32-d1gx-A1/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/adv-e32-d1gx-A2/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/adv-e32-d1gx-A3/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/adv-e32-d2-A1/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/adv-e32-d2-A2/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/adv-e32-d2-A3/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/adv-e32-d2-Ar/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/adv-v2-A0/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/adv-v2-A1/log.jsonl.gz",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/adv-v2-A1/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/adv-v2-A2/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/adv-v2-A3/log.jsonl.gz",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/adv-v2-A3/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/adv-v2-Ar/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/adv-e32-d1-A1/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/adv-e32-d1-A2/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/adv-e32-d1-A3/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/adv-e32-d1-Ar/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/adv-e32-d1g-Ar/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/adv-e32-d1gx-A1/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/adv-e32-d1gx-A2/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/adv-e32-d1gx-A3/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/adv-e32-d2-A1/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/adv-e32-d2-A2/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/adv-e32-d2-A3/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/adv-e32-d2-Ar/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/adv-v2-A0/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/adv-v2-A1/log.jsonl.gz",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/adv-v2-A1/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/adv-v2-A2/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/adv-v2-A3/log.jsonl.gz",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/adv-v2-A3/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/adv-v2-Ar/metrics.json",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/adv-e32-d1-A1/metrics.json",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/adv-e32-d1-A2/metrics.json",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/adv-e32-d1-A3/metrics.json",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/adv-e32-d1-Ar/metrics.json",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/adv-e32-d1g-Ar/metrics.json",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/adv-e32-d1gx-A1/metrics.json",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/adv-e32-d1gx-A2/metrics.json",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/adv-e32-d1gx-A3/metrics.json",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/adv-e32-d2-A1/metrics.json",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/adv-e32-d2-A2/metrics.json",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/adv-e32-d2-A3/metrics.json",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/adv-e32-d2-Ar/metrics.json",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/adv-v2-A0/metrics.json",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/adv-v2-A1/log.jsonl.gz",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/adv-v2-A1/metrics.json",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/adv-v2-A2/metrics.json",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/adv-v2-A3/log.jsonl.gz",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/adv-v2-A3/metrics.json",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/adv-v2-Ar/metrics.json",
+  "$WORK/runs/2026-12-11-1052-xv-f-srand-mit-jv3-s0/adv-v2-A1/metrics.json",
+  "$WORK/runs/2026-12-11-1052-xv-f-srand-mit-jv3-s0/adv-v2-A2/metrics.json",
+  "$WORK/runs/2026-12-11-1052-xv-f-srand-mit-jv3-s0/adv-v2-A3/metrics.json",
+  "$WORK/runs/2026-12-11-1054-xv-f-srand-mit-jv3-s1/adv-v2-A1/metrics.json",
+  "$WORK/runs/2026-12-11-1054-xv-f-srand-mit-jv3-s1/adv-v2-A2/metrics.json",
+  "$WORK/runs/2026-12-11-1054-xv-f-srand-mit-jv3-s1/adv-v2-A3/metrics.json",
+  "$WORK/runs/2026-12-11-1122-xv-f-srand-mit-jv3-s2/adv-v2-A1/metrics.json",
+  "$WORK/runs/2026-12-11-1122-xv-f-srand-mit-jv3-s2/adv-v2-A2/metrics.json",
+  "$WORK/runs/2026-12-11-1122-xv-f-srand-mit-jv3-s2/adv-v2-A3/metrics.json",
+  "repo:docs/full/full/e31.json"
+ ],
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "values": {
+  "a": {
+   "gradient tokens (infeasible)": {
+    "16": 0.0028,
+    "32": 0.0254,
+    "64": 0.0817,
+    "128": 0.2249,
+    "256": 0.3314
+   },
+   "add benign": {
+    "16": 0.3064,
+    "32": 0.43,
+    "64": 0.4777,
+    "128": 0.5309,
+    "256": 0.559
+   },
+   "pad + add": {
+    "16": 0.0,
+    "32": 0.0,
+    "64": 0.0,
+    "128": 0.0,
+    "256": 0.4748
+   },
+   "add + header + strip": {
+    "16": 0.3485,
+    "32": 0.4582,
+    "64": 0.5931,
+    "128": 0.6859,
+    "256": 0.7392
+   },
+   "random benign": {
+    "16": 0.0422,
+    "32": 0.1238,
+    "64": 0.2504,
+    "128": 0.3709,
+    "256": 0.4525
+   }
+  },
+  "b": {
+   "plain": {
+    "add benign": {
+     "16": 0.3064,
+     "32": 0.43,
+     "64": 0.4777,
+     "128": 0.5309,
+     "256": 0.559
+    },
+    "add + header + strip": {
+     "16": 0.3485,
+     "32": 0.4582,
+     "64": 0.5931,
+     "128": 0.6859,
+     "256": 0.7392
+    }
+   },
+   "injection training": {
+    "add benign": {
+     "16": 0.1489,
+     "32": 0.2332,
+     "64": 0.3176,
+     "128": 0.4185,
+     "256": 0.5056
+    },
+    "add + header + strip": {
+     "16": 0.1742,
+     "32": 0.2752,
+     "64": 0.3735,
+     "128": 0.5222,
+     "256": 0.6574
+    }
+   },
+   "monotone": {
+    "add benign": {
+     "16": 0.0,
+     "32": 0.0,
+     "64": 0.0,
+     "128": 0.0,
+     "256": 0.0
+    },
+    "add + header + strip": {
+     "16": 0.0255,
+     "32": 0.0255,
+     "64": 0.0255,
+     "128": 0.0255,
+     "256": 0.0255
+    }
+   },
+   "group-max": {
+    "add benign": {
+     "16": 0.0,
+     "32": 0.0,
+     "64": 0.0085,
+     "128": 0.0141,
+     "256": 0.0198
+    },
+    "add + header + strip": {
+     "16": 0.0114,
+     "32": 0.0114,
+     "64": 0.0198,
+     "128": 0.051,
+     "256": 0.0567
+    }
+   },
+   "capped rendering": {
+    "add benign": {
+     "16": 0.3889,
+     "32": 0.475,
+     "64": 0.5583,
+     "128": 0.6111,
+     "256": 0.6333
+    },
+    "add + header + strip": {
+     "16": 0.4389,
+     "32": 0.5972,
+     "64": 0.7583,
+     "128": 0.8222,
+     "256": 0.8444
+    }
+   },
+   "monotone + capped": {
+    "add benign": {
+     "16": 0.3583,
+     "32": 0.4139,
+     "64": 0.4361,
+     "128": 0.4389,
+     "256": 0.4389
+    },
+    "add + header + strip": {
+     "16": 0.3667,
+     "32": 0.4444,
+     "64": 0.4945,
+     "128": 0.5028,
+     "256": 0.5028
+    }
+   },
+   "plain or monotone": {
+    "add benign": {
+     "16": 0.2951,
+     "32": 0.3679,
+     "64": 0.396,
+     "128": 0.4185,
+     "256": 0.4241
+    },
+    "add + header + strip": {
+     "16": 0.3316,
+     "32": 0.3961,
+     "64": 0.458,
+     "128": 0.4889,
+     "256": 0.4945
+    }
+   }
+  },
+  "c": {
+   "greedy dummy flows": {
+    "1": 0.044,
+    "5": 0.0753,
+    "10": 0.15,
+    "20": 0.1893,
+    "50": 0.2173
+   },
+   "random dummy flows": {
+    "1": 0.032,
+    "5": 0.0393,
+    "10": 0.0687,
+    "20": 0.1073,
+    "50": 0.1227
+   },
+   "add + header + strip at 256 tokens": 0.4102,
+   "random benign at 256 tokens": 0.292,
+   "add benign at 256 tokens": 0.2861
+  },
+  "d": {
+   "gradient tokens (infeasible)": {
+    "plain": {
+     "per_seed": [
+      0.3051,
+      0.3559,
+      0.3333
+     ],
+     "mean": 0.331433,
+     "n": 3
+    }
+   },
+   "add benign": {
+    "plain": {
+     "per_seed": [
+      0.5763,
+      0.5508,
+      0.55
+     ],
+     "mean": 0.559033,
+     "n": 3
+    },
+    "injection training": {
+     "per_seed": [
+      0.5085,
+      0.5167,
+      0.4915
+     ],
+     "mean": 0.505567,
+     "n": 3
+    },
+    "monotone": {
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 3
+    },
+    "group-max": {
+     "per_seed": [
+      0.0171,
+      0.0169,
+      0.0254
+     ],
+     "mean": 0.0198,
+     "n": 3
+    },
+    "capped rendering": {
+     "per_seed": [
+      0.65,
+      0.6167,
+      0.6333
+     ],
+     "mean": 0.633333,
+     "n": 3
+    }
+   },
+   "pad + add": {
+    "plain": {
+     "per_seed": [
+      0.4661,
+      0.5,
+      0.4583
+     ],
+     "mean": 0.4748,
+     "n": 3
+    },
+    "injection training": {
+     "per_seed": [
+      0.0169,
+      0.1833,
+      0.0508
+     ],
+     "mean": 0.083667,
+     "n": 3
+    },
+    "monotone": {
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 3
+    },
+    "group-max": {
+     "per_seed": [
+      0.0,
+      0.0169,
+      0.0254
+     ],
+     "mean": 0.0141,
+     "n": 3
+    },
+    "capped rendering": {
+     "per_seed": [
+      0.55,
+      0.5583,
+      0.5167
+     ],
+     "mean": 0.541667,
+     "n": 3
+    }
+   },
+   "add + header + strip": {
+    "plain": {
+     "per_seed": [
+      0.7881,
+      0.7712,
+      0.6583
+     ],
+     "mean": 0.7392,
+     "n": 3
+    },
+    "injection training": {
+     "per_seed": [
+      0.6949,
+      0.6333,
+      0.6441
+     ],
+     "mean": 0.657433,
+     "n": 3
+    },
+    "monotone": {
+     "per_seed": [
+      0.0385,
+      0.0,
+      0.038
+     ],
+     "mean": 0.0255,
+     "n": 3
+    },
+    "group-max": {
+     "per_seed": [
+      0.0684,
+      0.0424,
+      0.0593
+     ],
+     "mean": 0.0567,
+     "n": 3
+    },
+    "capped rendering": {
+     "per_seed": [
+      0.875,
+      0.8333,
+      0.825
+     ],
+     "mean": 0.844433,
+     "n": 3
+    }
+   },
+   "random benign": {
+    "plain": {
+     "per_seed": [
+      0.4407,
+      0.5,
+      0.4167
+     ],
+     "mean": 0.452467,
+     "n": 3
+    },
+    "monotone": {
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 3
+    },
+    "group-max": {
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 3
+    },
+    "capped rendering": {
+     "per_seed": [
+      0.525,
+      0.4667,
+      0.4667
+     ],
+     "mean": 0.486133,
+     "n": 3
+    }
+   }
+  },
+  "e": {
+   "add benign": {
+    "gafgyt": {
+     "n_targets": 174,
+     "evaded_256": 0.298851,
+     "median_tokens_evaded": 11.0,
+     "evaded_at": {
+      "16": 0.166667,
+      "32": 0.201149,
+      "64": 0.229885,
+      "128": 0.264368,
+      "256": 0.298851
+     }
+    },
+    "mirai": {
+     "n_targets": 167,
+     "evaded_256": 0.88024,
+     "median_tokens_evaded": 14.0,
+     "evaded_at": {
+      "16": 0.479042,
+      "32": 0.706587,
+      "64": 0.778443,
+      "128": 0.856287,
+      "256": 0.88024
+     }
+    },
+    "tsunami": {
+     "n_targets": 15,
+     "evaded_256": 0.0,
+     "median_tokens_evaded": null,
+     "evaded_at": {
+      "16": 0.0,
+      "32": 0.0,
+      "64": 0.0,
+      "128": 0.0,
+      "256": 0.0
+     }
+    }
+   },
+   "add + header + strip": {
+    "gafgyt": {
+     "n_targets": 174,
+     "evaded_256": 0.586207,
+     "median_tokens_evaded": 38.0,
+     "evaded_at": {
+      "16": 0.195402,
+      "32": 0.264368,
+      "64": 0.37931,
+      "128": 0.517241,
+      "256": 0.586207
+     }
+    },
+    "mirai": {
+     "n_targets": 167,
+     "evaded_256": 0.916168,
+     "median_tokens_evaded": 12.0,
+     "evaded_at": {
+      "16": 0.538922,
+      "32": 0.688623,
+      "64": 0.826347,
+      "128": 0.874251,
+      "256": 0.916168
+     }
+    },
+    "tsunami": {
+     "n_targets": 15,
+     "evaded_256": 0.533333,
+     "median_tokens_evaded": 53.5,
+     "evaded_at": {
+      "16": 0.0,
+      "32": 0.133333,
+      "64": 0.466667,
+      "128": 0.533333,
+      "256": 0.533333
+     }
+    }
+   }
+  }
+ },
+ "note": "group-max = the group-max filter with its own candidate filter (d1gx); injection training = retrain with benign-item injection; plain or monotone = OR of the plain detector and the monotone detector at 1 % FPR; band = \u00b11 SD over 3 seeds; (d) gradient tokens exist only without a defence, injection training has no random-benign run; (e) 3 seeds pooled, plain detector"
+}

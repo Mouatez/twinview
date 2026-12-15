@@ -1,0 +1,111 @@
+\section{The \sys Method}
+\label{sec:method}
+
+\sys has four steps. It extracts atoms from each view, renders the atoms as masked text, embeds the text with one encoder, and fits small heads on the frozen space.
+Algorithm~\ref{alg:train} gives the training procedure.
+
+\subsection{Views as atoms}
+\label{sec:atoms}
+An \emph{atom} is one named feature with a value: for example, the ELF entry point, the set of shell strings, or the set of remote endpoints.
+Atoms come in groups.
+We chose the groups with a leave-one-group-out and a one-group-only probe study on validation data; \S\ref{sec:rq1} confirms the choice with full retraining.
+The final specification has six groups.
+
+\paragraph{Static view.}
+\textbf{Header}: endianness, class, type, OS ABI, flags and entry point.
+\textbf{Strings}: printable strings, sorted into URL, shell, credential, user agent, path, and strings after a Mirai-style XOR decode.
+\textbf{Imports}: function and object symbols and the needed libraries.
+\textbf{Cross-ISA atoms}: three atoms that make binaries of different ISAs comparable.
+The \emph{syscall} atom is the bag of syscall names at syscall sites and at syscall-wrapper imports.
+The \emph{constant} atom is the set of ports and socket constants before socket calls.
+The \emph{string-shape} atom describes the string table, including the strings after the XOR decode (counts and length bins); it describes the string content without the strings.
+All atoms come from static parsing; no atom executes the binary.
+
+\paragraph{Network view.}
+\textbf{Endpoints}: the remote endpoints of the run, each with protocol, port, packet count, answer state and address class, plus the same endpoints at /16 granularity.
+\textbf{Protocol mix}: the shares of protocols and ports.
+A noise filter removes the background traffic that the sandbox makes without the sample. A run is \emph{active} when at least 10 packets remain after this filter.
+
+\subsection{Masks and rendering}
+\label{sec:masks}
+A binary and its run share the C2 address.
+If the encoder sees the address in both views, it can match the two views by a string.
+This match is exact for the training binaries and useless for a new campaign.
+We therefore apply three masks before the rendering.
+The \emph{c2} mask replaces every IP address, domain and URL by a type token (\texttt{<ip>}, \texttt{<net>}, \texttt{<url>}) in both views.
+The \emph{tool} mask removes compiler and libc version strings, which differ between malware and firmware build chains.
+The \emph{alias} mask removes family names (for example, \texttt{mirai} in a banner), which would leak the label.
+
+The renderer writes each unit as compact JSON with one key per group (Fig.~\ref{fig:overview}a).
+A fair-share rule splits a budget of \num{1024} tokens over the groups: a group that needs less than its share gives the rest to the others.
+The encoder reads at most 640 model tokens; the mean text has 490 tokens (static) and 35 tokens (network).
+In a pilot study on a subset, JSON was better than key--value and sentence formats, and a budget of \num{1024} was better than 256 and 512 tokens.
+
+\subsection{One encoder with view prefixes}
+\label{sec:encoder}
+The encoder $\enc$ is jina-code-embeddings-0.5b~\cite{kryvosheieva2025jinacode}, a 494\,M-parameter code model, with LoRA adapters~\cite{hu2022lora} of rank 16 ($\alpha=32$, dropout 0.05) on the attention and MLP projections (8.8\,M trainable parameters).
+We prepend a view prefix (one for static text, one for network text) and use the mean of the last hidden states, normalized to unit length.
+Both views share all weights.
+A shared encoder gives the two views the same token meanings. A port number or a shell command has one meaning, from a string table or from a packet.
+
+\subsection{Tri-pair contrastive objective}
+\label{sec:loss}
+Let $z = \enc(\text{prefix}_v \oplus t)$ be the embedding of text $t$ of view $v$.
+For a batch of $n$ positive pairs $(a_i,b_i)$, the symmetric InfoNCE loss~\cite{oord2018cpc,radford2021clip} is
+\begin{equation}
+\ell(A,B) = -\frac{1}{2n}\sum_{i=1}^{n}\Big[\log\frac{e^{z_{a_i}^{\top}z_{b_i}/\tau}}{\sum_{j\notin N_i} e^{z_{a_i}^{\top}z_{b_j}/\tau}} + \log\frac{e^{z_{b_i}^{\top}z_{a_i}/\tau}}{\sum_{j\notin N_i} e^{z_{b_i}^{\top}z_{a_j}/\tau}}\Big],
+\label{eq:nce}
+\end{equation}
+with temperature $\tau=0.05$.
+$N_i$ is the \emph{false-negative set} of row $i$: units of the same C2 campaign or of the same family as unit $i$ (other than its positive).
+They leave the denominator, so the loss does not push apart two runs of one campaign~\cite{chuang2020debiased}.
+
+Each batch mixes three pair types:
+\begin{itemize}
+  \item $(s,p)$: a binary and one of its active runs (32 pairs). This is the cross-view link.
+  \item $(s,s)$: two views of one binary (32 pairs, 25\,\% of them benign firmware). The second view is a text augmentation (group dropout, string subsampling, field order, truncation offset) or, with probability 0.5, a natural positive: a source variant of the same malware on another ISA or optimization level, or a member of the same TLSH near-duplicate cluster.
+  \item $(p,p)$: two views of one run (16 pairs): packet drop, time crop and flow subsampling, or, with probability 0.5, another active run of the same binary.
+\end{itemize}
+Two supervised contrastive terms complete the loss.
+$\Lneg$ uses the label malware/benign over all static units of the batch and pushes firmware away from malware.
+$\Lfam$ uses the AVClass2 family over all malware units of both views, so a gafgyt binary and a gafgyt run attract each other even when they are not a pair.
+The total loss is
+\begin{equation}
+\mathcal{L} = \Lsp + \alpha\,\Lss + \beta\,\Lpp + \gamma\,\Lneg + \lambda\,\Lfam,\qquad \alpha=\beta=\gamma=\lambda=0.5.
+\label{eq:loss}
+\end{equation}
+
+The design has one security reason.
+Benign firmware has no traffic.
+If only paired malware trained the encoder, ``has a pcap'' would be a perfect label, and the static embedding of a firmware binary would never be shaped.
+In \sys, firmware and static-only malware get the same $(s,s)$ pairs, so the presence of a pcap is not a feature.
+
+\begin{algorithm}[t]
+\caption{\sys training (one seed). Selection uses validation data only.}
+\label{alg:train}
+\small
+\KwIn{paired units $P$ (binary, active runs); static-only malware $M$; firmware $B$; spec (groups, masks, budget)}
+\KwOut{LoRA weights $\theta^\star$}
+$T \leftarrow$ \textsc{Render}(\textsc{Mask}(\textsc{Atoms}$(P\cup M\cup B)$)) \tcp*{JSON text per unit, c2/tool/alias masks}
+\For{step $=1,\dots,1500$}{
+  draw 32 $(s,p)$ pairs from $P$; 32 $(s,s)$ pairs from $P\cup M\cup B$ (25\,\% from $B$); 16 $(p,p)$ pairs from runs\;
+  build the second view of each $(s,s)$, $(p,p)$ pair: natural positive with prob.\ 0.5, else an augmentation\;
+  $Z \leftarrow \enc(\text{prefix}_v \oplus t)$ for all texts\;
+  $N \leftarrow$ same-campaign or same-family pairs \tcp*{removed from the denominators}
+  $\mathcal{L} \leftarrow \ell_{sp} + \tfrac12\ell_{ss} + \tfrac12\ell_{pp} + \tfrac12\Lneg + \tfrac12\Lfam$ \tcp*{Eq.~\ref{eq:nce}, \ref{eq:loss}}
+  update $\theta$ with AdamW (lr $2\cdot10^{-4}$, warm-up 5\,\%, clip 1.0)\;
+  \If{step mod 100 $=0$}{compute the validation score (retrieval, detection, cross-view family); stop after 5 checks without a gain}
+}
+\Return the $\theta$ with the best validation score\;
+\end{algorithm}
+
+\subsection{Heads on the frozen space}
+\label{sec:heads}
+After training, the encoder is frozen and embeds every unit once.
+Each task then uses a small head (Table~\ref{tab:tasks}).
+Retrieval ranks the units of the other view by cosine similarity, within the same ISA.
+Detection \Ds uses logistic regression, a small MLP or LightGBM~\cite{ke2017lightgbm} on the static embedding.
+Family heads use the same models, $k$-NN votes or class prototypes.
+For the cross-view tasks (\Fsp, \Fps), the head is fit on one view and queried with the other.
+\Dps sets a threshold from the network view only. It places a malware prototype at the mean of the training runs. The lowest cosine of a validation run to this prototype is the threshold for binaries. No benign unit sets this threshold.
+For each task, we pick the head on validation data (mean over the seeds) and use the test data once.

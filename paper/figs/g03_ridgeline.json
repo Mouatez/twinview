@@ -1,0 +1,164 @@
+{
+ "figure": "g03_ridgeline",
+ "size_in": [
+  5.48,
+  2.9
+ ],
+ "git": "0a75b47594b3bf227283af58cb33fdcb212385ad",
+ "work": "$WORK",
+ "generator": "src/full/paper/g03_*.py",
+ "shows": "D-ss lr score (log-odds) per iotfw vendor (E11 pool, benign) and per malware family (E11 positives)",
+ "sources": [
+  "2026-12-05-2157-xv-f-srand-jv3-s0/xeval-5 (pool pass) preds.jsonl.gz tasks E11-pool, E11-pos, model lr",
+  "2026-12-05-2157-xv-f-srand-jv3-s1/xeval-5 (pool pass) preds.jsonl.gz tasks E11-pool, E11-pos, model lr",
+  "2026-12-05-2158-xv-f-srand-jv3-s2/xeval-5 (pool pass) preds.jsonl.gz tasks E11-pool, E11-pos, model lr",
+  "data/build/manifest.csv (fw_vendor)",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/adv-v2-A1/metrics.json (dss_cal_threshold)"
+ ],
+ "seeds": {
+  "drawn": 0,
+  "sidecar": [
+   0,
+   1,
+   2
+  ]
+ },
+ "values": {
+  "threshold_prob": 0.323933,
+  "vendor_FPR_at_thr": {
+   "dlink": 0.001899,
+   "engenius": 0.000267,
+   "avm": 0.001547,
+   "netgear": 0.000611,
+   "openwrt": 0.001244,
+   "tplink": 0.000255,
+   "mikrotik": 0.0,
+   "arris": 0.0,
+   "zyxel": 0.001884,
+   "mitrastar": 0.0,
+   "8 other vendors": 0.000678
+  },
+  "family_TPR_at_thr": {
+   "gafgyt": 0.999077,
+   "mirai": 0.997499,
+   "tsunami": 1.0,
+   "other family": 1.0,
+   "no family": 0.99688
+  },
+  "n": {
+   "dlink": 21593,
+   "engenius": 14958,
+   "avm": 10344,
+   "netgear": 9816,
+   "openwrt": 8845,
+   "tplink": 7852,
+   "mikrotik": 6089,
+   "arris": 4135,
+   "zyxel": 3185,
+   "mitrastar": 3070,
+   "8 other vendors": 10319,
+   "gafgyt": 1083,
+   "mirai": 2799,
+   "tsunami": 18,
+   "other family": 23,
+   "no family": 641
+  },
+  "n_pool": 100206,
+  "per_seed_0_2": {
+   "2026-12-05-2157-xv-f-srand-jv3-s0": {
+    "threshold": 0.323933,
+    "pool_FPR": 0.000928,
+    "vendor_FPR": {
+     "dlink": 0.001899,
+     "avm": 0.001547,
+     "mitrastar": 0.0,
+     "engenius": 0.000267,
+     "trendnet": 0.001412,
+     "tplink": 0.000255,
+     "openwrt": 0.001244,
+     "netgear": 0.000611,
+     "arris": 0.0,
+     "mikrotik": 0.0,
+     "zyxel": 0.001884,
+     "linksys": 0.0,
+     "asus": 0.000381,
+     "sagemcom": 0.0,
+     "smartrg": 0.0,
+     "askey": 0.0,
+     "belkin": 0.002153,
+     "vivo": 0.0
+    },
+    "family_TPR": {
+     "mirai": 0.997499,
+     "gafgyt": 0.999077,
+     "tsunami": 1.0,
+     "none": 0.99688,
+     "other": 1.0
+    }
+   },
+   "2026-12-05-2157-xv-f-srand-jv3-s1": {
+    "threshold": 0.960182,
+    "pool_FPR": 0.00019,
+    "vendor_FPR": {
+     "dlink": 0.000324,
+     "avm": 0.00087,
+     "mitrastar": 0.0,
+     "engenius": 6.7e-05,
+     "trendnet": 0.0,
+     "tplink": 0.0,
+     "openwrt": 0.0,
+     "netgear": 0.0,
+     "arris": 0.0,
+     "mikrotik": 0.000164,
+     "zyxel": 0.0,
+     "linksys": 0.0,
+     "asus": 0.0,
+     "sagemcom": 0.0,
+     "smartrg": 0.0,
+     "askey": 0.0,
+     "belkin": 0.001076,
+     "vivo": 0.0
+    },
+    "family_TPR": {
+     "mirai": 0.997142,
+     "gafgyt": 0.998153,
+     "tsunami": 1.0,
+     "none": 0.99376,
+     "other": 0.956522
+    }
+   },
+   "2026-12-05-2158-xv-f-srand-jv3-s2": {
+    "threshold": 0.374468,
+    "pool_FPR": 0.000679,
+    "vendor_FPR": {
+     "dlink": 0.00088,
+     "avm": 0.001837,
+     "mitrastar": 0.0,
+     "engenius": 0.000267,
+     "trendnet": 0.000706,
+     "tplink": 0.000127,
+     "openwrt": 0.000452,
+     "netgear": 0.000815,
+     "arris": 0.000484,
+     "mikrotik": 0.000328,
+     "zyxel": 0.000942,
+     "linksys": 0.000602,
+     "asus": 0.000381,
+     "sagemcom": 0.001567,
+     "smartrg": 0.0,
+     "askey": 0.0,
+     "belkin": 0.001076,
+     "vivo": 0.0
+    },
+    "family_TPR": {
+     "mirai": 0.999285,
+     "gafgyt": 1.0,
+     "tsunami": 1.0,
+     "none": 1.0,
+     "other": 1.0
+    }
+   }
+  }
+ },
+ "note": "E11 pool = all iotfw exec ELF (the E10/E11 pool); vendor = manifest fw_vendor; 10 largest vendors + rest"
+}

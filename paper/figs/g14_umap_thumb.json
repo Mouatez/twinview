@@ -1,0 +1,65 @@
+{
+ "figure": "g14_umap_thumb",
+ "size_in": [
+  1.8,
+  1.8
+ ],
+ "git": "6b3a82a6603309cf71b6a8c3c8c01872e71e1f5b",
+ "work": "$WORK",
+ "generator": "src/full/paper/g14_*.py",
+ "shows": "joint UMAP of test binaries (circles) and their active pcaps (triangles), fam3 colours, links",
+ "sources": [
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/emb_static.npy",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/emb_net.npy",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/ids_static.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/ids_net.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/units.jsonl"
+ ],
+ "seed": 0,
+ "umap": {
+  "n_neighbors": 50,
+  "min_dist": 0.8,
+  "metric": "cosine",
+  "random_state": 0
+ },
+ "n_static_test_pairs": 695,
+ "n_network_test_active": 699,
+ "n_static_fit": 437,
+ "n_network_fit": 439,
+ "n_static_drawn": 422,
+ "n_network_drawn": 416,
+ "n_links": 15,
+ "draw_rule": "UMAP fit on all non-gafgyt pairs + 250 random gafgyt binaries (rng 0) with their active test pcaps; points outside the 5-95 % box (+10 % pad) of the layout are not drawn",
+ "families_drawn_static": {
+  "gafgyt": 247,
+  "none": 90,
+  "mirai": 67,
+  "tsunami": 11,
+  "other": 7
+ },
+ "families_static": {
+  "gafgyt": 508,
+  "none": 102,
+  "mirai": 67,
+  "tsunami": 11,
+  "other": 7
+ },
+ "families_network": {
+  "mirai": 68,
+  "none": 102,
+  "other": 7,
+  "gafgyt": 511,
+  "tsunami": 11
+ },
+ "csv": [
+  "g14_umap_thumb.csv",
+  "g14_umap_thumb_links.csv"
+ ],
+ "colours": {
+  "none": "#c8c8c8",
+  "other": "#c8c8c8",
+  "gafgyt": "#257de0",
+  "tsunami": "#00b894",
+  "mirai": "#f47230"
+ }
+}

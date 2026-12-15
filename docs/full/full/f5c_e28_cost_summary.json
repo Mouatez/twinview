@@ -1,0 +1,1005 @@
+{
+ "modes": {
+  "gpu": {
+   "mode": "gpu",
+   "threads": null,
+   "load_s": 14.53,
+   "views": {
+    "static": {
+     "n_lat": 32,
+     "lat_ms_median": 53.73,
+     "lat_ms_p90": 56.75,
+     "n_tp": 512,
+     "throughput_per_s": 38.913,
+     "ms_per_sample_batched": 25.7,
+     "tokens_mean": 490.3
+    },
+    "network": {
+     "n_lat": 32,
+     "lat_ms_median": 54.84,
+     "lat_ms_p90": 55.99,
+     "n_tp": 512,
+     "throughput_per_s": 346.758,
+     "ms_per_sample_batched": 2.88,
+     "tokens_mean": 35.2
+    }
+   },
+   "device": "Quadro RTX 4000",
+   "torch": "2.7.0+cu128",
+   "peak_gpu_gb": 1.741,
+   "peak_rss_gb": 2.525,
+   "rss_before_load_gb": 0.449,
+   "fp16_vs_cpu_fp32": {
+    "static": 0.999996,
+    "net": 0.999998
+   }
+  },
+  "cpu": {
+   "mode": "cpu",
+   "threads": 32,
+   "load_s": 4.97,
+   "views": {
+    "static": {
+     "n_lat": 32,
+     "lat_ms_median": 514.01,
+     "lat_ms_p90": 625.15,
+     "n_tp": 64,
+     "throughput_per_s": 2.121,
+     "ms_per_sample_batched": 471.56,
+     "tokens_mean": 501.5
+    },
+    "network": {
+     "n_lat": 32,
+     "lat_ms_median": 59.95,
+     "lat_ms_p90": 81.68,
+     "n_tp": 64,
+     "throughput_per_s": 18.398,
+     "ms_per_sample_batched": 54.35,
+     "tokens_mean": 30.2
+    }
+   },
+   "device": "x86_64",
+   "torch": "2.7.0+cu128",
+   "peak_gpu_gb": null,
+   "peak_rss_gb": 3.447,
+   "rss_before_load_gb": 0.449
+  },
+  "cpu4": {
+   "mode": "cpu4",
+   "threads": 4,
+   "load_s": 8.4,
+   "views": {
+    "static": {
+     "n_lat": 32,
+     "lat_ms_median": 914.58,
+     "lat_ms_p90": 949.7,
+     "n_tp": 64,
+     "throughput_per_s": 1.052,
+     "ms_per_sample_batched": 950.37,
+     "tokens_mean": 501.5
+    },
+    "network": {
+     "n_lat": 32,
+     "lat_ms_median": 162.56,
+     "lat_ms_p90": 188.02,
+     "n_tp": 64,
+     "throughput_per_s": 8.404,
+     "ms_per_sample_batched": 118.99,
+     "tokens_mean": 30.2
+    }
+   },
+   "device": "x86_64",
+   "torch": "2.7.0+cu128",
+   "peak_gpu_gb": null,
+   "peak_rss_gb": 3.447,
+   "rss_before_load_gb": 0.45
+  },
+  "int8": {
+   "mode": "int8",
+   "threads": 32,
+   "load_s": 15.55,
+   "views": {
+    "static": {
+     "n_lat": 32,
+     "lat_ms_median": 249.18,
+     "lat_ms_p90": 298.21,
+     "n_tp": 64,
+     "throughput_per_s": 1.885,
+     "ms_per_sample_batched": 530.42,
+     "tokens_mean": 501.5
+    },
+    "network": {
+     "n_lat": 32,
+     "lat_ms_median": 51.71,
+     "lat_ms_p90": 78.79,
+     "n_tp": 64,
+     "throughput_per_s": 22.871,
+     "ms_per_sample_batched": 43.72,
+     "tokens_mean": 30.2
+    }
+   },
+   "device": "x86_64",
+   "torch": "2.7.0+cu128",
+   "peak_gpu_gb": null,
+   "peak_rss_gb": 4.914,
+   "rss_before_load_gb": 0.45,
+   "int8_vs_fp32": {
+    "static": {
+     "cos_mean": 0.715932,
+     "cos_min": 0.542019
+    },
+    "net": {
+     "cos_mean": 0.816831,
+     "cos_min": 0.726869
+    }
+   }
+  },
+  "int8x4": {
+   "mode": "int8x4",
+   "threads": 4,
+   "load_s": 14.18,
+   "views": {
+    "static": {
+     "n_lat": 32,
+     "lat_ms_median": 502.89,
+     "lat_ms_p90": 531.23,
+     "n_tp": 64,
+     "throughput_per_s": 1.682,
+     "ms_per_sample_batched": 594.57,
+     "tokens_mean": 501.5
+    },
+    "network": {
+     "n_lat": 32,
+     "lat_ms_median": 45.63,
+     "lat_ms_p90": 82.49,
+     "n_tp": 64,
+     "throughput_per_s": 13.78,
+     "ms_per_sample_batched": 72.57,
+     "tokens_mean": 30.2
+    }
+   },
+   "device": "x86_64",
+   "torch": "2.7.0+cu128",
+   "peak_gpu_gb": null,
+   "peak_rss_gb": 5.035,
+   "rss_before_load_gb": 0.448,
+   "int8_vs_fp32": {
+    "static": {
+     "cos_mean": 0.716179,
+     "cos_min": 0.542019
+    },
+    "net": {
+     "cos_mean": 0.816831,
+     "cos_min": 0.726869
+    }
+   }
+  },
+  "int8a": {
+   "mode": "int8a",
+   "threads": 32,
+   "load_s": 8.49,
+   "views": {
+    "static": {
+     "n_lat": 32,
+     "lat_ms_median": 387.06,
+     "lat_ms_p90": 422.83,
+     "n_tp": 64,
+     "throughput_per_s": 2.618,
+     "ms_per_sample_batched": 381.92,
+     "tokens_mean": 501.5
+    },
+    "network": {
+     "n_lat": 32,
+     "lat_ms_median": 67.49,
+     "lat_ms_p90": 90.36,
+     "n_tp": 64,
+     "throughput_per_s": 23.216,
+     "ms_per_sample_batched": 43.07,
+     "tokens_mean": 30.2
+    }
+   },
+   "device": "x86_64",
+   "torch": "2.7.0+cu128",
+   "peak_gpu_gb": null,
+   "peak_rss_gb": 4.598,
+   "rss_before_load_gb": 0.449,
+   "int8_vs_fp32": {
+    "static": {
+     "cos_mean": 0.983364,
+     "cos_min": 0.953211
+    },
+    "net": {
+     "cos_mean": 0.995492,
+     "cos_min": 0.989324
+    }
+   }
+  },
+  "int8ax4": {
+   "mode": "int8ax4",
+   "threads": 4,
+   "load_s": 5.7,
+   "views": {
+    "static": {
+     "n_lat": 32,
+     "lat_ms_median": 873.97,
+     "lat_ms_p90": 904.54,
+     "n_tp": 64,
+     "throughput_per_s": 1.111,
+     "ms_per_sample_batched": 900.49,
+     "tokens_mean": 501.5
+    },
+    "network": {
+     "n_lat": 32,
+     "lat_ms_median": 158.01,
+     "lat_ms_p90": 180.94,
+     "n_tp": 64,
+     "throughput_per_s": 9.076,
+     "ms_per_sample_batched": 110.18,
+     "tokens_mean": 30.2
+    }
+   },
+   "device": "x86_64",
+   "torch": "2.7.0+cu128",
+   "peak_gpu_gb": null,
+   "peak_rss_gb": 4.6,
+   "rss_before_load_gb": 0.448,
+   "int8_vs_fp32": {
+    "static": {
+     "cos_mean": 0.983364,
+     "cos_min": 0.953211
+    },
+    "net": {
+     "cos_mean": 0.995583,
+     "cos_min": 0.988539
+    }
+   }
+  }
+ },
+ "failed": {},
+ "host_load": {
+  "gpu:before": {
+   "time": "2026-12-08T11:56:18",
+   "loadavg": [
+    7.56,
+    7.72,
+    8.47
+   ],
+   "cpu_count": 96,
+   "gpus": [
+    [
+     0,
+     3141,
+     60
+    ],
+    [
+     1,
+     2381,
+     99
+    ],
+    [
+     2,
+     3141,
+     100
+    ],
+    [
+     3,
+     0,
+     0
+    ],
+    [
+     4,
+     2381,
+     100
+    ],
+    [
+     5,
+     0,
+     0
+    ],
+    [
+     6,
+     3141,
+     53
+    ],
+    [
+     7,
+     2381,
+     100
+    ]
+   ]
+  },
+  "gpu:after": {
+   "time": "2026-12-08T11:57:00",
+   "loadavg": [
+    8.56,
+    7.96,
+    8.52
+   ],
+   "cpu_count": 96,
+   "gpus": [
+    [
+     0,
+     3141,
+     0
+    ],
+    [
+     1,
+     2381,
+     100
+    ],
+    [
+     2,
+     3141,
+     98
+    ],
+    [
+     3,
+     0,
+     30
+    ],
+    [
+     4,
+     2381,
+     100
+    ],
+    [
+     5,
+     0,
+     0
+    ],
+    [
+     6,
+     3141,
+     100
+    ],
+    [
+     7,
+     2381,
+     100
+    ]
+   ]
+  },
+  "cpu:before": {
+   "time": "2026-12-08T11:57:00",
+   "loadavg": [
+    8.56,
+    7.96,
+    8.52
+   ],
+   "cpu_count": 96,
+   "gpus": [
+    [
+     0,
+     3141,
+     0
+    ],
+    [
+     1,
+     2381,
+     100
+    ],
+    [
+     2,
+     3141,
+     100
+    ],
+    [
+     3,
+     0,
+     0
+    ],
+    [
+     4,
+     2381,
+     100
+    ],
+    [
+     5,
+     0,
+     0
+    ],
+    [
+     6,
+     3141,
+     100
+    ],
+    [
+     7,
+     2381,
+     100
+    ]
+   ]
+  },
+  "cpu:after": {
+   "time": "2026-12-08T11:58:01",
+   "loadavg": [
+    24.35,
+    12.46,
+    10.02
+   ],
+   "cpu_count": 96,
+   "gpus": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     2381,
+     94
+    ],
+    [
+     2,
+     3141,
+     100
+    ],
+    [
+     3,
+     0,
+     4
+    ],
+    [
+     4,
+     3141,
+     100
+    ],
+    [
+     5,
+     0,
+     0
+    ],
+    [
+     6,
+     3141,
+     100
+    ],
+    [
+     7,
+     2381,
+     100
+    ]
+   ]
+  },
+  "cpu4:before": {
+   "time": "2026-12-08T11:58:02",
+   "loadavg": [
+    24.35,
+    12.46,
+    10.02
+   ],
+   "cpu_count": 96,
+   "gpus": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     2381,
+     100
+    ],
+    [
+     2,
+     3141,
+     95
+    ],
+    [
+     3,
+     0,
+     0
+    ],
+    [
+     4,
+     3141,
+     100
+    ],
+    [
+     5,
+     0,
+     0
+    ],
+    [
+     6,
+     3141,
+     100
+    ],
+    [
+     7,
+     2381,
+     100
+    ]
+   ]
+  },
+  "cpu4:after": {
+   "time": "2026-12-08T11:59:55",
+   "loadavg": [
+    14.64,
+    12.83,
+    10.46
+   ],
+   "cpu_count": 96,
+   "gpus": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     3141,
+     88
+    ],
+    [
+     2,
+     3141,
+     100
+    ],
+    [
+     3,
+     0,
+     4
+    ],
+    [
+     4,
+     3141,
+     98
+    ],
+    [
+     5,
+     0,
+     0
+    ],
+    [
+     6,
+     3141,
+     90
+    ],
+    [
+     7,
+     2381,
+     85
+    ]
+   ]
+  },
+  "int8:before": {
+   "time": "2026-12-08T11:59:55",
+   "loadavg": [
+    14.64,
+    12.83,
+    10.46
+   ],
+   "cpu_count": 96,
+   "gpus": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     3141,
+     94
+    ],
+    [
+     2,
+     3141,
+     77
+    ],
+    [
+     3,
+     0,
+     0
+    ],
+    [
+     4,
+     3141,
+     98
+    ],
+    [
+     5,
+     0,
+     0
+    ],
+    [
+     6,
+     3141,
+     100
+    ],
+    [
+     7,
+     2381,
+     96
+    ]
+   ]
+  },
+  "int8:after": {
+   "time": "2026-12-08T12:01:06",
+   "loadavg": [
+    26.46,
+    16.55,
+    11.9
+   ],
+   "cpu_count": 96,
+   "gpus": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     3141,
+     100
+    ],
+    [
+     2,
+     3141,
+     100
+    ],
+    [
+     3,
+     0,
+     4
+    ],
+    [
+     4,
+     0,
+     0
+    ],
+    [
+     5,
+     0,
+     0
+    ],
+    [
+     6,
+     3141,
+     89
+    ],
+    [
+     7,
+     2381,
+     100
+    ]
+   ]
+  },
+  "int8x4:before": {
+   "time": "2026-12-08T12:01:06",
+   "loadavg": [
+    26.46,
+    16.55,
+    11.9
+   ],
+   "cpu_count": 96,
+   "gpus": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     3141,
+     100
+    ],
+    [
+     2,
+     3141,
+     100
+    ],
+    [
+     3,
+     0,
+     0
+    ],
+    [
+     4,
+     0,
+     0
+    ],
+    [
+     5,
+     0,
+     0
+    ],
+    [
+     6,
+     3141,
+     100
+    ],
+    [
+     7,
+     2381,
+     100
+    ]
+   ]
+  },
+  "int8x4:after": {
+   "time": "2026-12-08T12:02:27",
+   "loadavg": [
+    15.16,
+    15.34,
+    11.86
+   ],
+   "cpu_count": 96,
+   "gpus": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     3141,
+     92
+    ],
+    [
+     2,
+     3141,
+     96
+    ],
+    [
+     3,
+     0,
+     4
+    ],
+    [
+     4,
+     0,
+     0
+    ],
+    [
+     5,
+     0,
+     0
+    ],
+    [
+     6,
+     3141,
+     91
+    ],
+    [
+     7,
+     2381,
+     100
+    ]
+   ]
+  },
+  "int8a:before": {
+   "time": "2026-12-08T12:02:27",
+   "loadavg": [
+    15.16,
+    15.34,
+    11.86
+   ],
+   "cpu_count": 96,
+   "gpus": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     3141,
+     100
+    ],
+    [
+     2,
+     3141,
+     100
+    ],
+    [
+     3,
+     0,
+     4
+    ],
+    [
+     4,
+     0,
+     0
+    ],
+    [
+     5,
+     0,
+     0
+    ],
+    [
+     6,
+     3141,
+     91
+    ],
+    [
+     7,
+     2381,
+     100
+    ]
+   ]
+  },
+  "int8a:after": {
+   "time": "2026-12-08T12:03:23",
+   "loadavg": [
+    22.34,
+    17.14,
+    12.67
+   ],
+   "cpu_count": 96,
+   "gpus": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     3141,
+     100
+    ],
+    [
+     2,
+     3141,
+     0
+    ],
+    [
+     3,
+     0,
+     0
+    ],
+    [
+     4,
+     0,
+     0
+    ],
+    [
+     5,
+     0,
+     0
+    ],
+    [
+     6,
+     3141,
+     90
+    ],
+    [
+     7,
+     2381,
+     100
+    ]
+   ]
+  },
+  "int8ax4:before": {
+   "time": "2026-12-08T12:03:23",
+   "loadavg": [
+    22.34,
+    17.14,
+    12.67
+   ],
+   "cpu_count": 96,
+   "gpus": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     3141,
+     100
+    ],
+    [
+     2,
+     3141,
+     0
+    ],
+    [
+     3,
+     0,
+     4
+    ],
+    [
+     4,
+     0,
+     0
+    ],
+    [
+     5,
+     0,
+     0
+    ],
+    [
+     6,
+     3141,
+     90
+    ],
+    [
+     7,
+     2381,
+     100
+    ]
+   ]
+  },
+  "int8ax4:after": {
+   "time": "2026-12-08T12:05:08",
+   "loadavg": [
+    12.87,
+    15.26,
+    12.46
+   ],
+   "cpu_count": 96,
+   "gpus": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     3141,
+     100
+    ],
+    [
+     2,
+     0,
+     0
+    ],
+    [
+     3,
+     0,
+     4
+    ],
+    [
+     4,
+     0,
+     0
+    ],
+    [
+     5,
+     0,
+     0
+    ],
+    [
+     6,
+     3141,
+     100
+    ],
+    [
+     7,
+     2381,
+     100
+    ]
+   ]
+  }
+ },
+ "model_size": {
+  "params_base": 494032768,
+  "params_lora": 8798208,
+  "bytes_fp32": 1976131072,
+  "bytes_fp16": 988065536,
+  "adapter_file_bytes": 35241156,
+  "bytes_int8_state_dict": 902882947,
+  "bytes_int8a_state_dict": 1844188211
+ },
+ "feature_cost": {
+  "static_extract": {
+   "n": 512,
+   "median_ms": 66.54,
+   "p90_ms": 275.17,
+   "mean_ms": 131.98
+  },
+  "bridge": {
+   "n": 512,
+   "median_ms": 38.0,
+   "p90_ms": 145.9,
+   "mean_ms": 71.49
+  },
+  "network_extract": {
+   "n": 512,
+   "median_ms": 217.0,
+   "p90_ms": 252.83,
+   "mean_ms": 1030.63
+  },
+  "note": "P1 timings stored with the features (one CPU core per sample); network = tshark parse + groups"
+ }
+}

@@ -1,0 +1,69 @@
+\section{Introduction}
+\label{sec:intro}
+
+IoT botnets such as Mirai, Gafgyt and Tsunami still infect routers, cameras and other embedded devices at a large scale~\cite{antonakakis2017mirai,kolias2017ddos,cozzi2020tangled,alrawi2021circle}.
+Their source code is public, so many actors build new variants for many instruction set architectures (ISAs)~\cite{cozzi2018linux,cozzi2020tangled}.
+A security operations team that tracks these botnets gets two kinds of evidence.
+The first kind is the static view: ELF binaries from honeypots, feeds and firmware analysis~\cite{pa2016iotpot,vervier2018toasters}.
+The second kind is the network view: the traffic that a binary makes in a sandbox, or traffic that a network telescope or an IDS records~\cite{torabi2020inferring,griffioen2020mirai}.
+
+\begin{figure*}[!tbp]
+  \centering
+  \input{figs/overview_tikz}
+  \caption{\sys overview. (a)~Each view of an IoT malware sample becomes structured text; masks hide the C2 addresses, tool strings and family aliases (black bars: the masked C2 endpoint of this run). The texts are real (gafgyt, ppc). (b)~One code language model with LoRA and a view prefix embeds both texts. Three pair types, benign firmware negatives and a family term train it. (c)~All samples share one frozen space (real test embeddings, seed 0): binaries ($\bullet$) and runs ($\blacktriangle$) of one family share regions, and lines join a run to its own binary. (d)~Small heads on the frozen space give linking, attribution, detection and drift updates; the group-max detector resists an adaptive attacker. Numbers are test values on the \Srand split (5 seeds).}
+  \label{fig:overview}
+  \Description{A four-panel pipeline diagram: inputs rendered as text, a shared encoder with three pair types, a shared embedding space with clusters, and the downstream tasks with their headline values.}
+\end{figure*}
+
+Today the two views live in separate tools.
+Static detectors read bytes, strings or code~\cite{raff2018malconv,anderson2018ember,alasmary2019graph,shahzad2012elfminer}.
+Network detectors read flows or packets~\cite{mirsky2018kitsune,meidan2018nbaiot,holland2021nprint,lin2022etbert}.
+Hybrid systems join hand-made features of both views for one sample~\cite{karbab2023swiftr,kim2019multimodal}, but they need both views at test time.
+This separation leaves three questions without an answer.
+(1)~\emph{Linking}: which binary made this pcap, and which traffic should we expect from this binary?
+(2)~\emph{Transfer}: can a family label that we learn from traffic attribute a binary that never ran, and the reverse?
+(3)~\emph{Coverage}: most binaries have no usable traffic, and benign firmware has no malware traffic at all; can such samples still train and use a cross-view model?
+
+We answer these questions with \sys, one shared embedding space for the static view and the network view of IoT malware (Fig.~\ref{fig:overview}).
+\sys renders each view as structured text: header fields, strings, imports and cross-ISA atoms (syscalls, network constants) for the binary, and endpoints and the protocol mix for the pcap.
+One code language model~\cite{kryvosheieva2025jinacode} with LoRA adapters~\cite{hu2022lora} embeds both texts.
+A view prefix tells the encoder which view it reads.
+We train the encoder with a mixed contrastive objective~\cite{radford2021clip,oord2018cpc,chen2020simclr}.
+The objective uses three pair types: a binary and its own run, two views of one binary, and two views of one run.
+A benign term pushes real firmware away from malware, and a family term aligns the families across the views.
+After training, we freeze the encoder.
+Small heads on the frozen space then solve all tasks: retrieval in both directions, detection against firmware, and family attribution from either view.
+
+A cross-view model is easy to overrate.
+A binary and its traffic share the C2 address, so a model can match them by a string and learn nothing about behaviour.
+Runs of one binary are near copies, so a random run split leaks the answer.
+A single benign source differs from malware in its link type and toolchain, so a detector can learn the corpus and not the malware~\cite{arp2022dos,geirhos2020shortcut}.
+We therefore make the leak-free protocol a part of the method.
+We mask C2 addresses, tool strings and family aliases in both views.
+We split by binary hash and by C2 campaign, and we measure each shortcut with an explicit probe.
+These controls lower the headline retrieval value from 0.64 to 0.25. The remaining value measures behaviour, not C2 identity.
+
+A security model must also hold over time and against an adaptive attacker~\cite{pendlebury2019tesseract,pierazzi2020intriguing}.
+We test both.
+We run a TESSERACT-style drift study with four retraining strategies.
+We then build a white-box attacker that knows the encoder and makes only feasible edits to the binary. It adds benign strings, symbols and imports, pads the binary, edits the header and strips the symbols.
+This attacker evades the plain detector, and the analysis of the attack shows two causes.
+We use the two causes to design a group-max detector with a search-free bound on the attack success.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+  \item \textbf{One space for two views (\S\ref{sec:method}).} \sys is, to our knowledge, the first contrastive embedding that puts IoT malware binaries and their sandbox traffic in one space with one encoder. Its tri-pair objective lets malware without traffic and benign firmware train the cross-view model, so the model cannot use ``has traffic'' as a malware label.
+  \item \textbf{A leak-free protocol (\S\ref{sec:data}, \S\ref{sec:rq2}).} We show that the C2 identity carries most of the naive cross-view signal: without masks, the retrieval score is 0.64, and a raw C2 string match reaches 0.72. With masks and campaign splits, \sys still links a binary and its run six times better than the frozen encoder (0.25 against 0.04).
+  \item \textbf{Cross-view attribution and detection (\S\ref{sec:results}).} A family head that we fit on one view labels the other view with a macro-F1 of 0.88--0.92. A detector that sees only traffic during fitting still separates static malware from real firmware (F1 0.998). On \num{100206} firmware executables, the static detector keeps a true-positive rate of 0.999 at 0.1\,\% false positives.
+  \item \textbf{Drift and an adaptive attacker (\S\ref{sec:robust}).} An adapter fine-tune recovers 92\,\% of the gain of a full retrain at 39\,\% of its cost. A white-box attacker who adds benign content evades the plain detector for up to 74\,\% of the malware. Our group-max detector lowers this to 6\,\% and gives a search-free upper bound of 10\,\% for any add-only attacker.
+  \item \textbf{Artifact.} We release the binary hashes, family labels, VirusTotal first-submission dates, rendered texts, splits, model outputs and scripts for \num{10668} binaries and \num{14972} runs.
+\end{enumerate}
+
+\paragraph{Research questions.}
+\RQ{1} Which features and text formats give the best shared space?
+\RQ{2} How well does a binary find its traffic, and traffic its binary?
+\RQ{3} Do families and campaigns form groups, and can we attribute a family from either view?
+\RQ{4} Can the space separate malware from real firmware when the benign side has no traffic?
+\RQ{5} Does the space generalize to new families, ISAs, datasets and samples that VirusTotal does not know?
+\RQ{6} Does the model use shortcuts, and how does it respond to drift and to an adaptive attacker?
+\RQ{7} What does the model use, and what does it cost?

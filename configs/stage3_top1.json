@@ -1,0 +1,38 @@
+{
+ "name": "c1-abe01",
+ "source_runs": "runs/*-s3r2-c1-abe01-s{0,1,2}",
+ "note": "Seed main method (A+B+E). Highest primary: 0.874 +- 0.006 (3 seeds) vs anchor 0.868 +- 0.001 (CI includes 0 for 2 of 3 seeds); det iotfw-holdout 0.995. Cost 46 min / 300 steps.",
+ "data": {
+  "static_spec": "S123456-sent-512",
+  "net_spec": "N2346-json-512",
+  "file": "data/stage3/S123456-sent-512__N2346-json-512.jsonl",
+  "builder": "src/feas/stage3_build.py"
+ },
+ "train_args": {
+  "pool": "mean",
+  "lr": 0.0002,
+  "tau": 0.05,
+  "learn_tau": false,
+  "batch": 32,
+  "min_steps": 300,
+  "runs": "random",
+  "train_pairs": "active",
+  "select_metric": "act_sa_mean",
+  "patience": 1000,
+  "proj": "none",
+  "per_view_lora": false,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "lora_targets": "all-linear",
+  "nopcap": "ABE",
+  "lam": 0.1,
+  "max_static": 576,
+  "max_net": 576
+ },
+ "train_cli": "--pool mean --lr 0.0002 --tau 0.05 --batch 32 --min-steps 300 --runs random --train-pairs active --select-metric act_sa_mean --patience 1000 --proj none --lora-r 16 --lora-alpha 32 --lora-targets all-linear --nopcap ABE --lam 0.1 --max-static 576 --max-net 576"
+}

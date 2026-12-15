@@ -1,0 +1,197 @@
+{
+ "figure": "g11_polar",
+ "size_in": [
+  5.48,
+  3.2
+ ],
+ "git": "0a75b47594b3bf227283af58cb33fdcb212385ad",
+ "work": "$WORK",
+ "generator": "src/full/paper/g11_*.py",
+ "shows": "E27 |IG| share per sub-group (second-level JSON key) of the static and the network view",
+ "sources": [
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/explain/tokens.jsonl.gz",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/explain/tokens.jsonl.gz",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/explain/tokens.jsonl.gz"
+ ],
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "values": {
+  "static": {
+   "shares_mean": {
+    "strings/url": 0.179413,
+    "strings/shell": 0.124044,
+    "strings/other (10)": 0.106573,
+    "symbols/function": 0.185671,
+    "syscalls/sys": 0.141504,
+    "syscalls/other (1)": 0.010801,
+    "net_constants/const": 0.080152,
+    "net_constants/call": 0.047539,
+    "net_constants/other (1)": 0.010462,
+    "header/entry": 0.017658,
+    "header/flags": 0.017085,
+    "header/other (5)": 0.062115
+   },
+   "per_seed": {
+    "strings/url": [
+     0.188021,
+     0.161735,
+     0.188482
+    ],
+    "strings/shell": [
+     0.122725,
+     0.125207,
+     0.124201
+    ],
+    "strings/other (10)": [
+     0.108213,
+     0.094481,
+     0.117025
+    ],
+    "symbols/function": [
+     0.181247,
+     0.197748,
+     0.178019
+    ],
+    "syscalls/sys": [
+     0.132004,
+     0.158378,
+     0.134131
+    ],
+    "syscalls/other (1)": [
+     0.011171,
+     0.012867,
+     0.008364
+    ],
+    "net_constants/const": [
+     0.073826,
+     0.084113,
+     0.082518
+    ],
+    "net_constants/call": [
+     0.056786,
+     0.04257,
+     0.043259
+    ],
+    "net_constants/other (1)": [
+     0.016296,
+     0.008027,
+     0.007064
+    ],
+    "header/entry": [
+     0.016018,
+     0.018188,
+     0.018767
+    ],
+    "header/flags": [
+     0.011133,
+     0.022282,
+     0.017839
+    ],
+    "header/other (5)": [
+     0.064474,
+     0.058192,
+     0.063679
+    ]
+   },
+   "group_totals": {
+    "header": 0.096857,
+    "net_constants": 0.138153,
+    "strings": 0.41003,
+    "symbols": 0.185671,
+    "syscalls": 0.152305
+   }
+  },
+  "network": {
+   "shares_mean": {
+    "endpoints/dst": 0.512914,
+    "endpoints/dst_net": 0.080221,
+    "endpoints/other (1)": 0.10668,
+    "protocols/port": 0.123593,
+    "protocols/protocol": 0.117489,
+    "protocols/other (1)": 0.059103
+   },
+   "per_seed": {
+    "endpoints/dst": [
+     0.505328,
+     0.513856,
+     0.519558
+    ],
+    "endpoints/dst_net": [
+     0.077953,
+     0.070884,
+     0.091828
+    ],
+    "endpoints/other (1)": [
+     0.104552,
+     0.123251,
+     0.092236
+    ],
+    "protocols/port": [
+     0.122964,
+     0.126091,
+     0.121723
+    ],
+    "protocols/protocol": [
+     0.122266,
+     0.106265,
+     0.123937
+    ],
+    "protocols/other (1)": [
+     0.066937,
+     0.059654,
+     0.050718
+    ]
+   },
+   "group_totals": {
+    "protocols": 0.300185,
+    "endpoints": 0.699815
+   }
+  },
+  "f5_group_ig_share": {
+   "network/endpoints": {
+    "mean": 0.646311,
+    "sd": 0.010625,
+    "n": 3
+   },
+   "network/protocols": {
+    "mean": 0.319998,
+    "sd": 0.022501,
+    "n": 3
+   },
+   "static/header": {
+    "mean": 0.0948,
+    "sd": 0.005082,
+    "n": 3
+   },
+   "static/net_constants": {
+    "mean": 0.145028,
+    "sd": 0.008123,
+    "n": 3
+   },
+   "static/string_table": {
+    "mean": 0.00929,
+    "sd": 0.001287,
+    "n": 3
+   },
+   "static/strings": {
+    "mean": 0.395819,
+    "sd": 0.022689,
+    "n": 3
+   },
+   "static/symbols": {
+    "mean": 0.186387,
+    "sd": 0.012968,
+    "n": 3
+   },
+   "static/syscalls": {
+    "mean": 0.156667,
+    "sd": 0.015237,
+    "n": 3
+   }
+  }
+ },
+ "note": "colour = first-level group (stored token group); bar = second-level JSON key inside the group (top 2 per static group, top 4 per network group, share >= 0.01; the rest of the group, with its key names, brackets and quotes, summed as 'other (n)'); legend = group total of the drawn bars. f5_group_ig_share = the stored E27 aggregate (T9/F15) for comparison; it may differ slightly in the aggregation (this figure: mean over samples of the per-sample share)"
+}

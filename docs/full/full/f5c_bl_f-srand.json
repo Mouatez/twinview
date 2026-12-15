@@ -1,0 +1,1818 @@
+{
+ "$WORK/runs/*-bl-f-srand-trees-notool-s*": {
+  "runs": [
+   "$WORK/runs/2026-12-09-0750-bl-f-srand-trees-notool-s0",
+   "$WORK/runs/2026-12-09-0806-bl-f-srand-trees-notool-s1",
+   "$WORK/runs/2026-12-09-0824-bl-f-srand-trees-notool-s2",
+   "$WORK/runs/2026-12-09-0845-bl-f-srand-trees-notool-s3",
+   "$WORK/runs/2026-12-09-0904-bl-f-srand-trees-notool-s4"
+  ],
+  "metrics": {
+   "D-ss AUROC :: lgbm": {
+    "mean": 1.0,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss AUROC :: rf": {
+    "mean": 0.9999,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss AUROC :: xgb": {
+    "mean": 0.9999,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss F1 :: lgbm": {
+    "mean": 0.9968,
+    "sd": 0.0008,
+    "n": 5
+   },
+   "D-ss F1 :: rf": {
+    "mean": 0.9949,
+    "sd": 0.0004,
+    "n": 5
+   },
+   "D-ss F1 :: xgb": {
+    "mean": 0.9963,
+    "sd": 0.0001,
+    "n": 5
+   },
+   "D-ss TPR@1%FPR :: lgbm": {
+    "mean": 1.0,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss TPR@1%FPR :: rf": {
+    "mean": 0.9965,
+    "sd": 0.0006,
+    "n": 5
+   },
+   "D-ss TPR@1%FPR :: xgb": {
+    "mean": 0.9989,
+    "sd": 0.0011,
+    "n": 5
+   },
+   "D-ss-paired AUROC :: lgbm": {
+    "mean": 0.9999,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired AUROC :: rf": {
+    "mean": 0.9998,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired AUROC :: xgb": {
+    "mean": 0.9998,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired F1 :: lgbm": {
+    "mean": 0.9911,
+    "sd": 0.0004,
+    "n": 5
+   },
+   "D-ss-paired F1 :: rf": {
+    "mean": 0.9906,
+    "sd": 0.0004,
+    "n": 5
+   },
+   "D-ss-paired F1 :: xgb": {
+    "mean": 0.9901,
+    "sd": 0.0002,
+    "n": 5
+   },
+   "D-ss-paired TPR@1%FPR :: lgbm": {
+    "mean": 0.9983,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired TPR@1%FPR :: rf": {
+    "mean": 0.9925,
+    "sd": 0.0006,
+    "n": 5
+   },
+   "D-ss-paired TPR@1%FPR :: xgb": {
+    "mean": 0.9948,
+    "sd": 0.0031,
+    "n": 5
+   },
+   "F-pp macroF1 :: lgbm": {
+    "mean": 0.9466,
+    "sd": 0.0046,
+    "n": 5
+   },
+   "F-pp macroF1 :: rf": {
+    "mean": 0.9465,
+    "sd": 0.0081,
+    "n": 5
+   },
+   "F-pp macroF1 :: xgb": {
+    "mean": 0.946,
+    "sd": 0.004,
+    "n": 5
+   },
+   "F-pp@fam3 macroF1 :: lgbm": {
+    "mean": 0.9466,
+    "sd": 0.0046,
+    "n": 5
+   },
+   "F-pp@fam3 macroF1 :: rf": {
+    "mean": 0.9465,
+    "sd": 0.0081,
+    "n": 5
+   },
+   "F-pp@fam3 macroF1 :: xgb": {
+    "mean": 0.946,
+    "sd": 0.004,
+    "n": 5
+   },
+   "F-ss macroF1 :: lgbm": {
+    "mean": 0.8216,
+    "sd": 0.0042,
+    "n": 5
+   },
+   "F-ss macroF1 :: rf": {
+    "mean": 0.803,
+    "sd": 0.0073,
+    "n": 5
+   },
+   "F-ss macroF1 :: xgb": {
+    "mean": 0.8162,
+    "sd": 0.0028,
+    "n": 5
+   },
+   "F-ss-paired macroF1 :: lgbm": {
+    "mean": 0.7806,
+    "sd": 0.0018,
+    "n": 5
+   },
+   "F-ss-paired macroF1 :: rf": {
+    "mean": 0.7671,
+    "sd": 0.005,
+    "n": 5
+   },
+   "F-ss-paired macroF1 :: xgb": {
+    "mean": 0.7781,
+    "sd": 0.0037,
+    "n": 5
+   },
+   "F-ss-paired@fam3 macroF1 :: lgbm": {
+    "mean": 0.7994,
+    "sd": 0.0022,
+    "n": 5
+   },
+   "F-ss-paired@fam3 macroF1 :: rf": {
+    "mean": 0.7855,
+    "sd": 0.0012,
+    "n": 5
+   },
+   "F-ss-paired@fam3 macroF1 :: xgb": {
+    "mean": 0.7951,
+    "sd": 0.0024,
+    "n": 5
+   },
+   "F-ss@fam3 macroF1 :: lgbm": {
+    "mean": 0.8335,
+    "sd": 0.0047,
+    "n": 5
+   },
+   "F-ss@fam3 macroF1 :: rf": {
+    "mean": 0.8171,
+    "sd": 0.0041,
+    "n": 5
+   },
+   "F-ss@fam3 macroF1 :: xgb": {
+    "mean": 0.8324,
+    "sd": 0.0069,
+    "n": 5
+   }
+  }
+ },
+ "$WORK/runs/*-bl-f-srand-trees-all-s*": {
+  "runs": [
+   "$WORK/runs/2026-12-09-0750-bl-f-srand-trees-all-s0",
+   "$WORK/runs/2026-12-09-0809-bl-f-srand-trees-all-s1",
+   "$WORK/runs/2026-12-09-0831-bl-f-srand-trees-all-s2",
+   "$WORK/runs/2026-12-09-0849-bl-f-srand-trees-all-s3",
+   "$WORK/runs/2026-12-09-0907-bl-f-srand-trees-all-s4"
+  ],
+  "metrics": {
+   "D-ss AUROC :: lgbm": {
+    "mean": 1.0,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss AUROC :: rf": {
+    "mean": 0.9999,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss AUROC :: xgb": {
+    "mean": 0.9999,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss F1 :: lgbm": {
+    "mean": 0.9965,
+    "sd": 0.0002,
+    "n": 5
+   },
+   "D-ss F1 :: rf": {
+    "mean": 0.9946,
+    "sd": 0.0004,
+    "n": 5
+   },
+   "D-ss F1 :: xgb": {
+    "mean": 0.9961,
+    "sd": 0.0002,
+    "n": 5
+   },
+   "D-ss TPR@1%FPR :: lgbm": {
+    "mean": 1.0,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss TPR@1%FPR :: rf": {
+    "mean": 0.9959,
+    "sd": 0.0006,
+    "n": 5
+   },
+   "D-ss TPR@1%FPR :: xgb": {
+    "mean": 0.9989,
+    "sd": 0.001,
+    "n": 5
+   },
+   "D-ss-paired AUROC :: lgbm": {
+    "mean": 0.9999,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired AUROC :: rf": {
+    "mean": 0.9998,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired AUROC :: xgb": {
+    "mean": 0.9998,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired F1 :: lgbm": {
+    "mean": 0.991,
+    "sd": 0.0002,
+    "n": 5
+   },
+   "D-ss-paired F1 :: rf": {
+    "mean": 0.99,
+    "sd": 0.0005,
+    "n": 5
+   },
+   "D-ss-paired F1 :: xgb": {
+    "mean": 0.9898,
+    "sd": 0.0003,
+    "n": 5
+   },
+   "D-ss-paired TPR@1%FPR :: lgbm": {
+    "mean": 0.9994,
+    "sd": 0.0007,
+    "n": 5
+   },
+   "D-ss-paired TPR@1%FPR :: rf": {
+    "mean": 0.9945,
+    "sd": 0.0023,
+    "n": 5
+   },
+   "D-ss-paired TPR@1%FPR :: xgb": {
+    "mean": 0.9976,
+    "sd": 0.0018,
+    "n": 5
+   },
+   "F-pp macroF1 :: lgbm": {
+    "mean": 0.9466,
+    "sd": 0.0046,
+    "n": 5
+   },
+   "F-pp macroF1 :: rf": {
+    "mean": 0.9465,
+    "sd": 0.0081,
+    "n": 5
+   },
+   "F-pp macroF1 :: xgb": {
+    "mean": 0.946,
+    "sd": 0.004,
+    "n": 5
+   },
+   "F-pp@fam3 macroF1 :: lgbm": {
+    "mean": 0.9466,
+    "sd": 0.0046,
+    "n": 5
+   },
+   "F-pp@fam3 macroF1 :: rf": {
+    "mean": 0.9465,
+    "sd": 0.0081,
+    "n": 5
+   },
+   "F-pp@fam3 macroF1 :: xgb": {
+    "mean": 0.946,
+    "sd": 0.004,
+    "n": 5
+   },
+   "F-ss macroF1 :: lgbm": {
+    "mean": 0.8164,
+    "sd": 0.0038,
+    "n": 5
+   },
+   "F-ss macroF1 :: rf": {
+    "mean": 0.8025,
+    "sd": 0.0043,
+    "n": 5
+   },
+   "F-ss macroF1 :: xgb": {
+    "mean": 0.8172,
+    "sd": 0.0029,
+    "n": 5
+   },
+   "F-ss-paired macroF1 :: lgbm": {
+    "mean": 0.7789,
+    "sd": 0.0013,
+    "n": 5
+   },
+   "F-ss-paired macroF1 :: rf": {
+    "mean": 0.7647,
+    "sd": 0.0116,
+    "n": 5
+   },
+   "F-ss-paired macroF1 :: xgb": {
+    "mean": 0.7804,
+    "sd": 0.0045,
+    "n": 5
+   },
+   "F-ss-paired@fam3 macroF1 :: lgbm": {
+    "mean": 0.8015,
+    "sd": 0.0034,
+    "n": 5
+   },
+   "F-ss-paired@fam3 macroF1 :: rf": {
+    "mean": 0.7835,
+    "sd": 0.0057,
+    "n": 5
+   },
+   "F-ss-paired@fam3 macroF1 :: xgb": {
+    "mean": 0.7964,
+    "sd": 0.0026,
+    "n": 5
+   },
+   "F-ss@fam3 macroF1 :: lgbm": {
+    "mean": 0.8311,
+    "sd": 0.0042,
+    "n": 5
+   },
+   "F-ss@fam3 macroF1 :: rf": {
+    "mean": 0.8183,
+    "sd": 0.0051,
+    "n": 5
+   },
+   "F-ss@fam3 macroF1 :: xgb": {
+    "mean": 0.8322,
+    "sd": 0.0053,
+    "n": 5
+   }
+  }
+ },
+ "$WORK/runs/*-bl-f-srand-malconv-s*": {
+  "runs": [
+   "$WORK/runs/2026-12-09-0740-bl-f-srand-malconv-s0",
+   "$WORK/runs/2026-12-09-0740-bl-f-srand-malconv-s1",
+   "$WORK/runs/2026-12-09-0740-bl-f-srand-malconv-s2",
+   "$WORK/runs/2026-12-09-0740-bl-f-srand-malconv-s3",
+   "$WORK/runs/2026-12-09-0826-bl-f-srand-malconv-s4"
+  ],
+  "metrics": {
+   "D-ss AUROC :: malconv": {
+    "mean": 0.9993,
+    "sd": 0.0005,
+    "n": 5
+   },
+   "D-ss F1 :: malconv": {
+    "mean": 0.9919,
+    "sd": 0.0037,
+    "n": 5
+   },
+   "D-ss TPR@1%FPR :: malconv": {
+    "mean": 0.9906,
+    "sd": 0.009,
+    "n": 5
+   },
+   "D-ss-paired AUROC :: malconv": {
+    "mean": 0.9997,
+    "sd": 0.0001,
+    "n": 5
+   },
+   "D-ss-paired F1 :: malconv": {
+    "mean": 0.9913,
+    "sd": 0.0026,
+    "n": 5
+   },
+   "D-ss-paired TPR@1%FPR :: malconv": {
+    "mean": 0.9966,
+    "sd": 0.0021,
+    "n": 5
+   },
+   "F-ss macroF1 :: malconv": {
+    "mean": 0.6593,
+    "sd": 0.0381,
+    "n": 5
+   },
+   "F-ss@fam3 macroF1 :: malconv": {
+    "mean": 0.6701,
+    "sd": 0.0391,
+    "n": 5
+   }
+  }
+ },
+ "$WORK/runs/*-bl-f-srand-pktcnn-s*": {
+  "runs": [
+   "$WORK/runs/2026-12-09-0826-bl-f-srand-pktcnn-s0",
+   "$WORK/runs/2026-12-09-0832-bl-f-srand-pktcnn-s1",
+   "$WORK/runs/2026-12-09-0837-bl-f-srand-pktcnn-s2",
+   "$WORK/runs/2026-12-09-0843-bl-f-srand-pktcnn-s3",
+   "$WORK/runs/2026-12-09-0849-bl-f-srand-pktcnn-s4"
+  ],
+  "metrics": {
+   "F-pp macroF1 :: pktcnn": {
+    "mean": 0.8942,
+    "sd": 0.0078,
+    "n": 5
+   },
+   "F-pp@fam3 macroF1 :: pktcnn": {
+    "mean": 0.8942,
+    "sd": 0.0078,
+    "n": 5
+   }
+  }
+ },
+ "$WORK/runs/*-bl-f-srand-cca-hc-s*": {
+  "runs": [
+   "$WORK/runs/2026-12-05-2222-bl-f-srand-cca-hc-s0",
+   "$WORK/runs/2026-12-05-2300-bl-f-srand-cca-hc-s1",
+   "$WORK/runs/2026-12-05-2352-bl-f-srand-cca-hc-s2",
+   "$WORK/runs/2026-12-06-0041-bl-f-srand-cca-hc-s3",
+   "$WORK/runs/2026-12-06-0106-bl-f-srand-cca-hc-s4"
+  ],
+  "metrics": {
+   "D-ss AUROC :: k1": {
+    "mean": 0.981,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss AUROC :: k10": {
+    "mean": 0.9895,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss AUROC :: k5": {
+    "mean": 0.9888,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss AUROC :: lgbm": {
+    "mean": 0.9973,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss AUROC :: lr": {
+    "mean": 0.9504,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss AUROC :: mlp": {
+    "mean": 0.9977,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss F1 :: k1": {
+    "mean": 0.9832,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss F1 :: k10": {
+    "mean": 0.9768,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss F1 :: k5": {
+    "mean": 0.9793,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss F1 :: lgbm": {
+    "mean": 0.9837,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss F1 :: lr": {
+    "mean": 0.8953,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss F1 :: mlp": {
+    "mean": 0.9843,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss TPR@1%FPR :: k1": {
+    "mean": 0.0,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss TPR@1%FPR :: k10": {
+    "mean": 0.9582,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss TPR@1%FPR :: k5": {
+    "mean": 0.9667,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss TPR@1%FPR :: lgbm": {
+    "mean": 0.9739,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss TPR@1%FPR :: lr": {
+    "mean": 0.6418,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss TPR@1%FPR :: mlp": {
+    "mean": 0.9873,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired AUROC :: k1": {
+    "mean": 0.978,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired AUROC :: k10": {
+    "mean": 0.9833,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired AUROC :: k5": {
+    "mean": 0.9818,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired AUROC :: lgbm": {
+    "mean": 0.9937,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired AUROC :: lr": {
+    "mean": 0.9635,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired AUROC :: mlp": {
+    "mean": 0.9939,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired F1 :: k1": {
+    "mean": 0.9758,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired F1 :: k10": {
+    "mean": 0.9729,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired F1 :: k5": {
+    "mean": 0.973,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired F1 :: lgbm": {
+    "mean": 0.9761,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired F1 :: lr": {
+    "mean": 0.8701,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired F1 :: mlp": {
+    "mean": 0.9781,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired TPR@1%FPR :: k1": {
+    "mean": 0.961,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired TPR@1%FPR :: k10": {
+    "mean": 0.9581,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired TPR@1%FPR :: k5": {
+    "mean": 0.9645,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired TPR@1%FPR :: lgbm": {
+    "mean": 0.9709,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired TPR@1%FPR :: lr": {
+    "mean": 0.7036,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired TPR@1%FPR :: mlp": {
+    "mean": 0.9755,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-pp macroF1 :: cproto": {
+    "mean": 0.5535,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-pp macroF1 :: k1": {
+    "mean": 0.8506,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-pp macroF1 :: k10": {
+    "mean": 0.8594,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-pp macroF1 :: k5": {
+    "mean": 0.8584,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-pp macroF1 :: kb10": {
+    "mean": 0.8024,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-pp macroF1 :: kb5": {
+    "mean": 0.8353,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-pp macroF1 :: lgbm": {
+    "mean": 0.8702,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-pp macroF1 :: lr": {
+    "mean": 0.8704,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-pp macroF1 :: mlp": {
+    "mean": 0.829,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-pp@fam3 macroF1 :: cproto": {
+    "mean": 0.5535,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-pp@fam3 macroF1 :: k1": {
+    "mean": 0.8506,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-pp@fam3 macroF1 :: k10": {
+    "mean": 0.8594,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-pp@fam3 macroF1 :: k5": {
+    "mean": 0.8584,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-pp@fam3 macroF1 :: kb10": {
+    "mean": 0.8024,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-pp@fam3 macroF1 :: kb5": {
+    "mean": 0.8353,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-pp@fam3 macroF1 :: lgbm": {
+    "mean": 0.8702,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-pp@fam3 macroF1 :: lr": {
+    "mean": 0.8704,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-pp@fam3 macroF1 :: mlp": {
+    "mean": 0.829,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ps macroF1 :: cproto": {
+    "mean": 0.4562,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ps macroF1 :: k1": {
+    "mean": 0.4934,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ps macroF1 :: k10": {
+    "mean": 0.4601,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ps macroF1 :: k5": {
+    "mean": 0.4707,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ps macroF1 :: kb10": {
+    "mean": 0.4686,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ps macroF1 :: kb5": {
+    "mean": 0.4756,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ps macroF1 :: lgbm": {
+    "mean": 0.5653,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ps macroF1 :: lr": {
+    "mean": 0.6302,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ps macroF1 :: mlp": {
+    "mean": 0.5451,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ps@fam3 macroF1 :: cproto": {
+    "mean": 0.4555,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ps@fam3 macroF1 :: k1": {
+    "mean": 0.4944,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ps@fam3 macroF1 :: k10": {
+    "mean": 0.4611,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ps@fam3 macroF1 :: k5": {
+    "mean": 0.4716,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ps@fam3 macroF1 :: kb10": {
+    "mean": 0.4692,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ps@fam3 macroF1 :: kb5": {
+    "mean": 0.4764,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ps@fam3 macroF1 :: lgbm": {
+    "mean": 0.573,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ps@fam3 macroF1 :: lr": {
+    "mean": 0.6496,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ps@fam3 macroF1 :: mlp": {
+    "mean": 0.56,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-sp macroF1 :: cproto": {
+    "mean": 0.4891,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-sp macroF1 :: k1": {
+    "mean": 0.8371,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-sp macroF1 :: k10": {
+    "mean": 0.78,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-sp macroF1 :: k5": {
+    "mean": 0.788,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-sp macroF1 :: kb10": {
+    "mean": 0.8014,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-sp macroF1 :: kb5": {
+    "mean": 0.7986,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-sp macroF1 :: lgbm": {
+    "mean": 0.8565,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-sp macroF1 :: lr": {
+    "mean": 0.8035,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-sp macroF1 :: mlp": {
+    "mean": 0.8587,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-sp@fam3 macroF1 :: cproto": {
+    "mean": 0.4872,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-sp@fam3 macroF1 :: k1": {
+    "mean": 0.8371,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-sp@fam3 macroF1 :: k10": {
+    "mean": 0.78,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-sp@fam3 macroF1 :: k5": {
+    "mean": 0.788,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-sp@fam3 macroF1 :: kb10": {
+    "mean": 0.822,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-sp@fam3 macroF1 :: kb5": {
+    "mean": 0.8057,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-sp@fam3 macroF1 :: lgbm": {
+    "mean": 0.8683,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-sp@fam3 macroF1 :: lr": {
+    "mean": 0.785,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-sp@fam3 macroF1 :: mlp": {
+    "mean": 0.8478,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss macroF1 :: cproto": {
+    "mean": 0.551,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss macroF1 :: k1": {
+    "mean": 0.6917,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss macroF1 :: k10": {
+    "mean": 0.6986,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss macroF1 :: k5": {
+    "mean": 0.7123,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss macroF1 :: kb10": {
+    "mean": 0.6213,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss macroF1 :: kb5": {
+    "mean": 0.6401,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss macroF1 :: lgbm": {
+    "mean": 0.7672,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss macroF1 :: lr": {
+    "mean": 0.7216,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss macroF1 :: mlp": {
+    "mean": 0.7518,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss-paired macroF1 :: cproto": {
+    "mean": 0.6124,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss-paired macroF1 :: k1": {
+    "mean": 0.7217,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss-paired macroF1 :: k10": {
+    "mean": 0.7324,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss-paired macroF1 :: k5": {
+    "mean": 0.7336,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss-paired macroF1 :: kb10": {
+    "mean": 0.6573,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss-paired macroF1 :: kb5": {
+    "mean": 0.6837,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss-paired macroF1 :: lgbm": {
+    "mean": 0.7707,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss-paired macroF1 :: lr": {
+    "mean": 0.7584,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss-paired macroF1 :: mlp": {
+    "mean": 0.7571,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss-paired@fam3 macroF1 :: cproto": {
+    "mean": 0.6043,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss-paired@fam3 macroF1 :: k1": {
+    "mean": 0.7347,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss-paired@fam3 macroF1 :: k10": {
+    "mean": 0.7474,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss-paired@fam3 macroF1 :: k5": {
+    "mean": 0.7481,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss-paired@fam3 macroF1 :: kb10": {
+    "mean": 0.6717,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss-paired@fam3 macroF1 :: kb5": {
+    "mean": 0.7055,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss-paired@fam3 macroF1 :: lgbm": {
+    "mean": 0.7729,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss-paired@fam3 macroF1 :: lr": {
+    "mean": 0.7684,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss-paired@fam3 macroF1 :: mlp": {
+    "mean": 0.7521,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss@fam3 macroF1 :: cproto": {
+    "mean": 0.5582,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss@fam3 macroF1 :: k1": {
+    "mean": 0.6976,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss@fam3 macroF1 :: k10": {
+    "mean": 0.7214,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss@fam3 macroF1 :: k5": {
+    "mean": 0.714,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss@fam3 macroF1 :: kb10": {
+    "mean": 0.6425,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss@fam3 macroF1 :: kb5": {
+    "mean": 0.6594,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss@fam3 macroF1 :: lgbm": {
+    "mean": 0.7821,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss@fam3 macroF1 :: lr": {
+    "mean": 0.7743,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss@fam3 macroF1 :: mlp": {
+    "mean": 0.776,
+    "sd": 0.0,
+    "n": 5
+   },
+   "R p2s|full MRR :: L3": {
+    "mean": 0.5605,
+    "sd": 0.0,
+    "n": 5
+   },
+   "R p2s|full MRR :: emb": {
+    "mean": 0.1263,
+    "sd": 0.0,
+    "n": 5
+   },
+   "R p2s|same_isa MRR :: L3": {
+    "mean": 0.6402,
+    "sd": 0.0,
+    "n": 5
+   },
+   "R p2s|same_isa MRR :: emb": {
+    "mean": 0.2127,
+    "sd": 0.0,
+    "n": 5
+   },
+   "R s2p|full MRR :: L3": {
+    "mean": 0.6627,
+    "sd": 0.0,
+    "n": 5
+   },
+   "R s2p|full MRR :: emb": {
+    "mean": 0.1234,
+    "sd": 0.0,
+    "n": 5
+   },
+   "R s2p|same_isa MRR :: L3": {
+    "mean": 0.7244,
+    "sd": 0.0,
+    "n": 5
+   },
+   "R s2p|same_isa MRR :: emb": {
+    "mean": 0.1873,
+    "sd": 0.0,
+    "n": 5
+   }
+  }
+ },
+ "$WORK/runs/*-bl-f-srand-cca-frozen-s*": {
+  "runs": [
+   "$WORK/runs/2026-12-06-1554-bl-f-srand-cca-frozen-s0",
+   "$WORK/runs/2026-12-06-1555-bl-f-srand-cca-frozen-s1",
+   "$WORK/runs/2026-12-06-1554-bl-f-srand-cca-frozen-s2",
+   "$WORK/runs/2026-12-06-1555-bl-f-srand-cca-frozen-s3",
+   "$WORK/runs/2026-12-06-1556-bl-f-srand-cca-frozen-s4"
+  ],
+  "metrics": {
+   "D-ss AUROC :: k1": {
+    "mean": 0.9912,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss AUROC :: k10": {
+    "mean": 0.9979,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss AUROC :: k5": {
+    "mean": 0.9971,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss AUROC :: lgbm": {
+    "mean": 0.999,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss AUROC :: lr": {
+    "mean": 0.9641,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss AUROC :: mlp": {
+    "mean": 0.9987,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss F1 :: k1": {
+    "mean": 0.9925,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss F1 :: k10": {
+    "mean": 0.9911,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss F1 :: k5": {
+    "mean": 0.9919,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss F1 :: lgbm": {
+    "mean": 0.9898,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss F1 :: lr": {
+    "mean": 0.9084,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss F1 :: mlp": {
+    "mean": 0.992,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss TPR@1%FPR :: k1": {
+    "mean": 0.9901,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss TPR@1%FPR :: k10": {
+    "mean": 0.9877,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss TPR@1%FPR :: k5": {
+    "mean": 0.9936,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss TPR@1%FPR :: lgbm": {
+    "mean": 0.977,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss TPR@1%FPR :: lr": {
+    "mean": 0.6041,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss TPR@1%FPR :: mlp": {
+    "mean": 0.9923,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired AUROC :: k1": {
+    "mean": 0.9894,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired AUROC :: k10": {
+    "mean": 0.9962,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired AUROC :: k5": {
+    "mean": 0.9961,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired AUROC :: lgbm": {
+    "mean": 0.999,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired AUROC :: lr": {
+    "mean": 0.9688,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired AUROC :: mlp": {
+    "mean": 0.9979,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired F1 :: k1": {
+    "mean": 0.988,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired F1 :: k10": {
+    "mean": 0.9789,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired F1 :: k5": {
+    "mean": 0.9853,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired F1 :: lgbm": {
+    "mean": 0.9842,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired F1 :: lr": {
+    "mean": 0.9077,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired F1 :: mlp": {
+    "mean": 0.9852,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired TPR@1%FPR :: k1": {
+    "mean": 0.9825,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired TPR@1%FPR :: k10": {
+    "mean": 0.9755,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired TPR@1%FPR :: k5": {
+    "mean": 0.9895,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired TPR@1%FPR :: lgbm": {
+    "mean": 0.9819,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired TPR@1%FPR :: lr": {
+    "mean": 0.4683,
+    "sd": 0.0,
+    "n": 5
+   },
+   "D-ss-paired TPR@1%FPR :: mlp": {
+    "mean": 0.9866,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-pp macroF1 :: cproto": {
+    "mean": 0.5223,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-pp macroF1 :: k1": {
+    "mean": 0.9133,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-pp macroF1 :: k10": {
+    "mean": 0.9141,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-pp macroF1 :: k5": {
+    "mean": 0.9168,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-pp macroF1 :: kb10": {
+    "mean": 0.7785,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-pp macroF1 :: kb5": {
+    "mean": 0.8331,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-pp macroF1 :: lgbm": {
+    "mean": 0.8894,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-pp macroF1 :: lr": {
+    "mean": 0.8789,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-pp macroF1 :: mlp": {
+    "mean": 0.908,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-pp@fam3 macroF1 :: cproto": {
+    "mean": 0.5223,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-pp@fam3 macroF1 :: k1": {
+    "mean": 0.9133,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-pp@fam3 macroF1 :: k10": {
+    "mean": 0.9141,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-pp@fam3 macroF1 :: k5": {
+    "mean": 0.9168,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-pp@fam3 macroF1 :: kb10": {
+    "mean": 0.7785,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-pp@fam3 macroF1 :: kb5": {
+    "mean": 0.8331,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-pp@fam3 macroF1 :: lgbm": {
+    "mean": 0.8894,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-pp@fam3 macroF1 :: lr": {
+    "mean": 0.8789,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-pp@fam3 macroF1 :: mlp": {
+    "mean": 0.908,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ps macroF1 :: cproto": {
+    "mean": 0.3499,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ps macroF1 :: k1": {
+    "mean": 0.4966,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ps macroF1 :: k10": {
+    "mean": 0.5249,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ps macroF1 :: k5": {
+    "mean": 0.5314,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ps macroF1 :: kb10": {
+    "mean": 0.5472,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ps macroF1 :: kb5": {
+    "mean": 0.5422,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ps macroF1 :: lgbm": {
+    "mean": 0.4217,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ps macroF1 :: lr": {
+    "mean": 0.4836,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ps macroF1 :: mlp": {
+    "mean": 0.5126,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ps@fam3 macroF1 :: cproto": {
+    "mean": 0.3485,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ps@fam3 macroF1 :: k1": {
+    "mean": 0.4978,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ps@fam3 macroF1 :: k10": {
+    "mean": 0.5282,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ps@fam3 macroF1 :: k5": {
+    "mean": 0.5349,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ps@fam3 macroF1 :: kb10": {
+    "mean": 0.5482,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ps@fam3 macroF1 :: kb5": {
+    "mean": 0.5432,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ps@fam3 macroF1 :: lgbm": {
+    "mean": 0.4536,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ps@fam3 macroF1 :: lr": {
+    "mean": 0.4877,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ps@fam3 macroF1 :: mlp": {
+    "mean": 0.5437,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-sp macroF1 :: cproto": {
+    "mean": 0.5116,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-sp macroF1 :: k1": {
+    "mean": 0.795,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-sp macroF1 :: k10": {
+    "mean": 0.8137,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-sp macroF1 :: k5": {
+    "mean": 0.8216,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-sp macroF1 :: kb10": {
+    "mean": 0.7968,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-sp macroF1 :: kb5": {
+    "mean": 0.7881,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-sp macroF1 :: lgbm": {
+    "mean": 0.8712,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-sp macroF1 :: lr": {
+    "mean": 0.6775,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-sp macroF1 :: mlp": {
+    "mean": 0.8352,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-sp@fam3 macroF1 :: cproto": {
+    "mean": 0.5117,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-sp@fam3 macroF1 :: k1": {
+    "mean": 0.8041,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-sp@fam3 macroF1 :: k10": {
+    "mean": 0.8137,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-sp@fam3 macroF1 :: k5": {
+    "mean": 0.8216,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-sp@fam3 macroF1 :: kb10": {
+    "mean": 0.8049,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-sp@fam3 macroF1 :: kb5": {
+    "mean": 0.7967,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-sp@fam3 macroF1 :: lgbm": {
+    "mean": 0.857,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-sp@fam3 macroF1 :: lr": {
+    "mean": 0.6865,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-sp@fam3 macroF1 :: mlp": {
+    "mean": 0.84,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss macroF1 :: cproto": {
+    "mean": 0.4401,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss macroF1 :: k1": {
+    "mean": 0.8945,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss macroF1 :: k10": {
+    "mean": 0.8893,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss macroF1 :: k5": {
+    "mean": 0.8961,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss macroF1 :: kb10": {
+    "mean": 0.7388,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss macroF1 :: kb5": {
+    "mean": 0.7851,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss macroF1 :: lgbm": {
+    "mean": 0.911,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss macroF1 :: lr": {
+    "mean": 0.7697,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss macroF1 :: mlp": {
+    "mean": 0.8867,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss-paired macroF1 :: cproto": {
+    "mean": 0.4817,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss-paired macroF1 :: k1": {
+    "mean": 0.8363,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss-paired macroF1 :: k10": {
+    "mean": 0.8906,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss-paired macroF1 :: k5": {
+    "mean": 0.893,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss-paired macroF1 :: kb10": {
+    "mean": 0.7632,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss-paired macroF1 :: kb5": {
+    "mean": 0.7756,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss-paired macroF1 :: lgbm": {
+    "mean": 0.8954,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss-paired macroF1 :: lr": {
+    "mean": 0.8081,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss-paired macroF1 :: mlp": {
+    "mean": 0.8627,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss-paired@fam3 macroF1 :: cproto": {
+    "mean": 0.4789,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss-paired@fam3 macroF1 :: k1": {
+    "mean": 0.9067,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss-paired@fam3 macroF1 :: k10": {
+    "mean": 0.9423,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss-paired@fam3 macroF1 :: k5": {
+    "mean": 0.9447,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss-paired@fam3 macroF1 :: kb10": {
+    "mean": 0.8122,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss-paired@fam3 macroF1 :: kb5": {
+    "mean": 0.838,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss-paired@fam3 macroF1 :: lgbm": {
+    "mean": 0.9496,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss-paired@fam3 macroF1 :: lr": {
+    "mean": 0.8748,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss-paired@fam3 macroF1 :: mlp": {
+    "mean": 0.9269,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss@fam3 macroF1 :: cproto": {
+    "mean": 0.4609,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss@fam3 macroF1 :: k1": {
+    "mean": 0.9398,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss@fam3 macroF1 :: k10": {
+    "mean": 0.9386,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss@fam3 macroF1 :: k5": {
+    "mean": 0.9373,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss@fam3 macroF1 :: kb10": {
+    "mean": 0.7741,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss@fam3 macroF1 :: kb5": {
+    "mean": 0.85,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss@fam3 macroF1 :: lgbm": {
+    "mean": 0.947,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss@fam3 macroF1 :: lr": {
+    "mean": 0.8324,
+    "sd": 0.0,
+    "n": 5
+   },
+   "F-ss@fam3 macroF1 :: mlp": {
+    "mean": 0.9037,
+    "sd": 0.0,
+    "n": 5
+   },
+   "R p2s|full MRR :: L3": {
+    "mean": 0.5605,
+    "sd": 0.0,
+    "n": 5
+   },
+   "R p2s|full MRR :: emb": {
+    "mean": 0.1774,
+    "sd": 0.0,
+    "n": 5
+   },
+   "R p2s|same_isa MRR :: L3": {
+    "mean": 0.6402,
+    "sd": 0.0,
+    "n": 5
+   },
+   "R p2s|same_isa MRR :: emb": {
+    "mean": 0.2619,
+    "sd": 0.0,
+    "n": 5
+   },
+   "R s2p|full MRR :: L3": {
+    "mean": 0.6627,
+    "sd": 0.0,
+    "n": 5
+   },
+   "R s2p|full MRR :: emb": {
+    "mean": 0.1595,
+    "sd": 0.0,
+    "n": 5
+   },
+   "R s2p|same_isa MRR :: L3": {
+    "mean": 0.7244,
+    "sd": 0.0,
+    "n": 5
+   },
+   "R s2p|same_isa MRR :: emb": {
+    "mean": 0.2352,
+    "sd": 0.0,
+    "n": 5
+   }
+  }
+ }
+}

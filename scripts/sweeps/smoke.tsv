@@ -1,0 +1,9 @@
+# name	kind	args  (smoke sweep on the synthetic data: checks the queue and the modes)
+sw-frozen	frozen	--max-static 512 --max-net 512
+sw-A	train	--nopcap A --batch 32 --dry-run
+sw-ABE	train	--nopcap ABE --runs multi --batch 32 --dry-run
+sw-ABEC-perview	train	--nopcap ABEC --per-view-lora --proj linear --batch 32 --dry-run
+sw-samearch-learntau	train	--same-arch --learn-tau --batch 32 --dry-run
+sw-frozen-mlp	train	--lora-targets none --proj mlp --proj-dim 256 --batch 32 --dry-run
+sw-r8-attn	train	--lora-r 8 --lora-alpha 16 --lora-targets attn --batch 32 --dry-run
+sw-active	train	--train-pairs active --runs one --batch 32 --dry-run

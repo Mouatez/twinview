@@ -1,0 +1,974 @@
+{
+ "figure": "g01_forest",
+ "size_in": [
+  5.48,
+  3.62
+ ],
+ "git": "ca851c319f019ef6c77cebaf2f125b4855462e23",
+ "work": "$WORK",
+ "generator": "src/full/paper/g01_*.py",
+ "shows": "\u0394 vs TwinView (5 seeds) per config and task, random-split test, 95 % CI of the difference",
+ "sources": [
+  "t06_ablation.build() (xeval test metrics; per-seed values from xagg agg.json when it exists)",
+  "baseline runs bl-f-srand-* metrics.json (fixed model as in T3)"
+ ],
+ "ci": "over seeds: n >= 2: Welch t(min(n, n0) - 1) * sqrt(sd\u00b2/n + sd0\u00b2/n0); 1 run: t(n0 - 1) * sd0 * sqrt(1 + 1/n0) (prediction interval from the full model's seed spread)",
+ "runs": {
+  "full": [
+   "2026-12-05-2157-xv-f-srand-jv3-s0",
+   "2026-12-05-2157-xv-f-srand-jv3-s1",
+   "2026-12-05-2158-xv-f-srand-jv3-s2",
+   "2026-12-05-2158-xv-f-srand-jv3-s3",
+   "2026-12-05-2158-xv-f-srand-jv3-s4"
+  ],
+  "frozen encoder": [
+   "2026-12-06-0437-xv-f-srand-x0-s0"
+  ],
+  "contrastive pair loss only": [
+   "2026-12-06-0438-xv-f-srand-x1-s0",
+   "2026-12-06-1456-xv-f-srand-x1-s1",
+   "2026-12-07-0127-xv-f-srand-x1-s2"
+  ],
+  "no firmware negatives": [
+   "2026-12-06-0439-xv-f-srand-x2-s0",
+   "2026-12-06-1703-xv-f-srand-x2-s1",
+   "2026-12-07-0137-xv-f-srand-x2-s2"
+  ],
+  "no family term": [
+   "2026-12-06-0442-xv-f-srand-x3-s0",
+   "2026-12-06-1754-xv-f-srand-x3-s1",
+   "2026-12-07-0143-xv-f-srand-x3-s2"
+  ],
+  "no static pairs": [
+   "2026-12-06-0449-xv-f-srand-x4a-s0",
+   "2026-12-06-1800-xv-f-srand-x4a-s1",
+   "2026-12-07-0206-xv-f-srand-x4a-s2"
+  ],
+  "no network pairs": [
+   "2026-12-06-0449-xv-f-srand-x4b-s0",
+   "2026-12-06-1811-xv-f-srand-x4b-s1",
+   "2026-12-07-0431-xv-f-srand-x4b-s2"
+  ],
+  "no false-negative mask": [
+   "2026-12-06-0454-xv-f-srand-x5-s0",
+   "2026-12-06-1822-xv-f-srand-x5-s1",
+   "2026-12-07-0503-xv-f-srand-x5-s2"
+  ],
+  "no view prefix": [
+   "2026-12-06-0740-xv-f-srand-x8-s0",
+   "2026-12-06-1827-xv-f-srand-x8-s1",
+   "2026-12-07-0514-xv-f-srand-x8-s2"
+  ],
+  "hashed-token MLP": [
+   "2026-12-06-0802-xv-f-srand-x7hm-s0",
+   "2026-12-06-2051-xv-f-srand-x7hm-s1",
+   "2026-12-07-0625-xv-f-srand-x7hm-s2"
+  ],
+  "no shortcut masks (leaky)": [
+   "2026-12-06-0811-xv-f-srand-leaky-s0",
+   "2026-12-06-2105-xv-f-srand-leaky-s1",
+   "2026-12-07-0633-xv-f-srand-leaky-s2"
+  ],
+  "more toolchain masks": [
+   "2026-12-06-0818-xv-f-srand-m1-s0",
+   "2026-12-06-2116-xv-f-srand-m1-s1",
+   "2026-12-07-0651-xv-f-srand-m1-s2"
+  ],
+  "header-only network text": [
+   "2026-12-06-1011-xv-f-srand-nh-s0",
+   "2026-12-06-2352-xv-f-srand-nh-s1",
+   "2026-12-07-0736-xv-f-srand-nh-s2"
+  ],
+  "protocol-only network text": [
+   "2026-12-06-1035-xv-f-srand-np-s0",
+   "2026-12-07-0026-xv-f-srand-np-s1",
+   "2026-12-07-0837-xv-f-srand-np-s2"
+  ],
+  "drop header": [
+   "2026-12-06-1119-xv-f-srand-drop-s1-s0"
+  ],
+  "drop strings": [
+   "2026-12-06-1129-xv-f-srand-drop-s3-s0"
+  ],
+  "drop imports": [
+   "2026-12-06-1129-xv-f-srand-drop-s4-s0"
+  ],
+  "drop cross-ISA atoms": [
+   "2026-12-06-1252-xv-f-srand-drop-sb-s0"
+  ],
+  "drop endpoints": [
+   "2026-12-06-1348-xv-f-srand-drop-n2-s0"
+  ],
+  "drop protocol mix": [
+   "2026-12-06-1414-xv-f-srand-drop-n3-s0"
+  ],
+  "frozen encoder + CCA": [
+   "2026-12-06-1554-bl-f-srand-cca-frozen-s0",
+   "2026-12-06-1555-bl-f-srand-cca-frozen-s1",
+   "2026-12-06-1554-bl-f-srand-cca-frozen-s2",
+   "2026-12-06-1555-bl-f-srand-cca-frozen-s3",
+   "2026-12-06-1556-bl-f-srand-cca-frozen-s4"
+  ],
+  "hand-made features + CCA": [
+   "2026-12-05-2222-bl-f-srand-cca-hc-s0",
+   "2026-12-05-2300-bl-f-srand-cca-hc-s1",
+   "2026-12-05-2352-bl-f-srand-cca-hc-s2",
+   "2026-12-06-0041-bl-f-srand-cca-hc-s3",
+   "2026-12-06-0106-bl-f-srand-cca-hc-s4"
+  ],
+  "hand-made + LightGBM": [
+   "2026-12-09-0750-bl-f-srand-trees-notool-s0",
+   "2026-12-09-0806-bl-f-srand-trees-notool-s1",
+   "2026-12-09-0824-bl-f-srand-trees-notool-s2",
+   "2026-12-09-0845-bl-f-srand-trees-notool-s3",
+   "2026-12-09-0904-bl-f-srand-trees-notool-s4"
+  ],
+  "MalConv": [
+   "2026-12-09-0740-bl-f-srand-malconv-s0",
+   "2026-12-09-0740-bl-f-srand-malconv-s1",
+   "2026-12-09-0740-bl-f-srand-malconv-s2",
+   "2026-12-09-0740-bl-f-srand-malconv-s3",
+   "2026-12-09-0826-bl-f-srand-malconv-s4"
+  ],
+  "packet CNN": [
+   "2026-12-09-0826-bl-f-srand-pktcnn-s0",
+   "2026-12-09-0832-bl-f-srand-pktcnn-s1",
+   "2026-12-09-0837-bl-f-srand-pktcnn-s2",
+   "2026-12-09-0843-bl-f-srand-pktcnn-s3",
+   "2026-12-09-0849-bl-f-srand-pktcnn-s4"
+  ]
+ },
+ "values": {
+  "R s\u2192p": {
+   "full": 0.249957,
+   "rows": {
+    "frozen encoder": [
+     -0.209642,
+     -0.225737,
+     -0.193547
+    ],
+    "contrastive pair loss only": [
+     -0.025383,
+     -0.038,
+     -0.012766
+    ],
+    "no firmware negatives": [
+     -0.051253,
+     -0.077056,
+     -0.02545
+    ],
+    "no family term": [
+     0.002911,
+     -0.020154,
+     0.025976
+    ],
+    "no static pairs": [
+     -0.000321,
+     -0.01402,
+     0.013378
+    ],
+    "no network pairs": [
+     0.009342,
+     -0.004085,
+     0.022769
+    ],
+    "no false-negative mask": [
+     0.073438,
+     0.051718,
+     0.095158
+    ],
+    "no view prefix": [
+     0.000699,
+     -0.025655,
+     0.027054
+    ],
+    "hashed-token MLP": [
+     0.015284,
+     0.002867,
+     0.027702
+    ],
+    "no shortcut masks (leaky)": [
+     0.387113,
+     0.35774,
+     0.416486
+    ],
+    "more toolchain masks": [
+     0.002128,
+     -0.025499,
+     0.029755
+    ],
+    "header-only network text": [
+     0.004393,
+     -0.027972,
+     0.036758
+    ],
+    "protocol-only network text": [
+     -0.20918,
+     -0.22758,
+     -0.19078
+    ],
+    "drop header": [
+     0.009908,
+     -0.006187,
+     0.026003
+    ],
+    "drop strings": [
+     -0.084352,
+     -0.100447,
+     -0.068257
+    ],
+    "drop imports": [
+     -0.004432,
+     -0.020527,
+     0.011663
+    ],
+    "drop cross-ISA atoms": [
+     -0.008182,
+     -0.024277,
+     0.007913
+    ],
+    "drop endpoints": [
+     -0.019914,
+     -0.036009,
+     -0.003819
+    ],
+    "drop protocol mix": [
+     -0.005131,
+     -0.021226,
+     0.010964
+    ],
+    "frozen encoder + CCA": [
+     -0.014725,
+     -0.021296,
+     -0.008154
+    ],
+    "hand-made features + CCA": [
+     -0.06269,
+     -0.069261,
+     -0.056119
+    ],
+    "hand-made + LightGBM": null,
+    "MalConv": null,
+    "packet CNN": null
+   }
+  },
+  "R p\u2192s": {
+   "full": 0.277733,
+   "rows": {
+    "frozen encoder": [
+     -0.236646,
+     -0.25452,
+     -0.218772
+    ],
+    "contrastive pair loss only": [
+     -0.051821,
+     -0.07899,
+     -0.024653
+    ],
+    "no firmware negatives": [
+     -0.05797,
+     -0.077398,
+     -0.038543
+    ],
+    "no family term": [
+     -0.00585,
+     -0.032573,
+     0.020873
+    ],
+    "no static pairs": [
+     0.006606,
+     -0.011381,
+     0.024593
+    ],
+    "no network pairs": [
+     0.0052,
+     -0.010541,
+     0.02094
+    ],
+    "no false-negative mask": [
+     0.074878,
+     0.060836,
+     0.08892
+    ],
+    "no view prefix": [
+     -0.000514,
+     -0.01308,
+     0.012052
+    ],
+    "hashed-token MLP": [
+     0.02966,
+     0.018198,
+     0.041122
+    ],
+    "no shortcut masks (leaky)": [
+     0.356083,
+     0.325632,
+     0.386534
+    ],
+    "more toolchain masks": [
+     -0.008165,
+     -0.020507,
+     0.004177
+    ],
+    "header-only network text": [
+     -0.003184,
+     -0.051988,
+     0.045619
+    ],
+    "protocol-only network text": [
+     -0.218466,
+     -0.229957,
+     -0.206974
+    ],
+    "drop header": [
+     0.000619,
+     -0.017255,
+     0.018493
+    ],
+    "drop strings": [
+     -0.101726,
+     -0.1196,
+     -0.083852
+    ],
+    "drop imports": [
+     0.000177,
+     -0.017697,
+     0.018051
+    ],
+    "drop cross-ISA atoms": [
+     -0.006382,
+     -0.024256,
+     0.011492
+    ],
+    "drop endpoints": [
+     -0.006198,
+     -0.024072,
+     0.011676
+    ],
+    "drop protocol mix": [
+     -0.003842,
+     -0.021716,
+     0.014032
+    ],
+    "frozen encoder + CCA": [
+     -0.015877,
+     -0.023174,
+     -0.00858
+    ],
+    "hand-made features + CCA": [
+     -0.065003,
+     -0.0723,
+     -0.057706
+    ],
+    "hand-made + LightGBM": null,
+    "MalConv": null,
+    "packet CNN": null
+   }
+  },
+  "F-ss": {
+   "full": 0.941293,
+   "rows": {
+    "frozen encoder": [
+     -0.006538,
+     -0.034324,
+     0.021249
+    ],
+    "contrastive pair loss only": [
+     0.023029,
+     0.004686,
+     0.041372
+    ],
+    "no firmware negatives": [
+     -0.005579,
+     -0.032498,
+     0.021341
+    ],
+    "no family term": [
+     -0.002049,
+     -0.029538,
+     0.025441
+    ],
+    "no static pairs": [
+     -0.00042,
+     -0.055596,
+     0.054755
+    ],
+    "no network pairs": [
+     -0.000178,
+     -0.056722,
+     0.056366
+    ],
+    "no false-negative mask": [
+     0.004966,
+     -0.023218,
+     0.033151
+    ],
+    "no view prefix": [
+     0.007248,
+     -0.026383,
+     0.040878
+    ],
+    "hashed-token MLP": [
+     -0.029695,
+     -0.076667,
+     0.017277
+    ],
+    "no shortcut masks (leaky)": [
+     0.004134,
+     -0.020612,
+     0.028879
+    ],
+    "more toolchain masks": [
+     -0.011322,
+     -0.034487,
+     0.011843
+    ],
+    "header-only network text": [
+     0.000688,
+     -0.030645,
+     0.032021
+    ],
+    "protocol-only network text": [
+     -0.003448,
+     -0.043175,
+     0.036279
+    ],
+    "drop header": [
+     -0.007778,
+     -0.035564,
+     0.020009
+    ],
+    "drop strings": [
+     -0.002754,
+     -0.03054,
+     0.025033
+    ],
+    "drop imports": [
+     -0.022771,
+     -0.050557,
+     0.005016
+    ],
+    "drop cross-ISA atoms": [
+     -0.097042,
+     -0.124828,
+     -0.069255
+    ],
+    "drop endpoints": [
+     0.017537,
+     -0.010249,
+     0.045324
+    ],
+    "drop protocol mix": [
+     0.002105,
+     -0.025681,
+     0.029892
+    ],
+    "frozen encoder + CCA": [
+     -0.108851,
+     -0.120194,
+     -0.097507
+    ],
+    "hand-made features + CCA": [
+     -0.167005,
+     -0.178348,
+     -0.155661
+    ],
+    "hand-made + LightGBM": [
+     -0.107798,
+     -0.120536,
+     -0.095061
+    ],
+    "MalConv": [
+     -0.271174,
+     -0.320983,
+     -0.221365
+    ],
+    "packet CNN": null
+   }
+  },
+  "F-pp": {
+   "full": 0.906611,
+   "rows": {
+    "frozen encoder": [
+     -0.00336,
+     -0.10374,
+     0.09702
+    ],
+    "contrastive pair loss only": [
+     0.022411,
+     -0.041815,
+     0.086637
+    ],
+    "no firmware negatives": [
+     0.002925,
+     -0.061791,
+     0.067642
+    ],
+    "no family term": [
+     -0.000954,
+     -0.07328,
+     0.071371
+    ],
+    "no static pairs": [
+     0.028879,
+     -0.039615,
+     0.097373
+    ],
+    "no network pairs": [
+     0.022171,
+     -0.043759,
+     0.0881
+    ],
+    "no false-negative mask": [
+     0.002193,
+     -0.061771,
+     0.066156
+    ],
+    "no view prefix": [
+     -0.020858,
+     -0.108166,
+     0.066449
+    ],
+    "hashed-token MLP": [
+     -0.066413,
+     -0.146619,
+     0.013794
+    ],
+    "no shortcut masks (leaky)": [
+     0.030484,
+     -0.039476,
+     0.100445
+    ],
+    "more toolchain masks": [
+     -0.001651,
+     -0.094864,
+     0.091561
+    ],
+    "header-only network text": [
+     -0.009788,
+     -0.111612,
+     0.092035
+    ],
+    "protocol-only network text": [
+     -0.259474,
+     -0.325432,
+     -0.193517
+    ],
+    "drop header": [
+     0.013966,
+     -0.086414,
+     0.114346
+    ],
+    "drop strings": [
+     0.001583,
+     -0.098797,
+     0.101963
+    ],
+    "drop imports": [
+     0.008802,
+     -0.091578,
+     0.109182
+    ],
+    "drop cross-ISA atoms": [
+     -0.018007,
+     -0.118387,
+     0.082373
+    ],
+    "drop endpoints": [
+     -0.064995,
+     -0.165375,
+     0.035385
+    ],
+    "drop protocol mix": [
+     -0.001885,
+     -0.102265,
+     0.098495
+    ],
+    "frozen encoder + CCA": [
+     -0.02774,
+     -0.06872,
+     0.01324
+    ],
+    "hand-made features + CCA": [
+     -0.036198,
+     -0.077178,
+     0.004782
+    ],
+    "hand-made + LightGBM": [
+     0.039978,
+     -0.001406,
+     0.081362
+    ],
+    "MalConv": null,
+    "packet CNN": [
+     -0.012434,
+     -0.054552,
+     0.029684
+    ]
+   }
+  },
+  "F-sp": {
+   "full": 0.924076,
+   "rows": {
+    "frozen encoder": [
+     -0.614422,
+     -0.661447,
+     -0.567397
+    ],
+    "contrastive pair loss only": [
+     -0.035532,
+     -0.141383,
+     0.070319
+    ],
+    "no firmware negatives": [
+     -0.01435,
+     -0.065699,
+     0.037
+    ],
+    "no family term": [
+     -0.029665,
+     -0.173795,
+     0.114465
+    ],
+    "no static pairs": [
+     -0.023794,
+     -0.099656,
+     0.052068
+    ],
+    "no network pairs": [
+     0.008628,
+     -0.030255,
+     0.04751
+    ],
+    "no false-negative mask": [
+     -0.013153,
+     -0.05634,
+     0.030034
+    ],
+    "no view prefix": [
+     0.002254,
+     -0.045776,
+     0.050284
+    ],
+    "hashed-token MLP": [
+     -0.044197,
+     -0.079168,
+     -0.009227
+    ],
+    "no shortcut masks (leaky)": [
+     0.000811,
+     -0.070786,
+     0.072407
+    ],
+    "more toolchain masks": [
+     -0.004651,
+     -0.046154,
+     0.036853
+    ],
+    "header-only network text": [
+     0.005582,
+     -0.033392,
+     0.044555
+    ],
+    "protocol-only network text": [
+     -0.27869,
+     -0.308548,
+     -0.248832
+    ],
+    "drop header": [
+     0.011667,
+     -0.035358,
+     0.058692
+    ],
+    "drop strings": [
+     -0.016606,
+     -0.063631,
+     0.030419
+    ],
+    "drop imports": [
+     0.012326,
+     -0.034699,
+     0.059351
+    ],
+    "drop cross-ISA atoms": [
+     0.003493,
+     -0.043532,
+     0.050518
+    ],
+    "drop endpoints": [
+     -0.090846,
+     -0.137871,
+     -0.043821
+    ],
+    "drop protocol mix": [
+     -0.020677,
+     -0.067702,
+     0.026348
+    ],
+    "frozen encoder + CCA": [
+     -0.237541,
+     -0.256739,
+     -0.218343
+    ],
+    "hand-made features + CCA": [
+     -0.139099,
+     -0.158297,
+     -0.119901
+    ],
+    "hand-made + LightGBM": null,
+    "MalConv": null,
+    "packet CNN": null
+   }
+  },
+  "F-ps": {
+   "full": 0.877033,
+   "rows": {
+    "frozen encoder": [
+     -0.472687,
+     -0.517609,
+     -0.427765
+    ],
+    "contrastive pair loss only": [
+     -0.381474,
+     -0.491505,
+     -0.271443
+    ],
+    "no firmware negatives": [
+     0.029652,
+     -0.021214,
+     0.080518
+    ],
+    "no family term": [
+     -0.283526,
+     -0.399847,
+     -0.167205
+    ],
+    "no static pairs": [
+     0.038188,
+     -0.040832,
+     0.117209
+    ],
+    "no network pairs": [
+     0.004763,
+     -0.053562,
+     0.063088
+    ],
+    "no false-negative mask": [
+     -0.036697,
+     -0.085724,
+     0.012331
+    ],
+    "no view prefix": [
+     0.00099,
+     -0.042528,
+     0.044507
+    ],
+    "hashed-token MLP": [
+     -0.128448,
+     -0.356474,
+     0.099578
+    ],
+    "no shortcut masks (leaky)": [
+     -0.035461,
+     -0.071988,
+     0.001065
+    ],
+    "more toolchain masks": [
+     -0.024771,
+     -0.086002,
+     0.036459
+    ],
+    "header-only network text": [
+     0.000106,
+     -0.101579,
+     0.10179
+    ],
+    "protocol-only network text": [
+     -0.271822,
+     -0.480688,
+     -0.062957
+    ],
+    "drop header": [
+     -0.068465,
+     -0.113387,
+     -0.023543
+    ],
+    "drop strings": [
+     -0.057483,
+     -0.102405,
+     -0.012561
+    ],
+    "drop imports": [
+     -0.044465,
+     -0.089387,
+     0.000457
+    ],
+    "drop cross-ISA atoms": [
+     -0.083454,
+     -0.128376,
+     -0.038532
+    ],
+    "drop endpoints": [
+     -0.007717,
+     -0.052639,
+     0.037205
+    ],
+    "drop protocol mix": [
+     0.013522,
+     -0.0314,
+     0.058444
+    ],
+    "frozen encoder + CCA": [
+     -0.389308,
+     -0.407647,
+     -0.370969
+    ],
+    "hand-made features + CCA": [
+     -0.227422,
+     -0.245761,
+     -0.209083
+    ],
+    "hand-made + LightGBM": null,
+    "MalConv": null,
+    "packet CNN": null
+   }
+  },
+  "D-ss F1": {
+   "full": 0.999014,
+   "rows": {
+    "frozen encoder": [
+     -0.002079,
+     -0.002993,
+     -0.001166
+    ],
+    "contrastive pair loss only": [
+     -0.00871,
+     -0.02067,
+     0.00325
+    ],
+    "no firmware negatives": [
+     -0.002045,
+     -0.004061,
+     -2.8e-05
+    ],
+    "no family term": [
+     0.000109,
+     -0.001211,
+     0.001429
+    ],
+    "no static pairs": [
+     -0.000696,
+     -0.001407,
+     1.6e-05
+    ],
+    "no network pairs": [
+     0.0,
+     -0.001,
+     0.001
+    ],
+    "no false-negative mask": [
+     -0.000329,
+     -0.001121,
+     0.000463
+    ],
+    "no view prefix": [
+     0.000219,
+     -0.000421,
+     0.000858
+    ],
+    "hashed-token MLP": [
+     -0.00066,
+     -0.0028,
+     0.00148
+    ],
+    "no shortcut masks (leaky)": [
+     -7.3e-05,
+     -0.000882,
+     0.000736
+    ],
+    "more toolchain masks": [
+     -0.001167,
+     -0.001879,
+     -0.000455
+    ],
+    "header-only network text": [
+     -0.000184,
+     -0.001428,
+     0.001061
+    ],
+    "protocol-only network text": [
+     -0.0,
+     -0.001754,
+     0.001754
+    ],
+    "drop header": [
+     -0.000218,
+     -0.001132,
+     0.000695
+    ],
+    "drop strings": [
+     0.00011,
+     -0.000804,
+     0.001023
+    ],
+    "drop imports": [
+     0.000219,
+     -0.000695,
+     0.001132
+    ],
+    "drop cross-ISA atoms": [
+     1e-06,
+     -0.000913,
+     0.000914
+    ],
+    "drop endpoints": [
+     -0.000219,
+     -0.001133,
+     0.000694
+    ],
+    "drop protocol mix": [
+     0.000438,
+     -0.000476,
+     0.001351
+    ],
+    "frozen encoder + CCA": [
+     -0.090594,
+     -0.090967,
+     -0.090221
+    ],
+    "hand-made features + CCA": [
+     -0.10374,
+     -0.104113,
+     -0.103367
+    ],
+    "hand-made + LightGBM": [
+     -0.00222,
+     -0.003307,
+     -0.001132
+    ],
+    "MalConv": [
+     -0.007109,
+     -0.011686,
+     -0.002533
+    ],
+    "packet CNN": null
+   }
+  }
+ },
+ "clipped": {
+  "R s\u2192p": {
+   "no shortcut masks (leaky)": 0.387
+  },
+  "R p\u2192s": {
+   "no shortcut masks (leaky)": 0.356
+  },
+  "F-pp": {
+   "protocol-only network text": -0.259
+  },
+  "D-ss F1": {
+   "frozen encoder + CCA": -0.091,
+   "hand-made features + CCA": -0.104
+  }
+ },
+ "note": "in parentheses: number of seeds; open marker = 1 run; arrows = \u0394 outside the panel range (values in clipped)"
+}

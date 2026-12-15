@@ -1,0 +1,38 @@
+{
+ "name": "c3-lean-abec",
+ "source_runs": "runs/*-s3r2-c3-lean-abec-s{0,1,2}",
+ "note": "Lean + ABEC (C is an ablation in docs/seed.md). Primary 0.869 +- 0.004 (tie); best det iotfw-holdout 0.997, famS +0.03..+0.04 vs anchor s0, campaign N 0.979. Cost 28 min, 3.6 GB.",
+ "data": {
+  "static_spec": "S123456-json-512",
+  "net_spec": "N234-json-512",
+  "file": "data/stage3/S123456-json-512__N234-json-512.jsonl",
+  "builder": "src/feas/stage3_build.py"
+ },
+ "train_args": {
+  "pool": "mean",
+  "lr": 0.0002,
+  "tau": 0.05,
+  "learn_tau": false,
+  "batch": 32,
+  "min_steps": 300,
+  "runs": "random",
+  "train_pairs": "active",
+  "select_metric": "act_sa_mean",
+  "patience": 1000,
+  "proj": "none",
+  "per_view_lora": false,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "lora_r": 8,
+  "lora_alpha": 16,
+  "lora_targets": "attn",
+  "nopcap": "ABEC",
+  "lam": 0.5,
+  "max_static": 576,
+  "max_net": 576
+ },
+ "train_cli": "--pool mean --lr 0.0002 --tau 0.05 --batch 32 --min-steps 300 --runs random --train-pairs active --select-metric act_sa_mean --patience 1000 --proj none --lora-r 8 --lora-alpha 16 --lora-targets attn --nopcap ABEC --lam 0.5 --max-static 576 --max-net 576"
+}

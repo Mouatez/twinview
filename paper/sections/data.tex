@@ -1,0 +1,103 @@
+\section{Data and Leak-Free Protocol}
+\label{sec:data}
+
+\subsection{Corpora}
+Table~\ref{tab:data} lists the corpora.
+
+\paragraph{Paired malware.}
+The core set has \num{10668} IoT malware binaries and \num{14972} sandbox runs, one pcap per run.
+The runs come from the sandbox that also made the pcaps of Torabi et al.~\cite{torabi2020inferring}.
+It emulates the full system of the ISA in QEMU, with a Debian~7 guest (Linux~3.2), for x86, x86-64, ARM, MIPS (both byte orders) and PowerPC.
+After a boot of 10~minutes, the sample runs as root, and QEMU records the traffic of the guest network card for 30~minutes (median pcap length \num{1898}\,s).
+The guest uses the QEMU user-mode network (NAT through the host).
+\num{4557} binaries have an active run; the others make only noise or fewer than 10 packets.
+We queried VirusTotal for every binary: VirusTotal knows \num{8271} of them, and AVClass2~\cite{sebastian2020avclass2} gives a family for \num{7122} (gafgyt \num{4984}, mirai \num{1923}, tsunami 166, other 49).
+The first-submission dates span 2016--2020.
+\num{2397} binaries are unknown to VirusTotal; we keep them for the open-world tests (\S\ref{sec:rq5}).
+
+\paragraph{Static-only malware.}
+\iotmal has \num{72777} IoT malware binaries without traffic, mostly mirai, with VirusTotal last-scan dates of 2019--2022.
+It is a cleaned copy of a larger IoT malware collection: ELF files of 7 ISAs only, UPX-packed files removed, and TLSH clusters for the splits.
+\msrc has \num{1288} binaries that we built from leaked source code: 6 families, 7 ISAs and 4 optimization levels.
+The builds use gcc 15.3.0 with a static uClibc-ng; all are stripped.
+Three more corpora serve only the robustness tests (\S\ref{sec:fixed}); Appendix~\ref{app:corpora} gives their build details.
+\mollvm rebuilds the \msrc sources with OLLVM passes.
+\iotobf is a larger sweep of OLLVM (\obfO) and xOLLVM (\obfX) options over the same sources.
+\upxpairs has \num{49522} UPX-packed malware binaries, each with its copy unpacked by \texttt{upx -d}.
+
+\paragraph{Benign firmware.}
+\iotfw has \num{202317} distinct ELF files from \num{3660} real firmware images (vendor portals, FirmAE, the Internet Archive and OpenWrt), in 363 image groups.
+We use the \num{117206} executables in the ISAs of the paired set; they come from 330 of the image groups.
+\iotfw is the only benign source; we do not mix benign corpora, so that a corpus cue cannot act as a label inside the benign class.
+
+\begin{table}[!tbp]
+\caption{Corpora and the \Srand split (units: binaries or runs).}
+\label{tab:data}
+\footnotesize
+\begin{tabular}{@{}lrp{6.2cm}@{}}
+\toprule
+Corpus & Units & Content and use \\
+\midrule
+Paired malware & \num{10668} / \num{14972} & binaries / runs; \num{4557} active; VT known \num{8271}; train, all tasks \\
+\iotmal (static malware) & \num{72777} & 2019--22, mostly mirai; $(s,s)$ pairs, family support, cross-dataset test \\
+\msrc (built from source) & \num{1288} & 6 families $\times$ 7 ISAs $\times$ 4 opt.\ levels; natural positives, variant test \\
+\iotfw (benign firmware) & \num{117206} & executables of \num{3660} images; benign side, realistic-prevalence pool \\
+\mollvm / \iotobf / \upxpairs & \num{1744} / \num{18617} / \num{49522} & OLLVM builds; OLLVM and xOLLVM builds; packed + unpacked copy; robustness tests only \\
+\midrule
+\Srand: paired binaries & \num{7270} / \num{1681} / \num{1717} & train / val / test \\
+\Srand: runs & \num{9848} / \num{2289} / \num{2835} & train / val / test \\
+\Srand: \iotmal & \num{14000} / \num{2746} / \num{2847} & train / val / test \\
+\Srand: \iotfw & \num{14000} / \num{3000} / \num{3000} & train / val / test (by image group) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!tbp]
+  \centering
+  \includegraphics[width=\linewidth]{g09_sankey}
+  \caption{Static-only malware and firmware train the encoder although they have no traffic. Data flow of the \Srand split: (a) binaries, (b) runs. Band width = number of units. Paired malware feeds all tasks; static-only malware (\iotmal and \msrc) and firmware train the encoder through the $(s,s)$ pairs and the benign term. 10\,362 runs keep no traffic after the noise filter.}
+  \label{fig:sankey}
+  \Description{A Sankey diagram from the three corpora through the train, validation and test parts to the task groups.}
+\end{figure}
+
+\subsection{Splits}
+\label{sec:splits}
+All splits are by binary hash, never by run, so that two runs of one binary never sit in two parts.\footnote{The hash lists of all splits are in the dataset repository, \dataurl.} Fig.~\ref{fig:sankey} shows how the units of the main split flow into the parts and the tasks.
+A near-duplicate group never crosses two parts.
+For paired malware and \iotmal, a group is a single-linkage cluster of TLSH distance $\le 30$, computed from the file bytes.
+For \iotfw, a group is a firmware image group.
+In \Srand and \Scamp, TLSH edges also join \iotfw image groups (up to \num{3000} binaries per group), and each \msrc build target (source tree and program) is a group.
+\begin{itemize}
+  \item \textbf{\Srand} (main): 70/15/15 by hash, stratified by ISA group, activity and family.
+  \item \textbf{\Scamp}: campaign-disjoint. A campaign is a connected component of binaries that share a C2 IP or domain; no campaign crosses two parts.
+  \item \textbf{\Stime} and \textbf{quarterly windows}: by the VirusTotal first-submission date (\S\ref{sec:drift}).
+  \item \textbf{\Sunk}: train on VirusTotal-known binaries; test on the \num{2397} unknown ones.
+  \item \textbf{Leave-one-out}: one family or one ISA stays out of training; \msrc pnscan and redmenshen never enter training.
+\end{itemize}
+
+\subsection{Shortcut probes}
+\label{sec:probes}
+Before any training, we measure how far a single metadata cue separates malware from firmware.
+The link type alone (static or dynamic) reaches an AUROC of 0.979, the libc family 0.876, and the stripped state 0.707 (paired malware against \iotfw).
+These values set the floor that a detector must beat.
+We also build a \emph{matched} test set: malware and firmware units with the same ISA, link type, stripped state and size bin.
+A detector that uses only these cues falls to chance on this set.
+For retrieval, a raw C2 string match is a leak bound: it shows how much of the link is C2 identity.
+
+\subsection{Statistics and reporting}
+\label{sec:stats}
+We train 5 seeds for the main models and the baselines, and 3 seeds for the ablations and the generalization runs. The group drops, the leave-one-ISA-out runs and the training-size runs have 1 seed.
+A cell gives the mean $\pm$ SD over the seeds.
+The 95\,\% confidence interval comes from a cluster bootstrap over near-duplicate groups (\num{1000} draws), or from a $t$ interval over the seeds when no bootstrap exists.
+We call a difference \emph{clear} when it is larger than twice the seed SD and the confidence intervals do not overlap.
+We choose every head and every threshold on the validation part and use the test part once.
+
+\paragraph{Baselines.}
+(1)~The frozen base encoder without training.
+(2)~The frozen base encoder with canonical correlation analysis (CCA) between the views.
+(3)~Hand-made static features (ELF header, sections, byte histogram and entropy, strings, opcode $n$-grams) $\times$ flow features with CCA.
+(4)~Hand-made static features with LightGBM~\cite{ke2017lightgbm}.
+(5)~MalConv on raw bytes~\cite{raff2018malconv}.
+(6)~A 1D CNN on packet bytes.
+(7)~A raw C2 string match as a leak bound.
+Every baseline sees the same splits.

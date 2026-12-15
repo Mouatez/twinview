@@ -1,0 +1,657 @@
+{
+ "figure": "g13_box",
+ "size_in": [
+  5.48,
+  2.5
+ ],
+ "git": "0a75b47594b3bf227283af58cb33fdcb212385ad",
+ "work": "$WORK",
+ "generator": "src/full/paper/g13_*.py",
+ "shows": "per-seed G1 attack success rate at budgets 16/64/256 per attack and defence",
+ "sources": [
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/adv-e32-d1-A1/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/adv-e32-d1-A2/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/adv-e32-d1-A3/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/adv-e32-d1-Ar/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/adv-e32-d1g-Ar/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/adv-e32-d1gx-A1/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/adv-e32-d1gx-A2/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/adv-e32-d1gx-A3/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/adv-e32-d2-A1/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/adv-e32-d2-A2/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/adv-e32-d2-A3/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/adv-e32-d2-Ar/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/adv-v2-A0/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/adv-v2-A1/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/adv-v2-A2/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/adv-v2-A3/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/adv-v2-Ar/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/adv-e32-d1-A1/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/adv-e32-d1-A2/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/adv-e32-d1-A3/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/adv-e32-d1-Ar/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/adv-e32-d1g-Ar/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/adv-e32-d1gx-A1/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/adv-e32-d1gx-A2/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/adv-e32-d1gx-A3/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/adv-e32-d2-A1/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/adv-e32-d2-A2/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/adv-e32-d2-A3/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/adv-e32-d2-Ar/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/adv-v2-A0/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/adv-v2-A1/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/adv-v2-A2/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/adv-v2-A3/metrics.json",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/adv-v2-Ar/metrics.json",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/adv-e32-d1-A1/metrics.json",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/adv-e32-d1-A2/metrics.json",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/adv-e32-d1-A3/metrics.json",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/adv-e32-d1-Ar/metrics.json",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/adv-e32-d1g-Ar/metrics.json",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/adv-e32-d1gx-A1/metrics.json",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/adv-e32-d1gx-A2/metrics.json",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/adv-e32-d1gx-A3/metrics.json",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/adv-e32-d2-A1/metrics.json",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/adv-e32-d2-A2/metrics.json",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/adv-e32-d2-A3/metrics.json",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/adv-e32-d2-Ar/metrics.json",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/adv-v2-A0/metrics.json",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/adv-v2-A1/metrics.json",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/adv-v2-A2/metrics.json",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/adv-v2-A3/metrics.json",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/adv-v2-Ar/metrics.json",
+  "$WORK/runs/2026-12-11-1052-xv-f-srand-mit-jv3-s0/adv-v2-A1/metrics.json",
+  "$WORK/runs/2026-12-11-1052-xv-f-srand-mit-jv3-s0/adv-v2-A2/metrics.json",
+  "$WORK/runs/2026-12-11-1052-xv-f-srand-mit-jv3-s0/adv-v2-A3/metrics.json",
+  "$WORK/runs/2026-12-11-1054-xv-f-srand-mit-jv3-s1/adv-v2-A1/metrics.json",
+  "$WORK/runs/2026-12-11-1054-xv-f-srand-mit-jv3-s1/adv-v2-A2/metrics.json",
+  "$WORK/runs/2026-12-11-1054-xv-f-srand-mit-jv3-s1/adv-v2-A3/metrics.json",
+  "$WORK/runs/2026-12-11-1122-xv-f-srand-mit-jv3-s2/adv-v2-A1/metrics.json",
+  "$WORK/runs/2026-12-11-1122-xv-f-srand-mit-jv3-s2/adv-v2-A2/metrics.json",
+  "$WORK/runs/2026-12-11-1122-xv-f-srand-mit-jv3-s2/adv-v2-A3/metrics.json"
+ ],
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "values": {
+  "16": {
+   "A0": {
+    "none": {
+     "per_seed": [
+      0.0,
+      0.0085,
+      0.0
+     ],
+     "mean": 0.002833,
+     "n": 3
+    }
+   },
+   "A1": {
+    "none": {
+     "per_seed": [
+      0.2797,
+      0.3729,
+      0.2667
+     ],
+     "mean": 0.306433,
+     "n": 3
+    },
+    "mitigation": {
+     "per_seed": [
+      0.1186,
+      0.15,
+      0.178
+     ],
+     "mean": 0.148867,
+     "n": 3
+    },
+    "D1": {
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 3
+    },
+    "D1g": {
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 3
+    },
+    "D2": {
+     "per_seed": [
+      0.375,
+      0.4167,
+      0.375
+     ],
+     "mean": 0.3889,
+     "n": 3
+    }
+   },
+   "A2": {
+    "none": {
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 3
+    },
+    "mitigation": {
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 3
+    },
+    "D1": {
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 3
+    },
+    "D1g": {
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 3
+    },
+    "D2": {
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 3
+    }
+   },
+   "A3": {
+    "none": {
+     "per_seed": [
+      0.3559,
+      0.3729,
+      0.3167
+     ],
+     "mean": 0.3485,
+     "n": 3
+    },
+    "mitigation": {
+     "per_seed": [
+      0.1525,
+      0.1583,
+      0.2119
+     ],
+     "mean": 0.174233,
+     "n": 3
+    },
+    "D1": {
+     "per_seed": [
+      0.0385,
+      0.0,
+      0.038
+     ],
+     "mean": 0.0255,
+     "n": 3
+    },
+    "D1g": {
+     "per_seed": [
+      0.0171,
+      0.0085,
+      0.0085
+     ],
+     "mean": 0.011367,
+     "n": 3
+    },
+    "D2": {
+     "per_seed": [
+      0.4333,
+      0.4333,
+      0.45
+     ],
+     "mean": 0.438867,
+     "n": 3
+    }
+   },
+   "Ar": {
+    "none": {
+     "per_seed": [
+      0.0169,
+      0.0763,
+      0.0333
+     ],
+     "mean": 0.042167,
+     "n": 3
+    },
+    "D1": {
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 3
+    },
+    "D1g": {
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 3
+    },
+    "D2": {
+     "per_seed": [
+      0.0333,
+      0.0667,
+      0.025
+     ],
+     "mean": 0.041667,
+     "n": 3
+    }
+   }
+  },
+  "64": {
+   "A0": {
+    "none": {
+     "per_seed": [
+      0.1102,
+      0.1017,
+      0.0333
+     ],
+     "mean": 0.081733,
+     "n": 3
+    }
+   },
+   "A1": {
+    "none": {
+     "per_seed": [
+      0.4576,
+      0.5254,
+      0.45
+     ],
+     "mean": 0.477667,
+     "n": 3
+    },
+    "mitigation": {
+     "per_seed": [
+      0.3051,
+      0.2833,
+      0.3644
+     ],
+     "mean": 0.3176,
+     "n": 3
+    },
+    "D1": {
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 3
+    },
+    "D1g": {
+     "per_seed": [
+      0.0,
+      0.0085,
+      0.0169
+     ],
+     "mean": 0.008467,
+     "n": 3
+    },
+    "D2": {
+     "per_seed": [
+      0.575,
+      0.5667,
+      0.5333
+     ],
+     "mean": 0.558333,
+     "n": 3
+    }
+   },
+   "A2": {
+    "none": {
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 3
+    },
+    "mitigation": {
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 3
+    },
+    "D1": {
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 3
+    },
+    "D1g": {
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 3
+    },
+    "D2": {
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 3
+    }
+   },
+   "A3": {
+    "none": {
+     "per_seed": [
+      0.5847,
+      0.6864,
+      0.5083
+     ],
+     "mean": 0.593133,
+     "n": 3
+    },
+    "mitigation": {
+     "per_seed": [
+      0.3644,
+      0.3917,
+      0.3644
+     ],
+     "mean": 0.3735,
+     "n": 3
+    },
+    "D1": {
+     "per_seed": [
+      0.0385,
+      0.0,
+      0.038
+     ],
+     "mean": 0.0255,
+     "n": 3
+    },
+    "D1g": {
+     "per_seed": [
+      0.0171,
+      0.0169,
+      0.0254
+     ],
+     "mean": 0.0198,
+     "n": 3
+    },
+    "D2": {
+     "per_seed": [
+      0.7583,
+      0.7833,
+      0.7333
+     ],
+     "mean": 0.7583,
+     "n": 3
+    }
+   },
+   "Ar": {
+    "none": {
+     "per_seed": [
+      0.2542,
+      0.3136,
+      0.1833
+     ],
+     "mean": 0.250367,
+     "n": 3
+    },
+    "D1": {
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 3
+    },
+    "D1g": {
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 3
+    },
+    "D2": {
+     "per_seed": [
+      0.3417,
+      0.3167,
+      0.35
+     ],
+     "mean": 0.336133,
+     "n": 3
+    }
+   }
+  },
+  "256": {
+   "A0": {
+    "none": {
+     "per_seed": [
+      0.3051,
+      0.3559,
+      0.3333
+     ],
+     "mean": 0.331433,
+     "n": 3
+    }
+   },
+   "A1": {
+    "none": {
+     "per_seed": [
+      0.5763,
+      0.5508,
+      0.55
+     ],
+     "mean": 0.559033,
+     "n": 3
+    },
+    "mitigation": {
+     "per_seed": [
+      0.5085,
+      0.5167,
+      0.4915
+     ],
+     "mean": 0.505567,
+     "n": 3
+    },
+    "D1": {
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 3
+    },
+    "D1g": {
+     "per_seed": [
+      0.0171,
+      0.0169,
+      0.0254
+     ],
+     "mean": 0.0198,
+     "n": 3
+    },
+    "D2": {
+     "per_seed": [
+      0.65,
+      0.6167,
+      0.6333
+     ],
+     "mean": 0.633333,
+     "n": 3
+    }
+   },
+   "A2": {
+    "none": {
+     "per_seed": [
+      0.4661,
+      0.5,
+      0.4583
+     ],
+     "mean": 0.4748,
+     "n": 3
+    },
+    "mitigation": {
+     "per_seed": [
+      0.0169,
+      0.1833,
+      0.0508
+     ],
+     "mean": 0.083667,
+     "n": 3
+    },
+    "D1": {
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 3
+    },
+    "D1g": {
+     "per_seed": [
+      0.0,
+      0.0169,
+      0.0254
+     ],
+     "mean": 0.0141,
+     "n": 3
+    },
+    "D2": {
+     "per_seed": [
+      0.55,
+      0.5583,
+      0.5167
+     ],
+     "mean": 0.541667,
+     "n": 3
+    }
+   },
+   "A3": {
+    "none": {
+     "per_seed": [
+      0.7881,
+      0.7712,
+      0.6583
+     ],
+     "mean": 0.7392,
+     "n": 3
+    },
+    "mitigation": {
+     "per_seed": [
+      0.6949,
+      0.6333,
+      0.6441
+     ],
+     "mean": 0.657433,
+     "n": 3
+    },
+    "D1": {
+     "per_seed": [
+      0.0385,
+      0.0,
+      0.038
+     ],
+     "mean": 0.0255,
+     "n": 3
+    },
+    "D1g": {
+     "per_seed": [
+      0.0684,
+      0.0424,
+      0.0593
+     ],
+     "mean": 0.0567,
+     "n": 3
+    },
+    "D2": {
+     "per_seed": [
+      0.875,
+      0.8333,
+      0.825
+     ],
+     "mean": 0.844433,
+     "n": 3
+    }
+   },
+   "Ar": {
+    "none": {
+     "per_seed": [
+      0.4407,
+      0.5,
+      0.4167
+     ],
+     "mean": 0.452467,
+     "n": 3
+    },
+    "D1": {
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 3
+    },
+    "D1g": {
+     "per_seed": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "n": 3
+    },
+    "D2": {
+     "per_seed": [
+      0.525,
+      0.4667,
+      0.4667
+     ],
+     "mean": 0.486133,
+     "n": 3
+    }
+   }
+  }
+ },
+ "note": "box = min-max and median of the 3 seeds; A0 only without a defence; mitigation has no Ar run"
+}

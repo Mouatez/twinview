@@ -1,0 +1,258 @@
+[
+ {
+  "sample": 0,
+  "role": "cross_isa_campaign",
+  "static": "fdf3183c7d5a35609f4070ba0a5d68eb3c62804222a7e54cab7c9b8b0eb44af1",
+  "campaign": "c0011",
+  "members": [
+   {
+    "static": "fdf3183c7d5a35609f4070ba0a5d68eb3c62804222a7e54cab7c9b8b0eb44af1",
+    "isa": "arm",
+    "family": "gafgyt",
+    "runs": [
+     "487ef0de5c7d71967d7647e7e5e206cc_293307006"
+    ]
+   },
+   {
+    "static": "2d88046eaa38341ab2eb0c105eca0d32a2f93222ffbc812db56ead6455af2daa",
+    "isa": "mips",
+    "family": "gafgyt",
+    "runs": [
+     "d644d21bdb0b3d229f7a29f5ec9b8ce7_191504731"
+    ]
+   },
+   {
+    "static": "62109061651894ca006ca9c33323c935b718b613719036bbb2cdeb27c75f678d",
+    "isa": "mips",
+    "family": "gafgyt",
+    "runs": [
+     "4fbf9b6447301226ffd7fe742062baa5_992953102"
+    ]
+   },
+   {
+    "static": "7f8ac0604eeba0fa5bda96aba7af03ed8aa6d1fd3e6775a072e67fd372301f60",
+    "isa": "mips",
+    "family": "gafgyt",
+    "runs": [
+     "44c9b772ee3e057b3e8406f2e5dcae9a_297447624"
+    ]
+   },
+   {
+    "static": "0d14d540829001be52f8a8da4b9b531811cfbcb4afb1e83c3be36180d48f8ea0",
+    "isa": "x86",
+    "family": "gafgyt",
+    "runs": [
+     "3228815b3f36f2e1accc052868e0c353_425753910"
+    ]
+   },
+   {
+    "static": "a1b1bc8eddf6eadb490c1b768b388a4948086a93a10d57834969fb305f50b24a",
+    "isa": "x86_64",
+    "family": "gafgyt",
+    "runs": [
+     "b46ceb8df3272f5ef9fea8a8c6746ea2_873080805"
+    ]
+   },
+   {
+    "static": "cd8939a0e6068efb49bc79529b2ca7cba08e55a0b69d6e895dd138d07cf24929",
+    "isa": "x86_64",
+    "family": "gafgyt",
+    "runs": [
+     "8f26ca782f2ba67670ebab4dc6119459_341925334"
+    ]
+   }
+  ],
+  "family": "gafgyt",
+  "isa": "arm",
+  "corpus": "paired",
+  "run": "487ef0de5c7d71967d7647e7e5e206cc_293307006",
+  "preds": {
+   "D-ss": {
+    "pred": null,
+    "proba": null,
+    "classes": null,
+    "score": 1.0
+   },
+   "F-ss@fam3": {
+    "pred": "gafgyt",
+    "proba": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "classes": [
+     "gafgyt",
+     "mirai",
+     "tsunami"
+    ],
+    "score": null
+   },
+   "F-ps@fam3": {
+    "pred": "gafgyt",
+    "proba": [
+     0.999841,
+     3e-05,
+     0.000129
+    ],
+    "classes": [
+     "gafgyt",
+     "mirai",
+     "tsunami"
+    ],
+    "score": null
+   }
+  },
+  "vt": {
+   "vt_known": "1",
+   "vt_malicious": "36",
+   "first_submission_date": "2018-01-11T10:25:48Z"
+  }
+ },
+ {
+  "sample": 1,
+  "role": "correct_mirai",
+  "static": "cd34392392afbe91cf0f48e44305d4d3b0215783c11a5a58ef86ca5afca68ab8",
+  "family": "mirai",
+  "isa": "x86",
+  "corpus": "paired",
+  "run": "1f48156c77fa432166b54d5503c1aac2_782813490",
+  "preds": {
+   "D-ss": {
+    "pred": null,
+    "proba": null,
+    "classes": null,
+    "score": 0.999993
+   },
+   "F-ss@fam3": {
+    "pred": "mirai",
+    "proba": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "classes": [
+     "gafgyt",
+     "mirai",
+     "tsunami"
+    ],
+    "score": null
+   },
+   "F-ps@fam3": {
+    "pred": "mirai",
+    "proba": [
+     0.0,
+     0.999993,
+     7e-06
+    ],
+    "classes": [
+     "gafgyt",
+     "mirai",
+     "tsunami"
+    ],
+    "score": null
+   }
+  },
+  "vt": {
+   "vt_known": "1",
+   "vt_malicious": "47",
+   "first_submission_date": "2017-09-13T04:48:00Z"
+  }
+ },
+ {
+  "sample": 2,
+  "role": "mirai_as_gafgyt",
+  "static": "a566206385cd4e9d2f0c181ca8b19f3e27f1c5adc9c46969f8012e91780ba568",
+  "family": "mirai",
+  "isa": "x86_64",
+  "corpus": "paired",
+  "run": "1f463e80f87cc6278fcacdf29aff9f75_506462150",
+  "preds": {
+   "D-ss": {
+    "pred": null,
+    "proba": null,
+    "classes": null,
+    "score": 0.999989
+   },
+   "F-ss@fam3": {
+    "pred": "gafgyt",
+    "proba": [
+     0.996228,
+     0.0,
+     0.003772
+    ],
+    "classes": [
+     "gafgyt",
+     "mirai",
+     "tsunami"
+    ],
+    "score": null
+   },
+   "F-ps@fam3": {
+    "pred": "gafgyt",
+    "proba": [
+     0.999961,
+     2e-06,
+     3.6e-05
+    ],
+    "classes": [
+     "gafgyt",
+     "mirai",
+     "tsunami"
+    ],
+    "score": null
+   }
+  },
+  "vt": {
+   "vt_known": "1",
+   "vt_malicious": "40",
+   "first_submission_date": "2018-01-09T18:05:10Z"
+  }
+ },
+ {
+  "sample": 3,
+  "role": "vt_unknown",
+  "static": "025d36034314cf3ae6b8a6faaf5b59c1644d8bcddf121ae53fa5660a3912dcaa",
+  "family": "gafgyt",
+  "isa": "mips",
+  "corpus": "paired",
+  "run": "355508a8e6921bff211408f34a6e7a97_679865884",
+  "preds": {
+   "D-ss": {
+    "pred": null,
+    "proba": null,
+    "classes": null,
+    "score": 0.999979
+   }
+  },
+  "vt": {
+   "vt_known": "0",
+   "vt_malicious": "",
+   "first_submission_date": ""
+  },
+  "family_from": "nearest_proto"
+ },
+ {
+  "sample": 4,
+  "role": "benign_boundary",
+  "static": "ed6013ac212f3b09c0efb04955bc8f084c92ba75ebcf513dde69f4975524c6a2",
+  "dss_lr_score": 0.511961,
+  "family": "gafgyt",
+  "isa": "ppc",
+  "corpus": "iotfw",
+  "run": null,
+  "preds": {
+   "D-ss": {
+    "pred": null,
+    "proba": null,
+    "classes": null,
+    "score": 0.511961
+   }
+  },
+  "vt": {
+   "vt_known": null,
+   "vt_malicious": null,
+   "first_submission_date": null
+  },
+  "family_from": "nearest_proto"
+ }
+]

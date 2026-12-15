@@ -1,0 +1,95 @@
+\section{Related Work}
+\label{sec:related}
+
+Table~\ref{tab:related} places \sys among the closest lines of work.
+No prior system learns one space for the binary and the traffic of IoT malware, trains it with single-view and benign samples, and also tests drift and an adaptive attacker.
+
+\begin{table}[!tbp]
+\caption{Comparison with related approaches. \checkmark = yes; $\circ$ = partly; -- = no. ``Cross-view'' = a query in one view can find or label units of the other view. ``One-view train'' = samples with only one view train the model. ``Leak ctrl.'' = explicit shortcut or leakage controls. ``Adaptive'' = a white-box problem-space attack and a defence.}
+\label{tab:related}
+\small
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllcccccc@{}}
+\toprule
+Work & Views & Representation & Cross-view & One-view train & IoT/ELF & Leak ctrl. & Drift & Adaptive \\
+\midrule
+MalConv~\cite{raff2018malconv}, EMBER~\cite{anderson2018ember} & static & bytes / features & -- & -- & -- & -- & -- & $\circ$ \\
+IoT static detectors~\cite{alasmary2019graph,haddadpajouh2018rnn,nguyen2020psigraph} & static & graph / opcodes & -- & -- & \checkmark & -- & -- & -- \\
+Kitsune~\cite{mirsky2018kitsune}, N-BaIoT~\cite{meidan2018nbaiot} & network & flow statistics & -- & -- & \checkmark & -- & -- & -- \\
+nPrint~\cite{holland2021nprint}, ET-BERT~\cite{lin2022etbert}, YaTC~\cite{zhao2023yatc} & network & packets / tokens & -- & -- & -- & -- & -- & -- \\
+MalDy~\cite{karbab2019maldy}, Rieck et al.~\cite{rieck2011automatic} & dynamic & behaviour reports & -- & -- & -- & -- & -- & -- \\
+SwiftR~\cite{karbab2023swiftr}, Kim et al.~\cite{kim2019multimodal}, Dib et al.~\cite{dib2021multidim} & hybrid & fused features & -- & -- & $\circ$ & -- & -- & -- \\
+Asm2Vec~\cite{ding2019asm2vec}, jTrans~\cite{wang2022jtrans}, CLAP~\cite{wang2024clap} & code & code embedding & $\circ$ & \checkmark & -- & -- & -- & -- \\
+Torabi et al.~\cite{torabi2020inferring,torabi2021strings} & net.\,/\,strings & signatures & $\circ$ & -- & \checkmark & -- & -- & -- \\
+TESSERACT~\cite{pendlebury2019tesseract}, CADE~\cite{yang2021cade} & static & features & -- & -- & -- & $\circ$ & \checkmark & -- \\
+Pierazzi et al.~\cite{pierazzi2020intriguing}, Demetrio et al.~\cite{demetrio2021exemples} & static & features / bytes & -- & -- & -- & -- & -- & \checkmark \\
+\midrule
+\textbf{\sys (ours)} & \textbf{static + network} & \textbf{code-LLM text} & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{IoT malware analysis.}
+Measurement studies describe the IoT botnet ecosystem. They cover the rise and the code of Mirai~\cite{antonakakis2017mirai,kolias2017ddos}, honeypot captures~\cite{pa2016iotpot,vervier2018toasters}, Linux and IoT malware at scale~\cite{cozzi2018linux}, and the lifecycle of IoT malware~\cite{alrawi2021circle}. Other studies cover the P2P botnet Hajime~\cite{herwig2019hajime}, the competition between Mirai variants~\cite{griffioen2020mirai}, and the shared genealogy of IoT families~\cite{cozzi2020tangled}.
+Network telescopes show IoT scanning campaigns from the outside~\cite{torabi2020inferring}, and string similarity links IoT samples to families~\cite{torabi2021strings}.
+Sandbox studies profile the traffic of IoT malware~\cite{davanian2022malnet}.
+These studies use the two views, but an analyst joins them by hand or by exact indicators such as C2 addresses.
+\sys learns the join, and our masks show how much of a naive join is C2 identity.
+
+\paragraph{Static malware detection.}
+Deep static detectors read raw bytes~\cite{raff2018malconv}, hand-made features~\cite{anderson2018ember,saxe2015deep}, or sequences of API calls and opcodes~\cite{karbab2018maldozer,karbab2021petadroid}.
+For ELF and IoT malware, prior work uses opcode sequences~\cite{haddadpajouh2018rnn}, control-flow graphs~\cite{alasmary2019graph}, printable-string information graphs~\cite{nguyen2020psigraph}, grey-scale images~\cite{su2018lightweight}, and structural features~\cite{shahzad2012elfminer}.
+These detectors see one view only.
+They also report their values against benign sets that differ from malware in link type and toolchain. On our data, one such cue alone reaches an AUROC of 0.98, so we test detection on a shortcut-matched set.
+
+\paragraph{Network-based detection and traffic representation.}
+Classic botnet detectors cluster flows and C2 behaviour~\cite{gu2008botminer,tegeler2012botfinder}.
+For IoT, autoencoders on flow statistics detect infected devices~\cite{mirsky2018kitsune,meidan2018nbaiot}.
+Recent work learns from packets. nPrint gives a standard packet representation~\cite{holland2021nprint}, and Deep Packet and ET-BERT learn from packet bytes or tokens~\cite{lotfollahi2020deeppacket,lin2022etbert}. YaTC uses a traffic transformer~\cite{zhao2023yatc}, and FlowPrint fingerprints apps from flows~\cite{vanede2020flowprint}.
+Behavioural clustering of malware traffic groups samples by their network signatures~\cite{perdisci2010behavioral,bayer2009scalable}.
+These models do not connect a flow to a binary.
+In \sys, the network encoder is one view of a shared space, so a family label or a detection threshold can move from one view to the other.
+
+\paragraph{Binary code embedding and code language models.}
+Binary similarity models learn function embeddings from assembly~\cite{ding2019asm2vec,massarelli2019safe,li2021palmtree}, control-flow graphs~\cite{xu2017gemini}, or transformer pre-training~\cite{wang2022jtrans}.
+CLAP aligns assembly with natural-language descriptions by contrastive learning~\cite{wang2024clap}, and AsmRAG retrieves similar assembly code to detect malware with a language model~\cite{karbab2026asmrag}.
+Code language models such as CodeBERT~\cite{feng2020codebert}, StarCoder~\cite{li2023starcoder} and Qwen2.5-Coder~\cite{hui2024qwen25coder} read code and structured text.
+jina-code-embeddings~\cite{kryvosheieva2025jinacode} adds task prefixes to a small code model for retrieval.
+We use such a model as a general reader of structured security text, with one prefix per view.
+To our knowledge, \sys is the first work that aligns a binary and its network behaviour in one code-model space.
+
+\paragraph{Contrastive and multi-view learning.}
+InfoNCE~\cite{oord2018cpc} and its use in SimCLR~\cite{chen2020simclr}, MoCo~\cite{he2020moco} and sentence embeddings~\cite{reimers2019sbert,gao2021simcse} learn spaces where two views of one item are close.
+CLIP aligns images and text with a symmetric contrastive loss~\cite{radford2021clip}.
+Supervised contrastive terms and debiased or hard negatives change which pairs count as negatives~\cite{chuang2020debiased,robinson2021hard}.
+\sys transfers these ideas to security data, where the two views are a binary and its traffic.
+Two properties of this data need new parts.
+Runs of one campaign share C2 servers, so we remove same-campaign and same-family pairs from the negatives.
+Many samples have only one view, so we add single-view pair types and a benign term.
+
+\paragraph{Multi-view analysis, labels and attribution.}
+Hybrid systems fuse static and dynamic features for one decision~\cite{karbab2023swiftr,kim2019multimodal,dib2021multidim}.
+Dynamic analysis turns behaviour reports into text for a classifier~\cite{karbab2019maldy,rieck2011automatic}.
+MalGene derives evasion signatures from the sandbox traces of evasive malware~\cite{kirat2015malgene}, and threat-intelligence systems link indicators across reports~\cite{liao2016ioc}.
+AVClass and AVClass2 derive family labels from antivirus verdicts~\cite{sebastian2016avclass,sebastian2020avclass2}; these labels change over time~\cite{zhu2020label}.
+Fusion systems need both views of the same sample at test time.
+\sys accepts either view, and a label learned in one view serves the other.
+
+\paragraph{Concept drift and evaluation pitfalls.}
+TESSERACT shows that random splits overstate malware detection and defines the area under time (AUT)~\cite{pendlebury2019tesseract}.
+Transcend and Transcendent reject drifting samples~\cite{jordaney2017transcend,barbero2022transcendent}, CADE explains drift~\cite{yang2021cade}, and continuous learning studies when to retrain~\cite{chen2023continuous}.
+Arp et al. list pitfalls of machine learning in security, such as data snooping and spurious correlations~\cite{arp2022dos}; shortcut learning is a general form of these pitfalls~\cite{geirhos2020shortcut}.
+We follow these rules: we split by hash and campaign, we choose every model on validation data, and we measure four retraining strategies with AUT.
+
+\paragraph{Adversarial malware and defences.}
+Gradient attacks evade byte-level detectors~\cite{kolosnjaji2018adversarial,grosse2017adversarial}, and functionality-preserving edits evade static detectors in practice~\cite{demetrio2021exemples,lucas2021makeover}.
+Pierazzi et al. formalize problem-space attacks with feasible transformations~\cite{pierazzi2020intriguing}.
+Attacks on network intrusion detection add or shape flows~\cite{han2021nids,apruzzese2022realistic}.
+General methods include strong optimization attacks~\cite{carlini2017towards} and adversarial training~\cite{madry2018towards}; secure learning also hardens malware detectors~\cite{demontis2019yes}.
+For malware, monotone classifiers resist add-only attacks~\cite{incer2018monotonic,fleshman2018nonnegative}, and verified or certified training bounds the effect of edits~\cite{chen2020robustpdf,gibert2023certified}.
+We study a language-model detector over rendered text, which these works do not cover.
+We show that two causes, mean pooling and a shared render budget, explain the evasion. From these causes, we design a group-max detector that keeps a clean F1 of 0.993; a strict monotone detector falls to 0.835.
+
+\paragraph{Explanations.}
+Integrated gradients~\cite{sundararajan2017axiomatic} attribute a score to input tokens; security work evaluates such methods~\cite{warnecke2020evaluating} and proposes local surrogates~\cite{guo2018lemna}. We use them to check that the model reads known family markers.

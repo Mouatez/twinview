@@ -1,0 +1,261 @@
+{
+ "figure": "g08_facets",
+ "size_in": [
+  5.48,
+  3.5
+ ],
+ "git": "20c0bac33e7da50ca0442a5de7f733ab5a3fa8e4",
+ "work": "$WORK",
+ "generator": "src/full/paper/g08_*.py",
+ "shows": "robustness edits as small multiples, random split; band = \u00b11 SD over 5 seeds; dashed = unedited value",
+ "sources": [
+  "$WORK/runs/2026-12-09-1411-f5-agg-c/robust_net-srand.json",
+  "$WORK/runs/2026-12-09-1411-f5-agg-c/robust_static-srand.json",
+  "$WORK/runs/2026-12-09-1411-f5-agg-c/robust_pairs-srand.json",
+  "$WORK/runs/2026-12-09-1411-f5-agg-c/robust_mollvm-srand.json",
+  "$WORK/runs/2026-12-09-1411-f5-agg-c/robust_iotobf-srand.json"
+ ],
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "values": {
+  "padding (B)": {
+   "R s\u2192p MRR": {
+    "none": 0.2498,
+    "pad64": 0.2498,
+    "pad256": 0.2498,
+    "pad1024": 0.2498
+   },
+   "F-pp": {
+    "none": 0.9025,
+    "pad64": 0.9025,
+    "pad256": 0.9025,
+    "pad1024": 0.9025
+   },
+   "F-sp": {
+    "none": 0.9192,
+    "pad64": 0.9192,
+    "pad256": 0.9192,
+    "pad1024": 0.9192
+   },
+   "R p\u2192s MRR": {
+    "none": 0.2562,
+    "pad64": 0.2562,
+    "pad256": 0.2562,
+    "pad1024": 0.2562
+   },
+   "cos to clean": {
+    "none": 1.0,
+    "pad64": 1.0,
+    "pad256": 1.0,
+    "pad1024": 1.0
+   }
+  },
+  "fragmentation": {
+   "R s\u2192p MRR": {
+    "none": 0.2498,
+    "frag2": 0.245,
+    "frag4": 0.2463
+   },
+   "F-pp": {
+    "none": 0.9025,
+    "frag2": 0.8731,
+    "frag4": 0.855
+   },
+   "F-sp": {
+    "none": 0.9192,
+    "frag2": 0.8849,
+    "frag4": 0.8621
+   },
+   "R p\u2192s MRR": {
+    "none": 0.2562,
+    "frag2": 0.2545,
+    "frag4": 0.2532
+   },
+   "cos to clean": {
+    "none": 1.0,
+    "frag2": 0.9993,
+    "frag4": 0.9991
+   }
+  },
+  "timing jitter (s)": {
+   "R s\u2192p MRR": {
+    "none": 0.2498,
+    "jitter0.5": 0.2286,
+    "jitter2": 0.2278,
+    "jitter10": 0.2231
+   },
+   "F-pp": {
+    "none": 0.9025,
+    "jitter0.5": 0.8895,
+    "jitter2": 0.8951,
+    "jitter10": 0.8672
+   },
+   "F-sp": {
+    "none": 0.9192,
+    "jitter0.5": 0.8965,
+    "jitter2": 0.8993,
+    "jitter10": 0.8711
+   },
+   "R p\u2192s MRR": {
+    "none": 0.2562,
+    "jitter0.5": 0.2289,
+    "jitter2": 0.2267,
+    "jitter10": 0.2278
+   },
+   "cos to clean": {
+    "none": 1.0,
+    "jitter0.5": 0.9934,
+    "jitter2": 0.9927,
+    "jitter10": 0.9925
+   }
+  },
+  "sandbox noise (\u00d7)": {
+   "R s\u2192p MRR": {
+    "none": 0.2498,
+    "noise0.1": 0.2509,
+    "noise0.5": 0.2537,
+    "noise1": 0.2509
+   },
+   "F-pp": {
+    "none": 0.9025,
+    "noise0.1": 0.8927,
+    "noise0.5": 0.8721,
+    "noise1": 0.8891
+   },
+   "F-sp": {
+    "none": 0.9192,
+    "noise0.1": 0.9089,
+    "noise0.5": 0.9015,
+    "noise1": 0.8965
+   },
+   "R p\u2192s MRR": {
+    "none": 0.2562,
+    "noise0.1": 0.2286,
+    "noise0.5": 0.231,
+    "noise1": 0.2328
+   },
+   "cos to clean": {
+    "none": 1.0,
+    "noise0.1": 0.8796,
+    "noise0.5": 0.8801,
+    "noise1": 0.88
+   }
+  },
+  "dummy flows": {
+   "R s\u2192p MRR": {
+    "none": 0.2498,
+    "dummy1": 0.2502,
+    "dummy5": 0.219,
+    "dummy20": 0.1868
+   },
+   "F-pp": {
+    "none": 0.9025,
+    "dummy1": 0.861,
+    "dummy5": 0.8005,
+    "dummy20": 0.716
+   },
+   "F-sp": {
+    "none": 0.9192,
+    "dummy1": 0.8547,
+    "dummy5": 0.7703,
+    "dummy20": 0.6751
+   },
+   "R p\u2192s MRR": {
+    "none": 0.2562,
+    "dummy1": 0.2393,
+    "dummy5": 0.2011,
+    "dummy20": 0.1322
+   },
+   "cos to clean": {
+    "none": 1.0,
+    "dummy1": 0.8881,
+    "dummy5": 0.8856,
+    "dummy20": 0.8939
+   }
+  },
+  "strip": {
+   "recall": [
+    0.998,
+    0.9975,
+    0.9975
+   ],
+   "FPR_iotfw": [
+    0.0007,
+    0.0007,
+    0.0007
+   ]
+  },
+  "upx": {
+   "recall_unpacked": 0.9993,
+   "recall_packed": 0.9996,
+   "family_agree": 0.9814,
+   "cos_mean": 0.9049,
+   "n": 49522.0
+  },
+  "mollvm": {
+   "recall": {
+    "none": 0.9885,
+    "bcf": 0.9874,
+    "fla": 0.9874,
+    "split": 0.9874,
+    "sub": 0.9874
+   },
+   "family_acc": {
+    "none": 0.9344,
+    "bcf": 0.9347,
+    "fla": 0.9293,
+    "split": 0.9333,
+    "sub": 0.932
+   },
+   "cos_to_none_mean": {
+    "none": null,
+    "bcf": 0.9901,
+    "fla": 0.9931,
+    "split": 0.9931,
+    "sub": 0.999
+   }
+  },
+  "iotobf": {
+   "recall": {
+    "none": 0.6632,
+    "adec": 0.6288,
+    "bcf": 0.892,
+    "constenc": 0.6392,
+    "fla": 0.9886,
+    "flat": 0.7646,
+    "fmerge": 0.6667,
+    "mba": 0.6654,
+    "sdiff": 0.639,
+    "shield": 0.7028,
+    "split": 0.9147,
+    "strenc": 0.507,
+    "sub": 0.8977,
+    "vcall": 0.6633,
+    "vm": 0.5936
+   },
+   "family_acc": {
+    "none": 0.6125,
+    "adec": 0.6159,
+    "bcf": 0.8463,
+    "constenc": 0.6068,
+    "fla": 0.9271,
+    "flat": 0.5553,
+    "fmerge": 0.6198,
+    "mba": 0.6128,
+    "sdiff": 0.6129,
+    "shield": 0.6158,
+    "split": 0.8732,
+    "strenc": 0.5476,
+    "sub": 0.844,
+    "vcall": 0.6325,
+    "vm": 0.607
+   }
+  }
+ },
+ "note": "strip panel: matched units; '+rm notes' = strip and remove .comment/.note; UPX: iotmalx pairs; family agreement and cosine are between the packed and the unpacked copy; iotobf has no clean reference copy, so no cosine; iotobf 'none' = the iotobf build without an obfuscation pass"
+}

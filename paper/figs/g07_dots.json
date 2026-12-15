@@ -1,0 +1,378 @@
+{
+ "figure": "g07_dots",
+ "size_in": [
+  5.48,
+  3.0
+ ],
+ "git": "0a75b47594b3bf227283af58cb33fdcb212385ad",
+ "work": "$WORK",
+ "generator": "src/full/paper/g07_*.py",
+ "shows": "(a) fam3 F1 per task and family, S-rand v2 vs S-camp; (b) E17 LOAO macro-F1 per task and left-out ISA",
+ "sources": [
+  "xeval test metrics.json of the main runs (per_class_F1, macroF1)",
+  "xeval loao pass metrics.json of runs *-xv-f-loao-<isa>-jv3-s0"
+ ],
+ "seeds": {
+  "a": "5 per split",
+  "b": "1 per ISA"
+ },
+ "values": {
+  "a": {
+   "random split": {
+    "F-ss/macro": {
+     "mean": 0.941293,
+     "ci": [
+      0.929949,
+      0.952636
+     ],
+     "n": 5,
+     "model": "lgbm"
+    },
+    "F-ss/gafgyt": {
+     "mean": 0.923802,
+     "ci": [
+      0.908327,
+      0.939277
+     ],
+     "n": 5,
+     "model": "lgbm"
+    },
+    "F-ss/mirai": {
+     "mean": 0.971898,
+     "ci": [
+      0.966325,
+      0.977471
+     ],
+     "n": 5,
+     "model": "lgbm"
+    },
+    "F-ss/tsunami": {
+     "mean": 0.928178,
+     "ci": [
+      0.903484,
+      0.952872
+     ],
+     "n": 5,
+     "model": "lgbm"
+    },
+    "F-pp/macro": {
+     "mean": 0.906611,
+     "ci": [
+      0.865631,
+      0.947591
+     ],
+     "n": 5,
+     "model": "lgbm"
+    },
+    "F-pp/gafgyt": {
+     "mean": 0.977352,
+     "ci": [
+      0.968162,
+      0.986542
+     ],
+     "n": 5,
+     "model": "lgbm"
+    },
+    "F-pp/mirai": {
+     "mean": 0.801901,
+     "ci": [
+      0.703928,
+      0.899873
+     ],
+     "n": 5,
+     "model": "lgbm"
+    },
+    "F-pp/tsunami": {
+     "mean": 0.94058,
+     "ci": [
+      0.913479,
+      0.967681
+     ],
+     "n": 5,
+     "model": "lgbm"
+    },
+    "F-sp/macro": {
+     "mean": 0.924076,
+     "ci": [
+      0.904878,
+      0.943274
+     ],
+     "n": 5,
+     "model": "lgbm"
+    },
+    "F-sp/gafgyt": {
+     "mean": 0.980562,
+     "ci": [
+      0.977065,
+      0.984059
+     ],
+     "n": 5,
+     "model": "lgbm"
+    },
+    "F-sp/mirai": {
+     "mean": 0.851086,
+     "ci": [
+      0.82071,
+      0.881462
+     ],
+     "n": 5,
+     "model": "lgbm"
+    },
+    "F-sp/tsunami": {
+     "mean": 0.94058,
+     "ci": [
+      0.913479,
+      0.967681
+     ],
+     "n": 5,
+     "model": "lgbm"
+    },
+    "F-ps/macro": {
+     "mean": 0.877033,
+     "ci": [
+      0.858694,
+      0.895372
+     ],
+     "n": 5,
+     "model": "cproto"
+    },
+    "F-ps/gafgyt": {
+     "mean": 0.864078,
+     "ci": [
+      0.847907,
+      0.880249
+     ],
+     "n": 5,
+     "model": "cproto"
+    },
+    "F-ps/mirai": {
+     "mean": 0.939349,
+     "ci": [
+      0.932483,
+      0.946216
+     ],
+     "n": 5,
+     "model": "cproto"
+    },
+    "F-ps/tsunami": {
+     "mean": 0.827672,
+     "ci": [
+      0.771903,
+      0.88344
+     ],
+     "n": 5,
+     "model": "cproto"
+    },
+    "_models": {
+     "F-ss": "lgbm",
+     "F-pp": "lgbm",
+     "F-sp": "lgbm",
+     "F-ps": "cproto"
+    }
+   },
+   "campaign split": {
+    "F-ss/macro": {
+     "mean": 0.863464,
+     "ci": [
+      0.8474,
+      0.879527
+     ],
+     "n": 5,
+     "model": "lr"
+    },
+    "F-ss/gafgyt": {
+     "mean": 0.903525,
+     "ci": [
+      0.888226,
+      0.918823
+     ],
+     "n": 5,
+     "model": "lr"
+    },
+    "F-ss/mirai": {
+     "mean": 0.978807,
+     "ci": [
+      0.975813,
+      0.9818
+     ],
+     "n": 5,
+     "model": "lr"
+    },
+    "F-ss/tsunami": {
+     "mean": 0.708061,
+     "ci": [
+      0.649617,
+      0.766505
+     ],
+     "n": 5,
+     "model": "lr"
+    },
+    "F-pp/macro": {
+     "mean": 0.936516,
+     "ci": [
+      0.917423,
+      0.95561
+     ],
+     "n": 5,
+     "model": "lr"
+    },
+    "F-pp/gafgyt": {
+     "mean": 0.964392,
+     "ci": [
+      0.95738,
+      0.971404
+     ],
+     "n": 5,
+     "model": "lr"
+    },
+    "F-pp/mirai": {
+     "mean": 0.92349,
+     "ci": [
+      0.902861,
+      0.944119
+     ],
+     "n": 5,
+     "model": "lr"
+    },
+    "F-pp/tsunami": {
+     "mean": 0.921666,
+     "ci": [
+      0.88928,
+      0.954053
+     ],
+     "n": 5,
+     "model": "lr"
+    },
+    "F-sp/macro": {
+     "mean": 0.949557,
+     "ci": [
+      0.932102,
+      0.967013
+     ],
+     "n": 5,
+     "model": "lgbm"
+    },
+    "F-sp/gafgyt": {
+     "mean": 0.970982,
+     "ci": [
+      0.965947,
+      0.976016
+     ],
+     "n": 5,
+     "model": "lgbm"
+    },
+    "F-sp/mirai": {
+     "mean": 0.931024,
+     "ci": [
+      0.918103,
+      0.943944
+     ],
+     "n": 5,
+     "model": "lgbm"
+    },
+    "F-sp/tsunami": {
+     "mean": 0.946666,
+     "ci": [
+      0.909653,
+      0.98368
+     ],
+     "n": 5,
+     "model": "lgbm"
+    },
+    "F-ps/macro": {
+     "mean": 0.827047,
+     "ci": [
+      0.806315,
+      0.847779
+     ],
+     "n": 5,
+     "model": "cproto"
+    },
+    "F-ps/gafgyt": {
+     "mean": 0.828237,
+     "ci": [
+      0.772869,
+      0.883604
+     ],
+     "n": 5,
+     "model": "cproto"
+    },
+    "F-ps/mirai": {
+     "mean": 0.951006,
+     "ci": [
+      0.930393,
+      0.971618
+     ],
+     "n": 5,
+     "model": "cproto"
+    },
+    "F-ps/tsunami": {
+     "mean": 0.701899,
+     "ci": [
+      0.621648,
+      0.78215
+     ],
+     "n": 5,
+     "model": "cproto"
+    },
+    "_models": {
+     "F-ss": "lr",
+     "F-pp": "lr",
+     "F-sp": "lgbm",
+     "F-ps": "cproto"
+    }
+   }
+  },
+  "b": {
+   "_srand_lr": {
+    "F-ss": 0.938095,
+    "F-pp": 0.921657,
+    "F-sp": 0.87787,
+    "F-ps": 0.797285
+   },
+   "arm": {
+    "F-ss": 0.834526,
+    "F-pp": 0.951122,
+    "F-sp": 0.948025,
+    "F-ps": 0.896599
+   },
+   "mips": {
+    "F-ss": 0.956381,
+    "F-pp": 0.98429,
+    "F-sp": 0.959389,
+    "F-ps": 0.897899
+   },
+   "mipsel": {
+    "F-ss": 0.934863,
+    "F-pp": 0.947443,
+    "F-sp": 0.916636,
+    "F-ps": 0.895419
+   },
+   "ppc": {
+    "F-ss": 0.989831,
+    "F-pp": 0.93806,
+    "F-sp": 0.953852,
+    "F-ps": 0.932142
+   },
+   "x86": {
+    "F-ss": 0.948213,
+    "F-pp": 0.917894,
+    "F-sp": 0.754543,
+    "F-ps": 0.955414
+   },
+   "x86_64": {
+    "F-ss": 0.86922,
+    "F-pp": 0.890013,
+    "F-sp": 0.88209,
+    "F-ps": 0.835884
+   },
+   "m68k-sh4": {
+    "F-ss": 0.783388,
+    "F-pp": null,
+    "F-sp": null,
+    "F-ps": 0.755879
+   }
+  }
+ },
+ "note": "m68k+sh4 have no pcaps: F-pp and F-sp do not apply (F-ps uses the pcap head of the other ISAs). Open dots in (a) = per-family F1, filled = macro-F1."
+}

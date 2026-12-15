@@ -1,0 +1,27 @@
+{
+ "script": "src/full/paper/fig1_data.py",
+ "inputs": {
+  "g14_umap_thumb.csv": "931285eb9d60b3b8f1c197c8e9407861b2905f7aa045f6bb17671fe3ea9c8ba1",
+  "g14_umap_thumb_links.csv": "0d8c9831adfba707295d015813df3da4ed5a4896f9da31a945dc8de3f66cf9a9"
+ },
+ "counts": {
+  "static_gafgyt": 247,
+  "static_mirai": 67,
+  "static_tsunami": 11,
+  "static_none": 90,
+  "static_other": 7,
+  "network_gafgyt": 246,
+  "network_mirai": 67,
+  "network_tsunami": 11,
+  "network_none": 85,
+  "network_other": 7
+ },
+ "n_links": 15,
+ "window": {
+  "UXMIN": -23.3,
+  "UXMAX": -5.06,
+  "UYMIN": 0.82,
+  "UYMAX": 17.63
+ },
+ "pad": 0.04
+}

@@ -1,0 +1,62 @@
+\section{Problem Setting and Threat Model}
+\label{sec:background}
+
+\subsection{Setting}
+An analyst gets two streams of evidence about IoT malware.
+The first stream is a set of ELF binaries for many ISAs (arm, mips, powerpc, x86, and others).
+The second stream is a set of pcaps: each pcap is one sandbox run of one binary.
+Three facts shape the problem.
+First, most binaries have no useful run: in our data, 6\,020 of \num{10668} binaries make only sandbox noise.
+Second, static-only malware collections are much larger than the paired ones.
+Third, benign IoT binaries come from firmware images and never have malware traffic.
+A useful model must therefore accept one view or both views at test time, and it must train on samples that have only one view.
+
+We define one \emph{unit} as one binary (static view) or one run (network view).
+A model maps every unit to a vector in one space.
+The analyst then asks four kinds of questions (Table~\ref{tab:tasks}).
+
+\begin{table}[!tbp]
+\caption{Tasks on the frozen space. In F-$xy$, the head is fit on view $x$ and queried with view $y$ ($s$ = static, $p$ = pcap).}
+\label{tab:tasks}
+\footnotesize
+\begin{tabular}{@{}lll>{\raggedright\arraybackslash}p{4.6cm}@{}}
+\toprule
+Task & Query & Fit / gallery & Question \\
+\midrule
+\Rsp, \Rps & binary / run & runs / binaries of the same ISA & Which unit of the other view belongs to this sample? (mean reciprocal rank, MRR) \\
+\Ds & binary & malware and firmware binaries & Is this binary malware? (AUROC, F1) \\
+\Dps & binary & malware runs only & Can a threshold from pcaps alone flag static malware? (F1) \\
+\Fss, \Fpp & binary / run & the same view & Which family? (macro-F1, gafgyt/mirai/tsunami) \\
+\Fsp, \Fps & run / binary & binaries / runs & Can family labels transfer across the views? \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Threat model}
+\label{sec:threat}
+\paragraph{Defender.}
+The defender trains the encoder and the heads on labelled data.
+The defender analyses samples statically and treats pcaps as offline data; no sample runs on the defender's side.
+The benign gallery and the training data are not under the control of the attacker.
+
+\paragraph{Attacker capability.}
+The attacker controls its own binary and the traffic of its own run, and wants the binary to stay functional.
+The attacker can therefore make only \emph{feasible} edits.
+On the binary, it can add strings (in a new section or in padding), unused symbols and dead imports. It can set some ELF header fields (entry, flags, OS ABI) to common benign values and strip the symbol table. It can also pad a section to push real content past the token budget of the encoder.
+On the network side, it can add dummy flows with a chosen protocol and port, and shape the protocol mix.
+Arbitrary token edits of the rendered text do not map to a real binary; we test them only as a reference.
+
+\paragraph{Attacker knowledge.}
+We assume the strongest case: a white-box attacker. It knows the encoder, the LoRA weights, the feature pipeline (atoms, masks, render budget, tokenizer) and the detection head with its calibrated threshold.
+When we test a defence, the attacker also knows the defence and scores every edit through it.
+
+\paragraph{Attacker goals.}
+\emph{Evasion}: the detector scores a malware binary as benign.
+\emph{Family flip}: the family head gives a wrong family.
+\emph{Unlink}: the link between a run and its binary breaks.
+We measure the attack success rate (ASR) as the share of detected malware for which the goal holds, as a function of the number of added tokens.
+\S\ref{sec:attack} gives the attacks and \S\ref{sec:defence} the defences.
+
+\paragraph{Out of scope.}
+The network view has no benign traffic, so there is no traffic-only detector to evade; the network attack targets the family and the link.
+Evasion of the sandbox itself (for example, a sample that detects the sandbox and stays silent) affects only the network view. \S\ref{sec:rq4} shows that \Ds and \Dps score a binary without any run of that binary.

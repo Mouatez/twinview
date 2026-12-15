@@ -1,0 +1,7 @@
+# Allow list of release/leak_gate.py: <pattern name>\t<regex on "file::member">\t<reason>
+private-ip-host	src/feas/noise\.py$	QEMU user-mode network defaults of the sandbox (slirp 10.0.2.x); research context, not a host of the authors
+decode-error	::runs/(2026-12-07-1136-xv-f-lofo-mirai-jv3-s0/xeval-2/preds|2026-12-0[89]-[0-9]{4}-f[78]-recompute(-release)?/[^/]+/xeval-2/xeval/preds)\.jsonl\.gz$	gzip file truncated in the original run dir (same bytes as the source); the decodable prefix was scanned and has no hit
+decode-error	::runs/[^/]+-mit-jv3-s[12]/_failed-killed-adv-v2-A[13]/log\.jsonl\.gz$	log of a killed job, gzip truncated in the original run dir; the decodable prefix was scanned and has no hit
+private-ip-host	^metadata/features/static\.tar\.zst::static/[0-9a-f]{64}\.json$	HTTP "Host:" header strings inside malware binaries (exploit payloads to LAN routers); research data, not a host of the authors
+host-name	^metadata/tokenizer/jina_tokenizer\.json$	BPE vocabulary entries of the base-model tokenizer; not a host name
+venue-2	^paper/main\.tex$	\acmJournal{} of the acmart template (the review build needs a journal code); not a venue statement

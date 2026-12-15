@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="345" viewBox="0 0 720 345">
+<defs><marker id='a' markerWidth='8' markerHeight='8' refX='7' refY='4' orient='auto'><path d='M0,0 L8,4 L0,8 z' fill='#666666'/></marker></defs>
+<style>text{font-family:'DejaVu Sans',Arial,sans-serif;fill:#191919}.b{font-size:11px;font-weight:bold}.t{font-size:11px}.s{font-size:9px;fill:#444}</style>
+<rect width="720" height="345" fill="#ffffff"/>
+<rect x="10" y="30" width="150" height="92" rx="6" fill="#eaf2fc" stroke="#257de0" stroke-width="1.2"/>
+<text x="85.0" y="46" text-anchor="middle" class="b">ELF binary (static)</text>
+<text x="85.0" y="61" text-anchor="middle" class="s">header S1, strings S3,</text>
+<text x="85.0" y="73" text-anchor="middle" class="s">imports S4, syscall /</text>
+<text x="85.0" y="85" text-anchor="middle" class="s">net-constant atoms SB</text>
+<text x="85.0" y="97" text-anchor="middle" class="s">(capstone, no execution)</text>
+<rect x="10" y="190" width="150" height="92" rx="6" fill="#fdeee5" stroke="#f47230" stroke-width="1.2"/>
+<text x="85.0" y="206" text-anchor="middle" class="b">Sandbox pcap (network)</text>
+<text x="85.0" y="221" text-anchor="middle" class="s">endpoints, ports, TCP state N2,</text>
+<text x="85.0" y="233" text-anchor="middle" class="s">protocol / port mix N3,</text>
+<text x="85.0" y="245" text-anchor="middle" class="s">noise filter, C2 masks</text>
+<text x="85.0" y="257" text-anchor="middle" class="s">(offline, tshark)</text>
+<rect x="185" y="48" width="120" height="56" rx="6" fill="#ffffff" stroke="#666666" stroke-width="1.2"/>
+<text x="245.0" y="64" text-anchor="middle" class="b">static text</text>
+<text x="245.0" y="79" text-anchor="middle" class="s">JSON, ≤ 1 024 tokens</text>
+<text x="245.0" y="91" text-anchor="middle" class="s">prefix: binary view</text>
+<rect x="185" y="208" width="120" height="56" rx="6" fill="#ffffff" stroke="#666666" stroke-width="1.2"/>
+<text x="245.0" y="224" text-anchor="middle" class="b">network text</text>
+<text x="245.0" y="239" text-anchor="middle" class="s">JSON, ≤ 1 024 tokens</text>
+<text x="245.0" y="251" text-anchor="middle" class="s">prefix: traffic view</text>
+<line x1="160" y1="76" x2="185" y2="76" stroke="#666666" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="160" y1="236" x2="185" y2="236" stroke="#666666" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="335" y="105" width="130" height="100" rx="6" fill="#f4f4f4" stroke="#666666" stroke-width="1.2"/>
+<text x="400.0" y="121" text-anchor="middle" class="b">one shared encoder</text>
+<text x="400.0" y="136" text-anchor="middle" class="s">jina-code-embeddings-0.5b</text>
+<text x="400.0" y="148" text-anchor="middle" class="s">+ LoRA (rank 16)</text>
+<text x="400.0" y="160" text-anchor="middle" class="s">mean pool, L2 norm</text>
+<text x="400.0" y="172" text-anchor="middle" class="s">same weights, both views</text>
+<line x1="305" y1="76" x2="335" y2="135" stroke="#666666" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="305" y1="236" x2="335" y2="175" stroke="#666666" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="495" y="12" width="215" height="172" rx="6" fill="#ffffff" stroke="#666666" stroke-width="1.2"/>
+<text x="602.5" y="28" text-anchor="middle" class="b">one embedding space</text>
+<circle cx="510" cy="47" r="4" fill="#257de0"/>
+<text x="520" y="50" class="t">(s, p) binary ↔ its run: L_sp</text>
+<circle cx="510" cy="67" r="4" fill="#00b894"/>
+<text x="520" y="70" class="t">(s, s) two views of a binary: L_ss</text>
+<circle cx="510" cy="87" r="4" fill="#f47230"/>
+<text x="520" y="90" class="t">(p, p) two views of a run: L_pp</text>
+<circle cx="510" cy="107" r="4" fill="#8c8c8c"/>
+<text x="520" y="110" class="t">iotfw static ↔ malware: L_neg</text>
+<circle cx="510" cy="127" r="4" fill="#6a4ce2"/>
+<text x="520" y="130" class="t">cross-view family term: L_fam</text>
+<text x="602" y="158" text-anchor="middle" class="s">L = L_sp + αL_ss + βL_pp + γL_neg + λL_fam</text>
+<text x="602" y="172" text-anchor="middle" class="s">(InfoNCE; SupCon for L_neg and L_fam)</text>
+<line x1="465" y1="140" x2="495" y2="110" stroke="#666666" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="495" y="205" width="215" height="112" rx="6" fill="#f4f4f4" stroke="#666666" stroke-width="1.2"/>
+<text x="602.5" y="221" text-anchor="middle" class="b">frozen encoder → tasks</text>
+<text x="602.5" y="236" text-anchor="middle" class="s">R: binary ↔ traffic retrieval (s→p, p→s)</text>
+<text x="602.5" y="248" text-anchor="middle" class="s">D-ss: malware vs iotfw (static)</text>
+<text x="602.5" y="260" text-anchor="middle" class="s">D-ps: pcap-only threshold, static query</text>
+<text x="602.5" y="272" text-anchor="middle" class="s">F-xy: family in / across views</text>
+<text x="602.5" y="284" text-anchor="middle" class="s">open set, few-shot, linking, kNN</text>
+<line x1="465" y1="170" x2="495" y2="250" stroke="#666666" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="250" y="333" text-anchor="middle" class="s">benign iotfw binaries have no traffic: they get only (s, s) pairs, so "has a pcap" is no label</text>
+</svg>

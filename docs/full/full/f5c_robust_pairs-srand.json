@@ -1,0 +1,151 @@
+{
+ "_runs": [
+  "$WORK/runs/2026-12-08-1901-f5-agg-c/links/pairs-srand/2026-12-05-2157-xv-f-srand-jv3-s0/score-pairs",
+  "$WORK/runs/2026-12-08-1901-f5-agg-c/links/pairs-srand/2026-12-05-2157-xv-f-srand-jv3-s1/score-pairs",
+  "$WORK/runs/2026-12-08-1901-f5-agg-c/links/pairs-srand/2026-12-05-2158-xv-f-srand-jv3-s2/score-pairs",
+  "$WORK/runs/2026-12-08-1901-f5-agg-c/links/pairs-srand/2026-12-05-2158-xv-f-srand-jv3-s3/score-pairs",
+  "$WORK/runs/2026-12-08-1901-f5-agg-c/links/pairs-srand/2026-12-05-2158-xv-f-srand-jv3-s4/score-pairs"
+ ],
+ "all": {
+  "cos_mean": {
+   "mean": 0.9049,
+   "sd": 0.0106,
+   "n": 5
+  },
+  "cos_p10": {
+   "mean": 0.8696,
+   "sd": 0.0146,
+   "n": 5
+  },
+  "family_agree": {
+   "mean": 0.9814,
+   "sd": 0.0061,
+   "n": 5
+  },
+  "n": {
+   "mean": 49522.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "recall_packed": {
+   "mean": 0.9996,
+   "sd": 0.0004,
+   "n": 5
+  },
+  "recall_unpacked": {
+   "mean": 0.9993,
+   "sd": 0.0002,
+   "n": 5
+  }
+ },
+ "isa:arm": {
+  "cos_mean": {
+   "mean": 0.8987,
+   "sd": 0.0116,
+   "n": 5
+  },
+  "n": {
+   "mean": 23316.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "recall_packed": {
+   "mean": 0.9996,
+   "sd": 0.0005,
+   "n": 5
+  },
+  "recall_unpacked": {
+   "mean": 0.9999,
+   "sd": 0.0,
+   "n": 5
+  }
+ },
+ "isa:mips": {
+  "cos_mean": {
+   "mean": 0.9087,
+   "sd": 0.0119,
+   "n": 5
+  },
+  "n": {
+   "mean": 7042.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "recall_packed": {
+   "mean": 0.9995,
+   "sd": 0.0002,
+   "n": 5
+  },
+  "recall_unpacked": {
+   "mean": 0.9988,
+   "sd": 0.0005,
+   "n": 5
+  }
+ },
+ "isa:mipsel": {
+  "cos_mean": {
+   "mean": 0.9165,
+   "sd": 0.0102,
+   "n": 5
+  },
+  "n": {
+   "mean": 7639.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "recall_packed": {
+   "mean": 0.9997,
+   "sd": 0.0002,
+   "n": 5
+  },
+  "recall_unpacked": {
+   "mean": 0.9992,
+   "sd": 0.0002,
+   "n": 5
+  }
+ },
+ "isa:ppc": {
+  "cos_mean": {
+   "mean": 0.8978,
+   "sd": 0.0114,
+   "n": 5
+  },
+  "n": {
+   "mean": 5834.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "recall_packed": {
+   "mean": 0.9998,
+   "sd": 0.0004,
+   "n": 5
+  },
+  "recall_unpacked": {
+   "mean": 0.9992,
+   "sd": 0.0001,
+   "n": 5
+  }
+ },
+ "isa:x86": {
+  "cos_mean": {
+   "mean": 0.9173,
+   "sd": 0.0098,
+   "n": 5
+  },
+  "n": {
+   "mean": 5691.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "recall_packed": {
+   "mean": 0.9994,
+   "sd": 0.0007,
+   "n": 5
+  },
+  "recall_unpacked": {
+   "mean": 0.9977,
+   "sd": 0.0004,
+   "n": 5
+  }
+ }
+}

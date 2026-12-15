@@ -1,0 +1,30 @@
+NOTICE: third-party parts and terms
+
+The MIT license (LICENSE) covers the code of this repository and the data files of
+https://huggingface.co/datasets/Mouatez/twinview-iot-malware. These parts have their own terms:
+
+1. Base model. The base model jinaai/jina-code-embeddings-0.5b
+   (revision 4db235132dafbe56a8b9c5f59b59795ecf58a4a7) is licensed CC BY-NC 4.0. It is not in our
+   repositories. The LoRA adapters of https://huggingface.co/Mouatez/twinview-lora work only together with
+   the base model, so their use follows its non-commercial terms; that repository is marked cc-by-nc-4.0.
+   The tokenizer file metadata/tokenizer/jina_tokenizer.json of the dataset derives from the base model and
+   follows the same CC BY-NC 4.0 terms. The hashed-MLP weights and the baseline models (random forest,
+   XGBoost, LightGBM, MalConv, packet CNN) do not use the base model.
+
+2. Datasets. The input dataset zips (iot_malware_pcap_dataset.zip version 2, iot_malware.zip, iotfw, iotmal,
+   msrc, mollvm, iotobf; sha256 in metadata/inputs/SHA256SUMS of the dataset repository) are not
+   redistributed. They hold live malware. Their own terms apply. Our data files identify each sample by its
+   hash only.
+
+3. Labels. The unit metadata (metadata/manifest/manifest.csv, metadata/labels/labels.csv) holds values
+   derived from VirusTotal reports: vt_known, vt_first_submission_date, vt_malicious, vt_threat_label, and
+   AVClass2 family labels computed from the reports. These are derived values. No raw VirusTotal report is
+   shared. Any use of VirusTotal data must follow the VirusTotal terms of service.
+
+4. YARA rules (E19). The rules come from elastic/protections-artifacts (Elastic License 2.0), commit
+   7e5ed1dd70919e609e8a48f579406b1ba9f8fe40, files yara/rules/Linux_Trojan_{Mirai,Gafgyt,Tsunami}.yar.
+   They are not in our repositories. The config.json of the E19 run gives the sha256 of each rule file.
+
+5. Byte and packet tensors. The raw byte and packet tensors of the MalConv and packet-CNN baselines
+   (static_hc_bytes.npy, net_flow_pkt.npy) hold malware bytes. They are not released.
+   metadata/release-manifests/release-v2-MANIFEST.json (restricted_part) gives their sha256.

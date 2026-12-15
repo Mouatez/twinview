@@ -1,0 +1,111 @@
+\section{Corpus Provenance}
+\label{app:corpora}
+Table~\ref{tab:corpora} gives how each corpus was made. All counts are distinct binaries (by SHA-256) or runs.
+We never execute a binary; the build corpora are compiled and linked only.
+\mollvm and \iotobf hold no binary in common: we keep the \num{795} \iotobf builds that are byte-identical to a \mollvm build only in \mollvm.
+\obfX differs from the training malware in three ways: new ISAs (AArch64, ARMv7, x86-64), dynamic glibc PIE builds, and a new compiler.
+Our syscall bridge has no AArch64 table, so the \num{3438} AArch64 builds have no syscall atoms.
+In \upxpairs, the static pipeline unpacks the packed copy before the syscall bridge, so both copies get the same syscall atoms; the pair differs in the header, string and import atoms.
+
+\begin{table}[!htbp]
+\caption{Provenance of the corpora (distinct binaries; paired malware: binaries / runs). The README of the release bundle maps these names to the file names.}
+\label{tab:corpora}
+\footnotesize
+\begin{tabular}{@{}lrp{2.6cm}p{6.8cm}@{}}
+\toprule
+Corpus & Units & ISAs & How it was made \\
+\midrule
+Paired malware & \num{10668} / \num{14972} & arm, mips, mipsel, x86, ppc, x86-64 & Sandbox of~\cite{torabi2020inferring}: QEMU full-system emulation, Debian~7 guest, 10\,min boot, 30\,min capture of the guest network card, QEMU user-mode network (NAT). 277 source samples dropped (file does not hash to its MD5 name). VirusTotal v3 lookup by hash only (no upload), 2026-11-25 to 2026-12-01; AVClass2 2.8.10. \\
+\iotmal & \num{72777} & arm, sh4, mips, mipsel, m68k, x86, ppc & Cleaned from a collection of \num{223164} files: ELF only, UPX-packed and off-ISA files removed, families normalized, TLSH ($\le 30$) single-linkage clusters. \\
+\msrc & \num{1288} & 7 (as \iotmal) & 43 leaked source trees of 6 families (mostly mirai; gafgyt, lightaidra, pnscan, redmenshen, one other); gcc 15.3.0, static uClibc-ng, non-PIE, stripped; O0, O1, O2, Os. \\
+\mollvm & \num{1744} & arm, mips, mipsel, ppc, x86 & 35 \msrc targets that build with clang (LLVM 21) and the OLLVM-22 pass plugin; static uClibc-ng, non-PIE ELF32. Passes sub, fla, bcf, split and all at O0 (175 builds each); no pass at O0--O3 and Os. \\
+\obfO & \num{8373} & arm, mips, mipsel, ppc, x86 & Same OLLVM plugin and libc as \mollvm, over 32 source variants and O0--O3, Os. Settings: sub (1--3 rounds), bcf (probability 30/60/90\,\%, 2--3 loops), split (5/10 blocks), fla, all. One seed. \\
+\obfX & \num{10244} & aarch64, armv7, x86-64 & xOLLVM 0.11.1 (LLVM~22) over 19 source variants, O0--O3, Os; dynamic glibc PIE, stripped. The OLLVM-style passes plus string and constant encryption, MBA, flattening variants, function merge, indirect calls, anti-decompiler and VM passes, and a no-pass build. One seed. \\
+\upxpairs & \num{49522} $\times$ 2 & arm, mipsel, mips, ppc, x86 & Files with the \texttt{UPX!} header that the \iotmal cleaning removed; packed with UPX 3.94--3.96 (98\,\%). Unpacked with \texttt{upx -d} 5.2.0; only pairs where unpacking succeeds. 70\,\% have no family label. \\
+\iotfw & \num{117206} & arm, mips, mipsel, x86, ppc, x86-64 & Executables extracted with unblob 26.6.4 from \num{3660} firmware images (OpenWrt 8.09--25.12, vendor portals, FirmAE, Internet Archive), in 330 image groups. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Reproducibility Details}
+\label{sec:repro}
+\label{app:repro}
+
+\begin{table}[h]
+\caption{Training configuration of \sys (all main runs).}
+\label{tab:hyper}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Item & Value \\
+\midrule
+Encoder & jina-code-embeddings-0.5b, mean pooling, $\ell_2$ normalization, max.\ 640 tokens \\
+LoRA & rank 16, $\alpha$ 32, dropout 0.05, all linear projections (8.8\,M parameters) \\
+Optimizer & AdamW, lr $2\cdot10^{-4}$, weight decay 0.01, warm-up 5\,\%, gradient clip 1.0 \\
+Batch & 32 $(s,p)$ + 32 $(s,s)$ (25\,\% firmware) + 16 $(p,p)$ pairs \\
+Loss & $\tau = 0.05$; $\alpha=\beta=\gamma=\lambda=0.5$; false-negative mask: campaign and family \\
+Schedule & max.\ 1\,500 steps, validation every 100 steps, patience 5 \\
+Render & JSON, fair-share budget \num{1024} tokens per view; masks c2, tool, alias \\
+Hardware & one Quadro RTX 4000 (8\,GB) per run; about 6.3\,h per run, peak 4.7\,GB \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Model selection.}
+The validation score is the mean of three values on a calibration half of the validation part. The first value is the retrieval MRR (mean of both directions). The second is a leave-one-out $k$-NN detection AUROC of the static view. The third is the cross-view family macro-F1 of active runs, labelled by a 10-NN vote over static malware (votes divided by the class count of the gallery).
+The downstream head of each task is the best of logistic regression, an MLP, LightGBM, class prototypes and $k$-NN ($k\in\{1,5,10\}$) by the validation mean over the seeds.
+We compared a larger LoRA rank (64) with a stronger family term; it was better on the \Srand split but lost 0.08 \Fsp on \Scamp, so the rule kept rank 16.
+
+\paragraph{Additional tables.}
+Table~\ref{tab:family} gives the family results for all heads, and Table~\ref{tab:general} gives all generalization values of \S\ref{sec:rq5}.
+
+\begin{table}[!htb]
+\caption{Family attribution (family macro-F1, test, 5 seeds). Fit view $\rightarrow$ query view. ``Clean'' = units whose AVClass label no label-noise source contradicts.}
+\label{tab:family}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Split & Task & clf & $k$NN & 2-class clf & clean \\
+\midrule
+\Srand & static $\rightarrow$ static & \sd{0.941}{.009} & \sd{0.918}{.013} & \sd{0.961}{.004} & \sd{0.975}{.007} \\
+ & pcap $\rightarrow$ pcap & \sd{0.907}{.033} & \sd{0.911}{.009} & \sd{0.923}{.008} & \sd{0.887}{.044} \\
+ & static $\rightarrow$ pcap & \sd{0.924}{.015} & \sd{0.919}{.017} & \sd{0.914}{.010} & \sd{0.914}{.014} \\
+ & pcap $\rightarrow$ static & \sd{0.877}{.015} & \sd{0.867}{.022} & \sd{0.902}{.009} & \sd{0.787}{.006} \\
+\midrule
+\Scamp & static $\rightarrow$ static & \sd{0.863}{.013} & \sd{0.869}{.007} & \sd{0.948}{.009} & \sd{0.855}{.011} \\
+ & pcap $\rightarrow$ pcap & \sd{0.937}{.015} & \sd{0.934}{.016} & \sd{0.954}{.006} & \sd{0.935}{.018} \\
+ & static $\rightarrow$ pcap & \sd{0.950}{.014} & \sd{0.926}{.045} & \sd{0.952}{.004} & \sd{0.948}{.016} \\
+ & pcap $\rightarrow$ static & \sd{0.827}{.017} & \sd{0.837}{.017} & \sd{0.909}{.017} & \sd{0.807}{.015} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htb]
+\caption{Generalization (test). Mean $\pm$ SD over seeds; open-set scores use the $k$=10 cosine distance to known units.}
+\label{tab:general}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Shift & Setting & Metric & Value \\
+\midrule
+Open set & hajime / pnscan / redmenshen, static & AUROC & 0.995 / 0.921 / 0.978 \\
+Family out (3) & mirai / tsunami left out, static & AUROC & \sd{0.978}{.004} / \sd{0.984}{.003} \\
+Family out (3) & mirai / tsunami left out, network & AUROC & \sd{0.932}{.025} / \sd{0.864}{.022} \\
+Few-shot & 5 per family: \Fss / \Fpp / \Fsp / \Fps & macro-F1 & 0.83 / 0.89 / 0.89 / 0.85 \\
+ISA out (1) & any ISA left out & \Ds AUROC & $\geq 0.9987$ \\
+Vendor out (5) & 8 vendors, one at a time & \Ds AUROC / FPR & $\geq 0.9995$ / $\leq 0.0016$ \\
+Cross-dataset & \iotmal 2021--22 (\num{23674}) & recall / \Fss & 1.000 / \sd{0.894}{.014} \\
+Cross-dataset & \msrc builds (420) & recall / \Fss & \sd{0.985}{.006} / \sd{0.550}{.017} \\
+VT-unknown (3) & \Sunk, TPR known / unknown & \Ds & \sd{0.996}{.002} / \sd{0.993}{.006} \\
+VT-unknown (3) & $k$NN family = YARA family (672) & agreement & \sd{0.983}{.006} \\
+Time (3) & \Stime: \Ds F1 / \Dps F1 & F1 & \sd{0.985}{.004} / \sd{0.989}{.003} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Early detection and few-shot.}
+We also measure \Fpp when the network text contains only the first $k$ packets, and the family F1 with $n$ labelled samples per family.
+With 10 packets, \Fpp is 0.72 on the \Srand split; with all packets, 0.90.
+With five samples per family, all four family tasks reach 0.83--0.89.

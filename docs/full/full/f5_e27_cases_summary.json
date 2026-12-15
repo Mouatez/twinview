@@ -1,0 +1,292 @@
+{
+ "n_samples": 5,
+ "occlusion": {
+  "static|partner": {
+   "atom:S1.class": {
+    "mean_drop": 0.003482,
+    "n": 5
+   },
+   "atom:S1.endian": {
+    "mean_drop": 0.00283,
+    "n": 5
+   },
+   "atom:S1.entry": {
+    "mean_drop": -0.027095,
+    "n": 5
+   },
+   "atom:S1.flags": {
+    "mean_drop": 0.002484,
+    "n": 5
+   },
+   "atom:S1.osabi": {
+    "mean_drop": -0.004453,
+    "n": 5
+   },
+   "atom:S1.type": {
+    "mean_drop": -0.000991,
+    "n": 5
+   },
+   "atom:S3.credential": {
+    "mean_drop": 0.005057,
+    "n": 2
+   },
+   "atom:S3.path": {
+    "mean_drop": 0.016426,
+    "n": 3
+   },
+   "atom:S3.shell": {
+    "mean_drop": 0.017431,
+    "n": 3
+   },
+   "atom:S3.url": {
+    "mean_drop": 0.054378,
+    "n": 2
+   },
+   "atom:S3.user_agent": {
+    "mean_drop": 0.004589,
+    "n": 2
+   },
+   "atom:S3.xor": {
+    "mean_drop": -0.011659,
+    "n": 2
+   },
+   "atom:S4.functions": {
+    "mean_drop": 0.008264,
+    "n": 1
+   },
+   "atom:S4.objects": {
+    "mean_drop": 0.0,
+    "n": 1
+   },
+   "group:S1": {
+    "mean_drop": 0.008414,
+    "n": 5
+   },
+   "group:S3": {
+    "mean_drop": 0.048967,
+    "n": 3
+   },
+   "group:S4": {
+    "mean_drop": 0.007586,
+    "n": 1
+   },
+   "group:SB1": {
+    "mean_drop": 0.023492,
+    "n": 5
+   },
+   "group:SB2": {
+    "mean_drop": -0.006021,
+    "n": 5
+   },
+   "group:SB3": {
+    "mean_drop": 0.004581,
+    "n": 5
+   }
+  },
+  "static|proto": {
+   "atom:S1.class": {
+    "mean_drop": 0.001675,
+    "n": 5
+   },
+   "atom:S1.endian": {
+    "mean_drop": 0.003617,
+    "n": 5
+   },
+   "atom:S1.entry": {
+    "mean_drop": -0.023642,
+    "n": 5
+   },
+   "atom:S1.flags": {
+    "mean_drop": -0.001167,
+    "n": 5
+   },
+   "atom:S1.osabi": {
+    "mean_drop": -0.004463,
+    "n": 5
+   },
+   "atom:S1.type": {
+    "mean_drop": -0.000448,
+    "n": 5
+   },
+   "atom:S3.credential": {
+    "mean_drop": 0.008786,
+    "n": 2
+   },
+   "atom:S3.path": {
+    "mean_drop": 0.001619,
+    "n": 3
+   },
+   "atom:S3.shell": {
+    "mean_drop": -0.001825,
+    "n": 3
+   },
+   "atom:S3.url": {
+    "mean_drop": 0.058641,
+    "n": 2
+   },
+   "atom:S3.user_agent": {
+    "mean_drop": -0.005215,
+    "n": 2
+   },
+   "atom:S3.xor": {
+    "mean_drop": 0.004209,
+    "n": 2
+   },
+   "atom:S4.functions": {
+    "mean_drop": 0.016805,
+    "n": 1
+   },
+   "atom:S4.objects": {
+    "mean_drop": 0.0,
+    "n": 1
+   },
+   "group:S1": {
+    "mean_drop": 0.009671,
+    "n": 5
+   },
+   "group:S3": {
+    "mean_drop": 0.026685,
+    "n": 3
+   },
+   "group:S4": {
+    "mean_drop": 0.013867,
+    "n": 1
+   },
+   "group:SB1": {
+    "mean_drop": 0.02253,
+    "n": 5
+   },
+   "group:SB2": {
+    "mean_drop": -0.003904,
+    "n": 5
+   },
+   "group:SB3": {
+    "mean_drop": 0.004379,
+    "n": 5
+   }
+  },
+  "network|partner": {
+   "atom:N2.masked": {
+    "mean_drop": 0.003456,
+    "n": 4
+   },
+   "atom:N2.raw": {
+    "mean_drop": 0.014642,
+    "n": 4
+   },
+   "group:N2": {
+    "mean_drop": 0.030327,
+    "n": 4
+   },
+   "group:N3": {
+    "mean_drop": -0.000167,
+    "n": 4
+   }
+  },
+  "network|proto": {
+   "atom:N2.masked": {
+    "mean_drop": 0.000715,
+    "n": 4
+   },
+   "atom:N2.raw": {
+    "mean_drop": -0.00585,
+    "n": 4
+   },
+   "group:N2": {
+    "mean_drop": 0.00731,
+    "n": 4
+   },
+   "group:N3": {
+    "mean_drop": -0.016744,
+    "n": 4
+   }
+  }
+ },
+ "signature": {
+  "static": {
+   "telnet_port": {
+    "top_ig": 0.0,
+    "top_occ": 0.0,
+    "base_rate": 0.000464
+   },
+   "attack_cmd": {
+    "top_ig": 0.0,
+    "top_occ": 0.0,
+    "base_rate": 0.001393
+   },
+   "scanner": {
+    "top_ig": 0.12,
+    "top_occ": 0.12,
+    "base_rate": 0.025081
+   },
+   "credential": {
+    "top_ig": 0.04,
+    "top_occ": 0.0,
+    "base_rate": 0.051556
+   },
+   "source_fn": {
+    "top_ig": 0.01,
+    "top_occ": 0.0,
+    "base_rate": 0.007431
+   },
+   "any": {
+    "top_ig": 0.17,
+    "top_occ": 0.12,
+    "base_rate": 0.082675
+   }
+  },
+  "network": {
+   "telnet_port": {
+    "top_ig": 0.0,
+    "top_occ": 0.0,
+    "base_rate": 0.0
+   },
+   "attack_cmd": {
+    "top_ig": 0.05,
+    "top_occ": 0.0,
+    "base_rate": 0.0125
+   },
+   "scanner": {
+    "top_ig": 0.025,
+    "top_occ": 0.0,
+    "base_rate": 0.0125
+   },
+   "credential": {
+    "top_ig": 0.0,
+    "top_occ": 0.0,
+    "base_rate": 0.0
+   },
+   "source_fn": {
+    "top_ig": 0.0,
+    "top_occ": 0.0,
+    "base_rate": 0.0
+   },
+   "any": {
+    "top_ig": 0.075,
+    "top_occ": 0.0,
+    "base_rate": 0.025
+   }
+  }
+ },
+ "group_ig_share": {
+  "static": {
+   "strings": 0.340998,
+   "header": 0.209987,
+   "string_table": 0.15753,
+   "syscalls": 0.128811,
+   "net_constants": 0.094947,
+   "symbols": 0.05431,
+   "": 0.013418
+  },
+  "network": {
+   "endpoints": 0.578291,
+   "protocols": 0.383674,
+   "": 0.038035
+  }
+ },
+ "ig_completeness_relerr": {
+  "median": 0.241841,
+  "p90": 1.602485
+ },
+ "seconds": 496.1
+}

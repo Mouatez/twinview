@@ -1,0 +1,265 @@
+\section{Results: Linking, Attribution and Detection}
+\label{sec:results}
+
+This section answers \RQ1--\RQ5 and \RQ7.
+Table~\ref{tab:main} gives the main results; \S\ref{sec:ablation} gives the confidence interval of each effect.
+Unless we say otherwise, values are on the \Srand test part, mean over 5 seeds.
+
+\begin{table*}[!htbp]
+\caption{Main results on the test parts. Mean $\pm$ SD over seeds; the 95\,\% CI of each effect is in \S\ref{sec:ablation}. R = MRR in a same-ISA gallery. F = family macro-F1 (gafgyt, mirai, tsunami). Trees and CNNs have no shared space, so the cross-view tasks do not apply (--). The C2 string match uses raw C2 strings without masks; it is a leak bound, not a fair baseline. Bold = best fair value per column.}
+\label{tab:main}
+\small
+\setlength{\tabcolsep}{3.4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Method (seeds) & \Rsp & \Rps & \Ds AUROC & \Ds F1 & \Dps F1 & \Fss & \Fpp & \Fsp & \Fps \\
+\midrule
+\multicolumn{10}{@{}l}{\emph{\Srand}}\\
+\sys (5) & \textbf{\sd{0.250}{.005}} & \textbf{\sd{0.278}{.006}} & \textbf{1.000} & \textbf{\sd{0.999}{.000}} & \textbf{\sd{0.998}{.000}} & \textbf{\sd{0.941}{.009}} & \sd{0.907}{.033} & \textbf{\sd{0.924}{.015}} & \textbf{\sd{0.877}{.015}} \\
+Frozen encoder (1) & 0.040 & 0.041 & 0.999 & 0.994 & 0.000 & 0.906 & 0.872 & 0.069 & 0.279 \\
+Frozen encoder + CCA (5) & 0.235 & 0.262 & 0.964 & 0.908 & 0.753 & 0.832 & 0.879 & 0.687 & 0.488 \\
+Hand-made static $\times$ flow CCA (5) & 0.187 & 0.213 & 0.950 & 0.895 & 0.744 & 0.774 & 0.870 & 0.785 & 0.650 \\
+Hand-made + LightGBM (5) & -- & -- & 1.000 & \sd{0.997}{.001} & -- & \sd{0.833}{.005} & \textbf{\sd{0.947}{.005}} & -- & -- \\
+MalConv, raw bytes (5) & -- & -- & 0.999 & \sd{0.992}{.004} & -- & \sd{0.670}{.039} & -- & -- & -- \\
+Packet CNN (5) & -- & -- & -- & -- & -- & -- & \sd{0.894}{.008} & -- & -- \\
+\textcolor{cgrey}{C2 string match (leak bound)} & \textcolor{cgrey}{0.724} & \textcolor{cgrey}{0.640} & -- & -- & -- & -- & -- & -- & -- \\
+\midrule
+\multicolumn{10}{@{}l}{\emph{\Scamp (campaign-disjoint)}}\\
+\sys (5) & \textbf{\sd{0.259}{.008}} & \textbf{\sd{0.274}{.010}} & \textbf{1.000} & \textbf{\sd{0.997}{.000}} & \textbf{\sd{0.988}{.003}} & \textbf{\sd{0.863}{.013}} & \sd{0.937}{.015} & \textbf{\sd{0.950}{.014}} & \textbf{\sd{0.827}{.017}} \\
+Frozen encoder + CCA (5) & 0.248 & 0.248 & 0.957 & 0.902 & 0.732 & 0.772 & \textbf{0.958} & 0.788 & 0.521 \\
+Hand-made static $\times$ flow CCA (5) & 0.177 & 0.179 & 0.939 & 0.883 & 0.636 & 0.798 & 0.935 & 0.857 & 0.420 \\
+Hand-made + LightGBM (5) & -- & -- & 1.000 & \sd{0.997}{.000} & -- & \sd{0.846}{.020} & \sd{0.909}{.009} & -- & -- \\
+MalConv, raw bytes (5) & -- & -- & 0.999 & \sd{0.987}{.005} & -- & \sd{0.613}{.033} & -- & -- & -- \\
+Packet CNN (5) & -- & -- & -- & -- & -- & -- & \sd{0.952}{.027} & -- & -- \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{RQ1: Which features build the shared space?}
+\label{sec:rq1}
+We drop one atom group at a time and retrain; \S\ref{sec:ablation} gives all values with their confidence intervals.
+No group carries detection alone: \Ds stays at 0.999 for every drop.
+Each group has its own role in the other tasks.
+The strings carry the link: without them, \Rsp falls from 0.250 to 0.166 and \Rps from 0.278 to 0.176.
+The cross-ISA atoms carry the static family and the pcap$\rightarrow$static transfer: without them, \Fss falls by 0.097 and \Fps by 0.083.
+The endpoints carry the network family: without them, \Fsp falls by 0.091.
+The protocol mix and the header are not necessary for any task, but the header adds 0.068 to \Fps.
+These roles fit the semantics of the atoms.
+A shell command in the strings and a scan port in the traffic describe the same behaviour, so they link a binary to its run.
+Syscall bags and socket constants do not depend on the ISA, so they group the binaries of one family across ISAs.
+\finding{1}{Each atom group has its own task. Strings carry the link (retrieval falls by a third without them), cross-ISA atoms carry the static family, and endpoints carry the network family. No single group carries detection.}
+
+\subsection{RQ2: Does a binary find its traffic, and traffic its binary?}
+\label{sec:rq2}
+\sys reaches an MRR of 0.250 (binary$\rightarrow$run) and 0.278 (run$\rightarrow$binary) in a same-ISA gallery of \num{1717} binaries (Fig.~\ref{fig:retrieval}a,b).
+About half of the queries find their partner in the top 10.
+This is six times the frozen encoder (0.040) and above hand-made CCA (0.187).
+The frozen encoder with CCA comes close (0.235), but its cross-view family transfer fails (\Fps 0.488 against 0.877): CCA aligns a few directions, while \sys aligns the family structure.
+On the campaign-disjoint split, the MRR stays the same (0.259 / 0.274), so the link does not depend on a campaign that the model saw in training.
+
+The masks are the key to read these values.
+Without the c2 mask, the same model reaches 0.637, and the raw C2 string match alone reaches 0.724.
+Thus most of the easy cross-view signal is the C2 address.
+The masked value of 0.25 is the part of the link that comes from behaviour: strings, ports, syscalls and the protocol mix.
+Fig.~\ref{fig:raincloud} shows the same effect for single pairs. The hardest same-ISA negative is a strict test: it is the most similar wrong unit in the gallery. For \sys, the true pair beats it for 14\,\% of the queries; for the frozen encoder, for 0.7\,\%. The leaky model beats it for 51\,\%, because the C2 string makes the true pair unique.
+Fig.~\ref{fig:retrieval}c gives the rank of the true partner per ISA. The median rank grows with the gallery: 1--1.5 in the ppc gallery (8 binaries), 2.5--3.5 in the x86 and x86\_64 galleries (47--72), and 13--16 in the mips gallery (426). The frozen encoder with CCA has the same recall@1 as \sys (0.115 against 0.114 for binary$\rightarrow$run); \sys pulls ahead from $k\approx5$ (recall@10 0.47 against 0.43, and 0.55 against 0.48 in the other direction). Its gain is thus in placing the partner among the first candidates, which is what an analyst reads.
+\finding{2}{\sys links a binary and its run six times better than the frozen encoder, and its MRR is above every fair baseline. The link does not use the C2 address: the masks remove it, and the score is the same on campaigns that the model never saw.}
+
+\begin{figure*}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{g22_retrieval}
+  \caption{\sys finds the true partner more often than the CCA baselines from $k\approx5$ upwards in both directions, and the rank of the partner rises with the size of the same-ISA gallery. (a), (b)~Recall@$k$ in the same-ISA gallery of the \Srand test set; bands are min--max over 5 runs; diamonds show the leaky C2 string match at $k$ = 1 and 10. (c)~Rank of the true partner per ISA (5 seeds pooled): binary$\rightarrow$run in blue, run$\rightarrow$binary in orange; box = IQR, line = median, whiskers = 5--95\,\%. Numbers under each ISA give the gallery size per seed. x64 = x86\_64.}
+  \label{fig:retrieval}
+  \Description{Recall at k curves for both directions and box plots of the rank of the true partner per ISA.}
+\end{figure*}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{g02_raincloud}
+  \caption{Without masks, the C2 string makes the true pair unique; with masks, the true pair of \sys still beats the hardest negative for 14\,\% of the queries, against 0.7\,\% for the frozen encoder. Raincloud of the cosine of true pairs (a binary and its own run) and of the hardest same-ISA negative, for \sys, the frozen encoder and the leaky model without masks (\Srand test, one seed; 695 binary and 699 run queries). Each cloud shows the density, a box plot and the raw pairs. $P$ is the share of queries whose true pair beats the hardest negative (close to recall@1).}
+  \label{fig:raincloud}
+  \Description{Three raincloud groups; the gap between true and hardest-negative pairs is largest for the leaky model, clear for TwinView and small for the frozen model.}
+\end{figure}
+
+\subsection{RQ3: Do families form groups, and can either view attribute them?}
+\label{sec:rq3}
+The family is clear in both views and across the views (Table~\ref{tab:family} in Appendix~\ref{sec:repro} gives all heads).
+In-view family macro-F1 is 0.941 for binaries and 0.907 for runs. For runs alone, a LightGBM on flow features is higher (0.947); it has no shared space, so it cannot move a label to the other view.
+The cross-view transfer works in both directions: a head fit on runs labels binaries with 0.877, and a head fit on binaries labels runs with 0.924.
+The frozen encoder cannot do this (0.279 and 0.069), because its two views lie in different regions of the space.
+The family structure is the same in the two views. Clusters of the static embeddings and of the network embeddings of the same binaries agree with an adjusted Rand index of 0.663 (frozen encoder: 0.181).
+The silhouette by family of the static embeddings is 0.358 for \sys, against $-0.157$ for the frozen encoder and 0.025 for the hand-made features (Fig.~\ref{fig:umap}). The two measures in Fig.~\ref{fig:umap} tell different stories. The nearest-neighbour family is right for 0.96--0.98 of the units with every encoder, because near-duplicate variants make the local neighbourhood easy. Only the silhouette separates the encoders: with \sys, a family is one compact region, and not a set of small islands. Prototype heads and cross-view transfer need this global structure, which explains why only \sys transfers labels across the views.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{g16_umap}
+  \caption{Only \sys gives compact family regions in both views. UMAP~\cite{mcinnes2018umap} of the \Srand test embeddings. Top: static view; bottom: network view. Columns: hand-made features (network row: the flow side of the hand-made static $\times$ flow CCA baseline), frozen encoder, \sys. Each panel gives the family silhouette (sil, cosine) and the accuracy of the nearest-neighbour family (1-NN). \sys reaches a silhouette of 0.36 and 0.37, against at most 0.20 for the others.}
+  \label{fig:umap}
+  \Description{Two UMAP scatter plots; the trained space shows family clusters that contain both views.}
+\end{figure}
+
+The main cross-view error is a mirai binary that the run-fit head labels as gafgyt (Fig.~\ref{fig:confusion}d): 9.8\,\% of all mirai test binaries. The same confusion is larger inside the network view (31\,\% of mirai runs, Fig.~\ref{fig:confusion}b).
+Both families scan the same telnet ports, so short mirai runs without C2 contact give the run-fit head little to separate the two families. The heads are well calibrated (expected calibration error, ECE, 0.03--0.04), except the prototype head of \Fps (Fig.~\ref{fig:confusion}e). Its scores are not probabilities and are under-confident, so an analyst should read them as a rank.
+
+\begin{figure*}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{g17_confusion}
+  \caption{Mirai traffic is often read as gafgyt, and only the prototype head of \Fps is poorly calibrated. (a)--(d)~Row-normalized family confusion of the four family tasks (5 seeds pooled; test units per seed in brackets). (e)~Reliability: accuracy against the top-label probability (10 bins) and the expected calibration error (ECE).}
+  \label{fig:confusion}
+  \Description{Four three-by-three confusion matrices and one reliability diagram.}
+\end{figure*}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{g07_dots}
+  \caption{Family attribution holds on new campaigns and on most left-out ISAs. (a)~Family F1 per task and family, \Srand against \Scamp (mean and 95\,\% CI over 5 seeds); the grey bar joins the two splits. (b)~Family macro-F1 of each task when one ISA stays out of training (1 seed); the tick marks the \Srand value with all ISAs.}
+  \label{fig:dots}
+  \Description{Dot plot with tasks on the y axis and macro-F1 on the x axis, two markers per task.}
+\end{figure}
+
+On clean labels (units whose AVClass label no other source contradicts), \Fss rises to 0.975, so part of the remaining error is label noise~\cite{zhu2020label}.
+Fig.~\ref{fig:dots} compares the families and the two splits. The weakest cell is mirai in the network view (F1 0.80, 95\,\% CI 0.70--0.90): only 68 of the 590 network test units are mirai runs, so a few errors move the score by much. Gafgyt runs, the large class, reach 0.98. On \Scamp, \Fss drops to 0.863, because a new campaign brings new strings. The network view stays stable (0.937), and labels from binaries still transfer to runs (\Fsp 0.950).
+Variants of one source build on another ISA or optimization level find each other with a 1-NN accuracy of 0.944.
+\finding{3}{Families form the same clusters in both views. A family head that we fit on one view labels the other view with a macro-F1 of 0.88--0.92. The main error, mirai read as gafgyt from traffic, comes from shared scan behaviour and label noise.}
+
+\subsection{RQ4: Does the space separate malware from real firmware?}
+\label{sec:rq4}
+Detection against firmware is near perfect: \Ds reaches an AUROC of 1.000 and an F1 of 0.999.
+A metadata cue does not explain this value.
+On the matched test set (same ISA, link type, stripped state and size bin), the AUROC stays at 1.000. A model with more toolchain masks keeps an F1 of 0.998.
+
+The cross-view result is the pcap-only threshold.
+\Dps sets the detection threshold from malware runs alone, with no benign unit, and applies it to binaries.
+It reaches an F1 of 0.998 on the \Srand split and 0.988 on \Scamp.
+This shows that the static and the network embeddings of malware lie in one region of the space, away from firmware.
+An operator with only sandbox output can therefore calibrate a static detector.
+
+Realistic prevalence is the hard case for any detector.
+We score a pool of \num{100206} firmware executables from \iotfw.
+At a false-positive rate of 0.1\,\%, the true-positive rate is 0.999; at 0.01\,\%, it is 0.952.
+With the validation threshold, precision is 0.951 at 1\,\% malware prevalence and 0.681 at 0.1\,\% (Fig.~\ref{fig:detection}b). The validation threshold suits a balanced test set. A threshold at a pool false-positive rate of $10^{-4}$ raises the precision at 0.1\,\% prevalence to 0.90 and keeps a true-positive rate of 0.938 (Fig.~\ref{fig:detection}a). An operator should therefore set the threshold from the expected prevalence and not from a balanced validation set.
+Detection does not depend on how well-known a sample is: the true-positive rate of \Ds is at least 0.98 in every VirusTotal engine-count bin, also for binaries that VirusTotal does not know (Fig.~\ref{fig:detection}c).
+The threshold itself varies between seeds (a probability of 0.32 in one seed and 0.96 in another), but the false-positive rate on the pool stays between 0.0002 and 0.0009, so the ranking, and not the exact threshold, carries the result. No vendor stands out across seeds: the vendor with the most false positives changes from seed to seed (Belkin, AVM), and no vendor exceeds 0.22\,\%. In the seed of Fig.~\ref{fig:ridge}a, D-Link has the most false-positive executables (41 of \num{21593}). When we leave one firmware vendor out of the heads (8 vendors, \num{2565}--\num{23179} executables each), the AUROC stays $\geq 0.9995$ and the false-positive rate $\leq 0.0016$.
+The newest OpenWrt release series (23.05 and later) gets an AUROC of 1.000 and a false-positive rate of 0.0003.
+\finding{4}{The space separates malware from real firmware, also on a test set where no metadata cue helps. A threshold that we set from malware traffic alone works for binaries, so the benign side needs no traffic.}
+
+\begin{figure*}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{g18_detection}
+  \caption{The static detector stays precise at realistic prevalence. (a)~ROC of \Ds on the pool of \num{100206} firmware executables (3 seeds); markers show the validation threshold and a threshold at a pool false-positive rate of $10^{-4}$. (b)~Precision against malware prevalence for the two thresholds; dots are the measured values at 1\,\% and 0.1\,\% (5 seeds). (c)~True-positive rate per VirusTotal engine-count bin; filled = \Srand split, open = \Scamp split. Only \Dps on the \Scamp split loses recall, on binaries with few detections or none.}
+  \label{fig:detection}
+  \Description{An ROC curve with a log false-positive axis, precision against prevalence curves, and true-positive rates per VirusTotal engine-count bin.}
+\end{figure*}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{g03_ridgeline}
+  \caption{Every firmware vendor stays below 0.2\,\% false positives, and every malware family above 99.6\,\% true positives. Ridgelines of the \Ds score (log-odds, one seed; bar height $\log_{10}(1+\text{count})$ per 0.5 log-odds bin). (a)~Firmware pool per vendor ($n$ = \num{100206}). (b)~Test malware per family. Dashed line: validation threshold. The right column gives the share at or above the threshold: the false-positive rate per vendor is at most 0.0019, and the true-positive rate per family is at least 0.997.}
+  \label{fig:ridge}
+  \Description{Stacked density curves of detector scores per vendor and family with a vertical threshold line.}
+\end{figure}
+
+\subsection{RQ5: Does the space generalize?}
+\label{sec:rq5}
+We test six shifts; Table~\ref{tab:general} in Appendix~\ref{sec:repro} lists all values.
+
+\paragraph{New families (open set).}
+The distance to the 10 nearest known units flags new families in the static view. Hajime gets an AUROC of 0.995. Two families that never enter training get 0.921 (pnscan) and 0.978 (redmenshen).
+When we leave mirai or tsunami out of the whole training, the static score still flags them (0.978 and 0.984).
+The network view flags them with 0.932 and 0.864.
+\Fss reaches 0.83 with only five samples per family.
+
+\paragraph{New ISAs.}
+When one ISA is out of training, detection holds (AUROC $\geq 0.9987$, \Dps recall 0.962--1.000).
+The family transfer holds for mips, mipsel, powerpc and x86 (0.935--0.990), and it drops for arm (0.835), x86\_64 (0.869) and the unseen m68k and sh4 (0.783).
+
+\paragraph{Other datasets.}
+On \iotmal samples of 2021--22, which no model saw, recall is 1.000 and the static family F1 is 0.894.
+A family from the pcap gallery alone reaches 0.723.
+Fig.~\ref{fig:openset} breaks these values down per family. A prototype head fit on runs alone gives gafgyt binaries of 2021--22 a recall of 0.93, against 0.76 for the logistic head, so labels from traffic carry over to new static samples. The weak case is \msrc mirai (recall 0.43--0.63): builds from leaked source without the configuration of a real campaign look less like the mirai samples in the wild. For the five binaries of rare families (the ``other'' group), the 10-NN distance fails (AUROC 0.59) and the prototype distance works (0.94). The prototype score is thus the safer novelty score when a new family has few samples.
+
+\begin{figure*}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{g19_openset}
+  \caption{Unseen families stand out, and new binaries keep their family, except mirai builds from leaked source. (a)~Open-set AUROC per held-out family for the 10-NN distance and the prototype distance; rows above the line: static view, below: network view. (b)~Family recall on new 2021--22 binaries per head. (c)~Family recall on \msrc builds per head (5 seeds).}
+  \label{fig:openset}
+  \Description{Dot plots of open-set AUROC per family and family recall per head on two new datasets.}
+\end{figure*}
+
+\paragraph{Samples that VirusTotal does not know.}
+We train on VirusTotal-known binaries only and test on the \num{1912} unknown paired binaries of the test part (\Sunk).
+These binaries have no ground-truth label, so we use four indirect checks (Fig.~\ref{fig:vtunk}).
+Detection is the same for known and unknown binaries (true-positive rate 0.996 and 0.993).
+For a family, we compare the $k$-NN family with the family of public YARA~\cite{yara} rules (Elastic protections-artifacts, the Linux Mirai, Gafgyt and Tsunami rule files, commit \texttt{7e5ed1d}): they agree for 98.3\,\% of the 672 unknown binaries that match exactly one family rule.
+The same YARA rules agree with AVClass for 97.4\,\% of the 430 known binaries that match exactly one family rule, so this check is as strong as the label source itself.
+The $k$-NN family also agrees with the majority family of the C2 campaign of the binary in 84\,\% of the cases.
+Thus \sys can triage and label binaries for which no antivirus verdict exists.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{f13_vtunk}
+  \caption{Binaries that VirusTotal does not know behave like known binaries in the space (\Sunk, 3 seeds). (a)~Novelty: distance to the nearest training binary. (b)~Family attribution: precision and coverage of the $k$-NN family against the vote-share threshold. (c)~Link to known campaigns: 0 of \num{24451} unseen in-the-wild binaries pass the 90\,\%-precision link threshold (dashed).}
+  \label{fig:vtunk}
+  \Description{Multi-panel figure comparing VirusTotal-known and unknown binaries on four checks.}
+\end{figure}
+
+\paragraph{Time.}
+Detection holds over time (\Stime: \Ds F1 0.985, \Dps F1 0.989), while the family and the link drift.
+\S\ref{sec:drift} shows how retraining recovers them.
+\finding{5}{Detection holds under all six shifts. The family holds for new datasets and most ISAs, and it agrees with public YARA rules for samples that VirusTotal does not know. The family and the link drift over time; \S\ref{sec:drift} gives the update rule.}
+
+\subsection{Case studies}
+\label{sec:cases}
+Aggregate scores do not show how an analyst sees one sample.
+We therefore follow five test units through the space (Table~\ref{tab:cases}). A rule picks each unit, so that we do not choose the cases by hand: a member of the test campaign that spans the most ISAs (A), the mirai binary with the most confident correct transfer from its run (B), the mirai binary with the most confident gafgyt error (C), a binary that VirusTotal does not know (D), and the firmware binary with the highest malware score (E).
+For each unit, we read its masked texts, its nearest training binaries and its nearest test runs.
+
+\emph{Case A} is a gafgyt binary for arm. Its strings hold a dropper command and the Gafgyt function names \texttt{scan} and \texttt{processCmd}. Its nearest training binaries are gafgyt binaries of the same C2 campaign on ppc and x86, and its own run is its nearest test run. The C2 address is masked in both views, so the space links the campaign across ISAs from shared code and shared behaviour.
+\emph{Case B} is a mirai binary with the Mirai watchdog paths and the browser user agents after the XOR decode; its run scans telnet ports 23 and 2323. Both views point to mirai, and the run alone finds mirai binaries on mips and arm.
+
+\emph{Case C} shows the main error of \S\ref{sec:rq3}. AVClass labels the binary mirai, but its strings hold a Gafgyt-style dropper (\texttt{cd /var/; wget; tftp -g}) and its run only contacts tcp/23. Four of its five nearest binaries and all five nearest binaries of its run are gafgyt. The model is consistent across both views; the sample is either a hybrid or a label error, and an analyst should check it.
+\emph{Case D} is unknown to VirusTotal. Its static text has no strings, only two syscalls and the string-table shape, which is typical of a packed binary. The static neighbours are mixed (mirai, gafgyt, no family). Its run scans tcp/23, and all five nearest binaries of the run are mirai. Here the network view gives the family when the static view cannot.
+\emph{Case E} is a firmware binary for ppc without strings or syscalls. It has the highest malware score of all firmware test units (0.51). Its nearest binaries are firmware (cosine 0.97), but no malware run is near it (cosine 0.70). Binaries with an empty static text are the hard boundary for the detector, and the group-max detector of \S\ref{sec:defence} has no informative group to use for them.
+
+\begin{table*}[!htbp]
+\caption{Five test units in the shared space (one seed). Static and network evidence come from the masked texts that the model reads; neighbours are by cosine. The cases show a cross-ISA campaign link, a family conflict between the label and both views, and a family from traffic for a packed binary that VirusTotal does not know.}
+\label{tab:cases}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.85cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{3.45cm}>{\raggedright\arraybackslash}p{2.25cm}@{}}
+\toprule
+Case (ISA, label) & Static evidence & Network evidence & Nearest units (cosine) & Outcome \\
+\midrule
+A: campaign\newline (arm, gafgyt) & dropper \texttt{wget}/\texttt{tftp}; functions \texttt{scan}, \texttt{processCmd} & one masked endpoint, tcp/19 & same-campaign gafgyt on ppc, x86 (0.96--0.97); own run is rank 1 (0.947) & correct link and family in both views \\
+B: correct\newline (x86, mirai) & watchdog paths, XOR-decoded user agents & telnet scan, tcp/23 and 2323 & mirai binaries (0.99); run $\rightarrow$ mirai on mips, arm (0.96) & correct family in both views \\
+C: error\newline (x86\_64, mirai) & Gafgyt-style dropper \texttt{cd /var/; wget; tftp -g} & tcp/23 only, no answer & 4 of 5 static and 5 of 5 run neighbours gafgyt (0.93--0.95) & both views say gafgyt; label or hybrid \\
+D: VT-unknown\newline (mips, none) & no strings; two syscalls; string-table shape (packed) & telnet scan, tcp/23 & static mixed (0.90--0.96); run $\rightarrow$ 5 of 5 mirai (0.94) & detected (score 1.00); family from traffic \\
+E: boundary\newline (ppc, firmware) & no strings, no syscalls & no run & firmware (0.93--0.97); nearest malware run 0.70 & score 0.51, the highest of all firmware \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{RQ7: What does the model read, and what does it cost?}
+\label{sec:rq7}
+We attribute the \Ds score to input tokens with integrated gradients~\cite{sundararajan2017axiomatic} on 200 samples and 3 seeds (Fig.~\ref{fig:polar}).
+Strings carry the largest share of the static attribution (0.41), then symbols (0.19), syscalls (0.15), network constants (0.14) and the header (0.10).
+In the network view, the endpoints carry 0.70, and the destination endpoint alone 0.51.
+We match the top-20 tokens against a list of known Mirai and Gafgyt markers: attack commands, scanner strings, default credentials, source function names and telnet ports. In the static view, 19.6\,\% of the top tokens match, 2.6 times the base rate of 7.5\,\%.
+Thus the model reads family behaviour and not only build artefacts.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{g11_polar}
+  \caption{Strings and endpoints carry most of the attribution. Polar charts of the absolute integrated-gradient share per JSON key: static view (left) and network view (right), mean over 3 seeds and 200 samples; dots are the seeds. The tokens of a key (name, syntax and values) count to its group.}
+  \label{fig:polar}
+  \Description{Two polar bar charts of attribution shares per feature group.}
+\end{figure}
+
+On one GPU (Quadro RTX 4000, fp16), one static text takes 54\,ms and one network text 55\,ms; batched throughput is 39 static and 347 network texts per second.
+On 4 CPU cores, one static text takes 0.9\,s in fp32.
+Int8 quantization of the attention layers keeps a cosine of 0.983 to the fp32 embedding.
+The LoRA adapter is a 35\,MB file, so one base model can serve several adapters, for example one per retraining window (\S\ref{sec:drift}).
+Feature extraction takes about 0.1\,s per binary and 0.2\,s per pcap on one core.
+\finding{7}{The model reads strings, syscalls and endpoints, and its top tokens match known family markers at 2.6 times the base rate. One GPU embeds more than \num{100000} binaries per day.}
+

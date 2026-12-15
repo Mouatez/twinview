@@ -1,0 +1,15 @@
+\section{Conclusion}
+\label{sec:conclusion}
+We presented \sys, one embedding space for the binary and the sandbox traffic of IoT malware.
+One code language model with view prefixes and a tri-pair contrastive objective lets static-only malware and benign firmware train a cross-view model.
+A leak-free protocol shows that most of the naive cross-view signal is C2 identity, and that \sys still links a binary and its run from behaviour.
+On the frozen space, a family label moves from one view to the other. A threshold from pcaps alone detects static malware against real firmware. Samples that VirusTotal does not know get a family that agrees with public rules.
+An incremental adapter update keeps the space current at a fraction of the retrain cost.
+A white-box attacker with feasible edits evades the plain detector, and a group-max defence with a search-free bound closes most of this gap at a small clean cost.
+
+\paragraph{Data and code availability.}
+The code, the nix environments, the paper sources and the steps to rebuild every table, figure and headline number are at \codeurl.
+The LoRA adapters of all runs in this paper and the baseline models are at \modelurl.
+The dataset repository \dataurl{} holds the binary hashes, AVClass2 labels, VirusTotal first-submission dates, VirusTotal-known flags, rendered and masked texts, splits, run configurations, raw model outputs and the input data of each figure and table.
+The three repositories link to each other. The figures and tables rebuild on a CPU from the dataset repository alone; no step executes a malware sample.
+We do not release the binaries or the pcaps; they are available to researchers from the original malware sources.

@@ -1,0 +1,81 @@
+{
+ "figure": "g09_sankey",
+ "size_in": [
+  5.48,
+  3.6
+ ],
+ "git": "0a75b47594b3bf227283af58cb33fdcb212385ad",
+ "work": "$WORK",
+ "generator": "src/full/paper/g09_*.py",
+ "shows": "data flow of the random split: source -> part -> use, for binaries and pcap runs",
+ "sources": [
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/units.jsonl"
+ ],
+ "seeds": "split shared by all S-rand v2 seeds (seed-0 run read)",
+ "counts": {
+  "static_source": {
+   "firmware benign": 20000,
+   "static-only malware": 20461,
+   "paired malware": 10668
+  },
+  "static_part": {
+   "train": 36138,
+   "test": 7564,
+   "val": 7427
+  },
+  "static_use": {
+   "encoder + head fit": 36138,
+   "D-ss (benign side)": 3000,
+   "model choice + cal.": 7427,
+   "D-ss + F": 3314,
+   "D-ss only": 555,
+   "D-ss + F + R": 586,
+   "D-ss + R": 109
+  },
+  "static_source_part": {
+   "firmware benign|train": 14000,
+   "firmware benign|test": 3000,
+   "firmware benign|val": 3000,
+   "static-only malware|val": 2746,
+   "static-only malware|train": 14868,
+   "static-only malware|test": 2847,
+   "paired malware|test": 1717,
+   "paired malware|val": 1681,
+   "paired malware|train": 7270
+  },
+  "pcap_part": {
+   "test": 2835,
+   "val": 2289,
+   "train": 9848
+  },
+  "pcap_use": {
+   "empty run (no kept traffic)": 10362,
+   "active, val": 928,
+   "active, training pairs": 2983,
+   "R + F-pp/F-sp": 590,
+   "R only": 109
+  },
+  "pcap_part_use": {
+   "test|empty run (no kept traffic)": 2136,
+   "val|active, val": 928,
+   "train|active, training pairs": 2983,
+   "train|empty run (no kept traffic)": 6865,
+   "val|empty run (no kept traffic)": 1361,
+   "test|R + F-pp/F-sp": 590,
+   "test|R only": 109
+  },
+  "static_by_corpus_part": {
+   "iotfw|train": 14000,
+   "iotfw|test": 3000,
+   "iotfw|val": 3000,
+   "iotmal|val": 2746,
+   "iotmal|train": 14000,
+   "iotmal|test": 2847,
+   "msrc|train": 868,
+   "paired|test": 1717,
+   "paired|val": 1681,
+   "paired|train": 7270
+  }
+ },
+ "note": "static-only malware = iotmal + msrc (msrc only in train); F = fam3 tasks; R needs an active test pcap"
+}

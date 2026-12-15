@@ -1,0 +1,701 @@
+{
+ "figure": "g06_corr",
+ "size_in": [
+  5.48,
+  2.4
+ ],
+ "git": "ca851c319f019ef6c77cebaf2f125b4855462e23",
+ "work": "$WORK",
+ "generator": "src/full/paper/g06_*.py",
+ "shows": "(a) Spearman correlation of task metrics across runs (lower triangle, clustered order); (b) R mean MRR vs F-ps per run; (c) R mean MRR vs F-ss per run; colour = run kind",
+ "sources": "xeval test metrics.json of each run (baselines: run metrics.json)",
+ "models": {
+  "D-ss F1": [
+   "D-ss",
+   "lr",
+   "F1"
+  ],
+  "D-ss AUROC": [
+   "D-ss",
+   "lr",
+   "AUROC"
+  ],
+  "D-ps F1": [
+   "D-ps",
+   "proto-q100",
+   "F1"
+  ],
+  "F-ss": [
+   "F-ss@fam3",
+   "lr",
+   "macroF1"
+  ],
+  "F-pp": [
+   "F-pp@fam3",
+   "lr",
+   "macroF1"
+  ],
+  "F-sp": [
+   "F-sp@fam3",
+   "lr",
+   "macroF1"
+  ],
+  "F-ps": [
+   "F-ps@fam3",
+   "lr",
+   "macroF1"
+  ],
+  "R s\u2192p": [
+   "R",
+   "s2p|same_isa",
+   "MRR"
+  ],
+  "R p\u2192s": [
+   "R",
+   "p2s|same_isa",
+   "MRR"
+  ]
+ },
+ "n_runs": 58,
+ "runs_per_group": {
+  "main": 5,
+  "x0": 1,
+  "x1": 3,
+  "x2": 3,
+  "x3": 3,
+  "x4a": 3,
+  "x4b": 3,
+  "x5": 3,
+  "x8": 3,
+  "x7hm": 3,
+  "leaky": 3,
+  "m1": 3,
+  "nh": 3,
+  "np": 3,
+  "drop-s1": 1,
+  "drop-s3": 1,
+  "drop-s4": 1,
+  "drop-sb": 1,
+  "drop-n2": 1,
+  "drop-n3": 1,
+  "cca-frozen": 5,
+  "cca-hc": 5
+ },
+ "kinds": {
+  "main": "TwinView seeds",
+  "x0": "ablations",
+  "x1": "ablations",
+  "x2": "ablations",
+  "x3": "ablations",
+  "x4a": "ablations",
+  "x4b": "ablations",
+  "x5": "ablations",
+  "x8": "ablations",
+  "x7hm": "ablations",
+  "leaky": "masks, inputs",
+  "m1": "masks, inputs",
+  "nh": "masks, inputs",
+  "np": "masks, inputs",
+  "drop-s1": "group drops",
+  "drop-s3": "group drops",
+  "drop-s4": "group drops",
+  "drop-sb": "group drops",
+  "drop-n2": "group drops",
+  "drop-n3": "group drops",
+  "cca-frozen": "baselines",
+  "cca-hc": "baselines"
+ },
+ "names": {
+  "main": "TwinView",
+  "x0": "frozen encoder",
+  "x1": "pair loss only",
+  "x2": "no firmware negatives",
+  "x3": "no family term",
+  "x4a": "no static pairs",
+  "x4b": "no network pairs",
+  "x5": "no false-negative mask",
+  "x8": "no view prefix",
+  "x7hm": "hashed-token MLP",
+  "leaky": "no masks\n(leaky)",
+  "m1": "more toolchain masks",
+  "nh": "header-only network text",
+  "np": "protocol-only\nnetwork text",
+  "drop-s1": "drop header",
+  "drop-s3": "drop strings",
+  "drop-s4": "drop imports",
+  "drop-sb": "drop cross-ISA atoms",
+  "drop-n2": "drop endpoints",
+  "drop-n3": "drop protocol mix",
+  "cca-frozen": "frozen + CCA",
+  "cca-hc": "hand-made + CCA"
+ },
+ "runs": [
+  "2026-12-05-2157-xv-f-srand-jv3-s0",
+  "2026-12-05-2157-xv-f-srand-jv3-s1",
+  "2026-12-05-2158-xv-f-srand-jv3-s2",
+  "2026-12-05-2158-xv-f-srand-jv3-s3",
+  "2026-12-05-2158-xv-f-srand-jv3-s4",
+  "2026-12-06-0437-xv-f-srand-x0-s0",
+  "2026-12-06-0438-xv-f-srand-x1-s0",
+  "2026-12-06-1456-xv-f-srand-x1-s1",
+  "2026-12-07-0127-xv-f-srand-x1-s2",
+  "2026-12-06-0439-xv-f-srand-x2-s0",
+  "2026-12-06-1703-xv-f-srand-x2-s1",
+  "2026-12-07-0137-xv-f-srand-x2-s2",
+  "2026-12-06-0442-xv-f-srand-x3-s0",
+  "2026-12-06-1754-xv-f-srand-x3-s1",
+  "2026-12-07-0143-xv-f-srand-x3-s2",
+  "2026-12-06-0449-xv-f-srand-x4a-s0",
+  "2026-12-06-1800-xv-f-srand-x4a-s1",
+  "2026-12-07-0206-xv-f-srand-x4a-s2",
+  "2026-12-06-0449-xv-f-srand-x4b-s0",
+  "2026-12-06-1811-xv-f-srand-x4b-s1",
+  "2026-12-07-0431-xv-f-srand-x4b-s2",
+  "2026-12-06-0454-xv-f-srand-x5-s0",
+  "2026-12-06-1822-xv-f-srand-x5-s1",
+  "2026-12-07-0503-xv-f-srand-x5-s2",
+  "2026-12-06-0740-xv-f-srand-x8-s0",
+  "2026-12-06-1827-xv-f-srand-x8-s1",
+  "2026-12-07-0514-xv-f-srand-x8-s2",
+  "2026-12-06-0802-xv-f-srand-x7hm-s0",
+  "2026-12-06-2051-xv-f-srand-x7hm-s1",
+  "2026-12-07-0625-xv-f-srand-x7hm-s2",
+  "2026-12-06-0811-xv-f-srand-leaky-s0",
+  "2026-12-06-2105-xv-f-srand-leaky-s1",
+  "2026-12-07-0633-xv-f-srand-leaky-s2",
+  "2026-12-06-0818-xv-f-srand-m1-s0",
+  "2026-12-06-2116-xv-f-srand-m1-s1",
+  "2026-12-07-0651-xv-f-srand-m1-s2",
+  "2026-12-06-1011-xv-f-srand-nh-s0",
+  "2026-12-06-2352-xv-f-srand-nh-s1",
+  "2026-12-07-0736-xv-f-srand-nh-s2",
+  "2026-12-06-1035-xv-f-srand-np-s0",
+  "2026-12-07-0026-xv-f-srand-np-s1",
+  "2026-12-07-0837-xv-f-srand-np-s2",
+  "2026-12-06-1119-xv-f-srand-drop-s1-s0",
+  "2026-12-06-1129-xv-f-srand-drop-s3-s0",
+  "2026-12-06-1129-xv-f-srand-drop-s4-s0",
+  "2026-12-06-1252-xv-f-srand-drop-sb-s0",
+  "2026-12-06-1348-xv-f-srand-drop-n2-s0",
+  "2026-12-06-1414-xv-f-srand-drop-n3-s0",
+  "2026-12-06-1554-bl-f-srand-cca-frozen-s0",
+  "2026-12-06-1555-bl-f-srand-cca-frozen-s1",
+  "2026-12-06-1554-bl-f-srand-cca-frozen-s2",
+  "2026-12-06-1555-bl-f-srand-cca-frozen-s3",
+  "2026-12-06-1556-bl-f-srand-cca-frozen-s4",
+  "2026-12-05-2222-bl-f-srand-cca-hc-s0",
+  "2026-12-05-2300-bl-f-srand-cca-hc-s1",
+  "2026-12-05-2352-bl-f-srand-cca-hc-s2",
+  "2026-12-06-0041-bl-f-srand-cca-hc-s3",
+  "2026-12-06-0106-bl-f-srand-cca-hc-s4"
+ ],
+ "order": [
+  "F-ss",
+  "F-pp",
+  "F-sp",
+  "F-ps",
+  "D-ss F1",
+  "D-ss AUROC",
+  "D-ps F1",
+  "R s\u2192p",
+  "R p\u2192s"
+ ],
+ "rho": {
+  "F-ss": {
+   "F-ss": 1.0,
+   "F-pp": 0.473301,
+   "F-sp": 0.311528,
+   "F-ps": 0.340971,
+   "D-ss F1": 0.343425,
+   "D-ss AUROC": 0.458909,
+   "D-ps F1": 0.357935,
+   "R s\u2192p": 0.168561,
+   "R p\u2192s": 0.179956
+  },
+  "F-pp": {
+   "F-ss": 0.473301,
+   "F-pp": 1.0,
+   "F-sp": 0.518736,
+   "F-ps": 0.2874,
+   "D-ss F1": 0.20196,
+   "D-ss AUROC": 0.487146,
+   "D-ps F1": 0.375033,
+   "R s\u2192p": 0.387512,
+   "R p\u2192s": 0.382275
+  },
+  "F-sp": {
+   "F-ss": 0.311528,
+   "F-pp": 0.518736,
+   "F-sp": 1.0,
+   "F-ps": 0.692815,
+   "D-ss F1": 0.440459,
+   "D-ss AUROC": 0.557287,
+   "D-ps F1": 0.539151,
+   "R s\u2192p": 0.42345,
+   "R p\u2192s": 0.438911
+  },
+  "F-ps": {
+   "F-ss": 0.340971,
+   "F-pp": 0.2874,
+   "F-sp": 0.692815,
+   "F-ps": 1.0,
+   "D-ss F1": 0.442277,
+   "D-ss AUROC": 0.453824,
+   "D-ps F1": 0.433403,
+   "R s\u2192p": 0.424189,
+   "R p\u2192s": 0.437433
+  },
+  "D-ss F1": {
+   "F-ss": 0.343425,
+   "F-pp": 0.20196,
+   "F-sp": 0.440459,
+   "F-ps": 0.442277,
+   "D-ss F1": 1.0,
+   "D-ss AUROC": 0.744496,
+   "D-ps F1": 0.695277,
+   "R s\u2192p": 0.48061,
+   "R p\u2192s": 0.532994
+  },
+  "D-ss AUROC": {
+   "F-ss": 0.458909,
+   "F-pp": 0.487146,
+   "F-sp": 0.557287,
+   "F-ps": 0.453824,
+   "D-ss F1": 0.744496,
+   "D-ss AUROC": 1.0,
+   "D-ps F1": 0.677882,
+   "R s\u2192p": 0.378654,
+   "R p\u2192s": 0.391506
+  },
+  "D-ps F1": {
+   "F-ss": 0.357935,
+   "F-pp": 0.375033,
+   "F-sp": 0.539151,
+   "F-ps": 0.433403,
+   "D-ss F1": 0.695277,
+   "D-ss AUROC": 0.677882,
+   "D-ps F1": 1.0,
+   "R s\u2192p": 0.743901,
+   "R p\u2192s": 0.728931
+  },
+  "R s\u2192p": {
+   "F-ss": 0.168561,
+   "F-pp": 0.387512,
+   "F-sp": 0.42345,
+   "F-ps": 0.424189,
+   "D-ss F1": 0.48061,
+   "D-ss AUROC": 0.378654,
+   "D-ps F1": 0.743901,
+   "R s\u2192p": 1.0,
+   "R p\u2192s": 0.942776
+  },
+  "R p\u2192s": {
+   "F-ss": 0.179956,
+   "F-pp": 0.382275,
+   "F-sp": 0.438911,
+   "F-ps": 0.437433,
+   "D-ss F1": 0.532994,
+   "D-ss AUROC": 0.391506,
+   "D-ps F1": 0.728931,
+   "R s\u2192p": 0.942776,
+   "R p\u2192s": 1.0
+  }
+ },
+ "rho_R_mean_vs_F-ps": 0.426222,
+ "rho_R_mean_vs_F-ss": 0.167452,
+ "points": {
+  "main": [
+   {
+    "run": "2026-12-05-2157-xv-f-srand-jv3-s0",
+    "R_mean": 0.267261,
+    "F-ps": 0.800787,
+    "F-ss": 0.919226
+   },
+   {
+    "run": "2026-12-05-2157-xv-f-srand-jv3-s1",
+    "R_mean": 0.260629,
+    "F-ps": 0.760119,
+    "F-ss": 0.951062
+   },
+   {
+    "run": "2026-12-05-2158-xv-f-srand-jv3-s2",
+    "R_mean": 0.264954,
+    "F-ps": 0.761628,
+    "F-ss": 0.936534
+   },
+   {
+    "run": "2026-12-05-2158-xv-f-srand-jv3-s3",
+    "R_mean": 0.267933,
+    "F-ps": 0.776012,
+    "F-ss": 0.944634
+   },
+   {
+    "run": "2026-12-05-2158-xv-f-srand-jv3-s4",
+    "R_mean": 0.258448,
+    "F-ps": 0.887878,
+    "F-ss": 0.939021
+   }
+  ],
+  "x0": [
+   {
+    "run": "2026-12-06-0437-xv-f-srand-x0-s0",
+    "R_mean": 0.040701,
+    "F-ps": 0.279132,
+    "F-ss": 0.905696
+   }
+  ],
+  "x1": [
+   {
+    "run": "2026-12-06-0438-xv-f-srand-x1-s0",
+    "R_mean": 0.220475,
+    "F-ps": 0.504577,
+    "F-ss": 0.938065
+   },
+   {
+    "run": "2026-12-06-1456-xv-f-srand-x1-s1",
+    "R_mean": 0.225987,
+    "F-ps": 0.448983,
+    "F-ss": 0.950188
+   },
+   {
+    "run": "2026-12-07-0127-xv-f-srand-x1-s2",
+    "R_mean": 0.229267,
+    "F-ps": 0.533118,
+    "F-ss": 0.944684
+   }
+  ],
+  "x2": [
+   {
+    "run": "2026-12-06-0439-xv-f-srand-x2-s0",
+    "R_mean": 0.20219,
+    "F-ps": 0.907324,
+    "F-ss": 0.941065
+   },
+   {
+    "run": "2026-12-06-1703-xv-f-srand-x2-s1",
+    "R_mean": 0.20995,
+    "F-ps": 0.86238,
+    "F-ss": 0.958613
+   },
+   {
+    "run": "2026-12-07-0137-xv-f-srand-x2-s2",
+    "R_mean": 0.21556,
+    "F-ps": 0.893546,
+    "F-ss": 0.914431
+   }
+  ],
+  "x3": [
+   {
+    "run": "2026-12-06-0442-xv-f-srand-x3-s0",
+    "R_mean": 0.253514,
+    "F-ps": 0.626584,
+    "F-ss": 0.932148
+   },
+   {
+    "run": "2026-12-06-1754-xv-f-srand-x3-s1",
+    "R_mean": 0.262197,
+    "F-ps": 0.612193,
+    "F-ss": 0.918858
+   },
+   {
+    "run": "2026-12-07-0143-xv-f-srand-x3-s2",
+    "R_mean": 0.271415,
+    "F-ps": 0.541744,
+    "F-ss": 0.912454
+   }
+  ],
+  "x4a": [
+   {
+    "run": "2026-12-06-0449-xv-f-srand-x4a-s0",
+    "R_mean": 0.267416,
+    "F-ps": 0.911938,
+    "F-ss": 0.971994
+   },
+   {
+    "run": "2026-12-06-1800-xv-f-srand-x4a-s1",
+    "R_mean": 0.262147,
+    "F-ps": 0.757015,
+    "F-ss": 0.957944
+   },
+   {
+    "run": "2026-12-07-0206-xv-f-srand-x4a-s2",
+    "R_mean": 0.2714,
+    "F-ps": 0.764594,
+    "F-ss": 0.920853
+   }
+  ],
+  "x4b": [
+   {
+    "run": "2026-12-06-0449-xv-f-srand-x4b-s0",
+    "R_mean": 0.272822,
+    "F-ps": 0.913686,
+    "F-ss": 0.940617
+   },
+   {
+    "run": "2026-12-06-1811-xv-f-srand-x4b-s1",
+    "R_mean": 0.267452,
+    "F-ps": 0.740358,
+    "F-ss": 0.87967
+   },
+   {
+    "run": "2026-12-07-0431-xv-f-srand-x4b-s2",
+    "R_mean": 0.273074,
+    "F-ps": 0.75378,
+    "F-ss": 0.936053
+   }
+  ],
+  "x5": [
+   {
+    "run": "2026-12-06-0454-xv-f-srand-x5-s0",
+    "R_mean": 0.334611,
+    "F-ps": 0.855929,
+    "F-ss": 0.929001
+   },
+   {
+    "run": "2026-12-06-1822-xv-f-srand-x5-s1",
+    "R_mean": 0.343216,
+    "F-ps": 0.862169,
+    "F-ss": 0.898194
+   },
+   {
+    "run": "2026-12-07-0503-xv-f-srand-x5-s2",
+    "R_mean": 0.336182,
+    "F-ps": 0.846985,
+    "F-ss": 0.914565
+   }
+  ],
+  "x8": [
+   {
+    "run": "2026-12-06-0740-xv-f-srand-x8-s0",
+    "R_mean": 0.258378,
+    "F-ps": 0.880698,
+    "F-ss": 0.936504
+   },
+   {
+    "run": "2026-12-06-1827-xv-f-srand-x8-s1",
+    "R_mean": 0.263163,
+    "F-ps": 0.889744,
+    "F-ss": 0.952111
+   },
+   {
+    "run": "2026-12-07-0514-xv-f-srand-x8-s2",
+    "R_mean": 0.270273,
+    "F-ps": 0.863626,
+    "F-ss": 0.932879
+   }
+  ],
+  "x7hm": [
+   {
+    "run": "2026-12-06-0802-xv-f-srand-x7hm-s0",
+    "R_mean": 0.285135,
+    "F-ps": 0.88109,
+    "F-ss": 0.878019
+   },
+   {
+    "run": "2026-12-06-2051-xv-f-srand-x7hm-s1",
+    "R_mean": 0.288306,
+    "F-ps": 0.681129,
+    "F-ss": 0.905583
+   },
+   {
+    "run": "2026-12-07-0625-xv-f-srand-x7hm-s2",
+    "R_mean": 0.28551,
+    "F-ps": 0.852373,
+    "F-ss": 0.92048
+   }
+  ],
+  "leaky": [
+   {
+    "run": "2026-12-06-0811-xv-f-srand-leaky-s0",
+    "R_mean": 0.622597,
+    "F-ps": 0.831109,
+    "F-ss": 0.933089
+   },
+   {
+    "run": "2026-12-06-2105-xv-f-srand-leaky-s1",
+    "R_mean": 0.643391,
+    "F-ps": 0.718338,
+    "F-ss": 0.946622
+   },
+   {
+    "run": "2026-12-07-0633-xv-f-srand-leaky-s2",
+    "R_mean": 0.640341,
+    "F-ps": 0.687387,
+    "F-ss": 0.934961
+   }
+  ],
+  "m1": [
+   {
+    "run": "2026-12-06-0818-xv-f-srand-m1-s0",
+    "R_mean": 0.26124,
+    "F-ps": 0.823309,
+    "F-ss": 0.937823
+   },
+   {
+    "run": "2026-12-06-2116-xv-f-srand-m1-s1",
+    "R_mean": 0.266648,
+    "F-ps": 0.757742,
+    "F-ss": 0.942333
+   },
+   {
+    "run": "2026-12-07-0651-xv-f-srand-m1-s2",
+    "R_mean": 0.254591,
+    "F-ps": 0.76232,
+    "F-ss": 0.904211
+   }
+  ],
+  "nh": [
+   {
+    "run": "2026-12-06-1011-xv-f-srand-nh-s0",
+    "R_mean": 0.246359,
+    "F-ps": 0.80827,
+    "F-ss": 0.950325
+   },
+   {
+    "run": "2026-12-06-2352-xv-f-srand-nh-s1",
+    "R_mean": 0.272308,
+    "F-ps": 0.702696,
+    "F-ss": 0.910203
+   },
+   {
+    "run": "2026-12-07-0736-xv-f-srand-nh-s2",
+    "R_mean": 0.27468,
+    "F-ps": 0.681409,
+    "F-ss": 0.911606
+   }
+  ],
+  "np": [
+   {
+    "run": "2026-12-06-1035-xv-f-srand-np-s0",
+    "R_mean": 0.046236,
+    "F-ps": 0.480656,
+    "F-ss": 0.961
+   },
+   {
+    "run": "2026-12-07-0026-xv-f-srand-np-s1",
+    "R_mean": 0.052992,
+    "F-ps": 0.57916,
+    "F-ss": 0.88341
+   },
+   {
+    "run": "2026-12-07-0837-xv-f-srand-np-s2",
+    "R_mean": 0.050838,
+    "F-ps": 0.537561,
+    "F-ss": 0.919959
+   }
+  ],
+  "drop-s1": [
+   {
+    "run": "2026-12-06-1119-xv-f-srand-drop-s1-s0",
+    "R_mean": 0.269108,
+    "F-ps": 0.839151,
+    "F-ss": 0.895362
+   }
+  ],
+  "drop-s3": [
+   {
+    "run": "2026-12-06-1129-xv-f-srand-drop-s3-s0",
+    "R_mean": 0.170806,
+    "F-ps": 0.82807,
+    "F-ss": 0.918992
+   }
+  ],
+  "drop-s4": [
+   {
+    "run": "2026-12-06-1129-xv-f-srand-drop-s4-s0",
+    "R_mean": 0.261717,
+    "F-ps": 0.712336,
+    "F-ss": 0.918522
+   }
+  ],
+  "drop-sb": [
+   {
+    "run": "2026-12-06-1252-xv-f-srand-drop-sb-s0",
+    "R_mean": 0.256563,
+    "F-ps": 0.793579,
+    "F-ss": 0.844251
+   }
+  ],
+  "drop-n2": [
+   {
+    "run": "2026-12-06-1348-xv-f-srand-drop-n2-s0",
+    "R_mean": 0.250789,
+    "F-ps": 0.749768,
+    "F-ss": 0.939294
+   }
+  ],
+  "drop-n3": [
+   {
+    "run": "2026-12-06-1414-xv-f-srand-drop-n3-s0",
+    "R_mean": 0.259358,
+    "F-ps": 0.913258,
+    "F-ss": 0.918254
+   }
+  ],
+  "cca-frozen": [
+   {
+    "run": "2026-12-06-1554-bl-f-srand-cca-frozen-s0",
+    "R_mean": 0.248544,
+    "F-ps": 0.487725,
+    "F-ss": 0.832442
+   },
+   {
+    "run": "2026-12-06-1555-bl-f-srand-cca-frozen-s1",
+    "R_mean": 0.248544,
+    "F-ps": 0.487725,
+    "F-ss": 0.832442
+   },
+   {
+    "run": "2026-12-06-1554-bl-f-srand-cca-frozen-s2",
+    "R_mean": 0.248544,
+    "F-ps": 0.487725,
+    "F-ss": 0.832442
+   },
+   {
+    "run": "2026-12-06-1555-bl-f-srand-cca-frozen-s3",
+    "R_mean": 0.248544,
+    "F-ps": 0.487725,
+    "F-ss": 0.832442
+   },
+   {
+    "run": "2026-12-06-1556-bl-f-srand-cca-frozen-s4",
+    "R_mean": 0.248544,
+    "F-ps": 0.487725,
+    "F-ss": 0.832442
+   }
+  ],
+  "cca-hc": [
+   {
+    "run": "2026-12-05-2222-bl-f-srand-cca-hc-s0",
+    "R_mean": 0.199998,
+    "F-ps": 0.649611,
+    "F-ss": 0.774288
+   },
+   {
+    "run": "2026-12-05-2300-bl-f-srand-cca-hc-s1",
+    "R_mean": 0.199998,
+    "F-ps": 0.649611,
+    "F-ss": 0.774288
+   },
+   {
+    "run": "2026-12-05-2352-bl-f-srand-cca-hc-s2",
+    "R_mean": 0.199998,
+    "F-ps": 0.649611,
+    "F-ss": 0.774288
+   },
+   {
+    "run": "2026-12-06-0041-bl-f-srand-cca-hc-s3",
+    "R_mean": 0.199998,
+    "F-ps": 0.649611,
+    "F-ss": 0.774288
+   },
+   {
+    "run": "2026-12-06-0106-bl-f-srand-cca-hc-s4",
+    "R_mean": 0.199998,
+    "F-ps": 0.649611,
+    "F-ss": 0.774288
+   }
+  ]
+ },
+ "note": "fixed models (lr, proto-q100, same-ISA MRR) so all runs use the same head; runs missing a metric dropped; labels in (b, c) at the mean of the config's runs"
+}

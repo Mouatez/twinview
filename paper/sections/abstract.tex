@@ -1,0 +1,13 @@
+\begin{abstract}
+An IoT malware sample has two views: the executable binary and the network traffic that the binary makes when it runs.
+Security teams analyse the two views with separate tools, so a traffic capture cannot point to its binary, and a binary that never ran cannot use what is known about the traffic of its family.
+We present \sys, a single embedding space for both views.
+\sys writes each view as structured text and embeds both texts with one code language model.
+A contrastive objective aligns a binary with its own traffic, and it also learns from binaries without traffic and from benign firmware, which never has malware traffic.
+A cross-view model is easy to overrate, because a binary and its traffic share the address of their command-and-control server.
+We therefore make a leak-free protocol part of the method: we mask such identifiers in both views, split the data by binary and by campaign, and test each known shortcut.
+On more than ten thousand paired samples and nearly two hundred thousand static samples, one frozen space links binaries to their traffic, transfers family labels from one view to the other, and separates malware from real firmware.
+We also test the space over time and against an adaptive attacker who edits the binary.
+An incremental update keeps the space current at a fraction of the cost of a full retrain, and a group-wise detector that we derive from the attack limits the success of any attacker who only adds content.
+We release the code, the models, the data labels and the rendered texts, with the steps to rebuild every table and figure, at \codeurl.
+\end{abstract}

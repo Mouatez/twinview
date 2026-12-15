@@ -1,0 +1,124 @@
+{
+ "figure": "g04_violin",
+ "size_in": [
+  5.48,
+  2.3
+ ],
+ "git": "0a75b47594b3bf227283af58cb33fdcb212385ad",
+ "work": "$WORK",
+ "generator": "src/full/paper/g04_*.py",
+ "shows": "rank of the true partner per ISA (same-ISA gallery), random-split test, split violin s\u2192p | p\u2192s; dot = median, bar = IQR",
+ "sources": [
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/xeval-2/preds.jsonl.gz",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/xeval-2/preds.jsonl.gz",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/xeval-2/preds.jsonl.gz",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s3/xeval-2/preds.jsonl.gz",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s4/xeval-2/preds.jsonl.gz"
+ ],
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "pooled": "5 seeds pooled",
+ "values": {
+  "mips": {
+   "s2p": {
+    "n": 2130,
+    "median_rank": 16.0,
+    "MRR": 0.191237,
+    "R@10": 0.365728,
+    "max_rank": 426.0
+   },
+   "p2s": {
+    "n": 2130,
+    "median_rank": 13.0,
+    "MRR": 0.218106,
+    "R@10": 0.456808,
+    "max_rank": 415.0
+   }
+  },
+  "arm": {
+   "s2p": {
+    "n": 570,
+    "median_rank": 7.0,
+    "MRR": 0.27554,
+    "R@10": 0.580702,
+    "max_rank": 107.0
+   },
+   "p2s": {
+    "n": 570,
+    "median_rank": 7.0,
+    "MRR": 0.287996,
+    "R@10": 0.601754,
+    "max_rank": 109.0
+   }
+  },
+  "x86": {
+   "s2p": {
+    "n": 350,
+    "median_rank": 3.5,
+    "MRR": 0.40802,
+    "R@10": 0.662857,
+    "max_rank": 60.0
+   },
+   "p2s": {
+    "n": 360,
+    "median_rank": 2.5,
+    "MRR": 0.485091,
+    "R@10": 0.788889,
+    "max_rank": 67.0
+   }
+  },
+  "x86_64": {
+   "s2p": {
+    "n": 235,
+    "median_rank": 3.0,
+    "MRR": 0.417044,
+    "R@10": 0.740426,
+    "max_rank": 48.0
+   },
+   "p2s": {
+    "n": 240,
+    "median_rank": 3.0,
+    "MRR": 0.431849,
+    "R@10": 0.779167,
+    "max_rank": 45.5
+   }
+  },
+  "mipsel": {
+   "s2p": {
+    "n": 150,
+    "median_rank": 9.0,
+    "MRR": 0.241629,
+    "R@10": 0.573333,
+    "max_rank": 31.0
+   },
+   "p2s": {
+    "n": 155,
+    "median_rank": 10.5,
+    "MRR": 0.212966,
+    "R@10": 0.496774,
+    "max_rank": 30.0
+   }
+  },
+  "ppc": {
+   "s2p": {
+    "n": 40,
+    "median_rank": 1.5,
+    "MRR": 0.67875,
+    "R@10": 1.0,
+    "max_rank": 6.0
+   },
+   "p2s": {
+    "n": 40,
+    "median_rank": 1.0,
+    "MRR": 0.766667,
+    "R@10": 1.0,
+    "max_rank": 3.0
+   }
+  }
+ }
+}

@@ -1,0 +1,129 @@
+{
+ "figure": "g12_regress",
+ "size_in": [
+  5.48,
+  3.7
+ ],
+ "git": "0a75b47594b3bf227283af58cb33fdcb212385ad",
+ "work": "$WORK",
+ "generator": "src/full/paper/g12_*.py",
+ "shows": "tokens added vs normalised score drop and evasion per target, plain detector vs group-max, add benign (a, b) and add + header + strip (c, d)",
+ "sources": [
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/adv-v2-A1/log.jsonl.gz",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/adv-v2-A1/log.jsonl.gz",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/adv-v2-A1/log.jsonl.gz",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/adv-e32-d1gx-A1/log.jsonl.gz",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/adv-e32-d1gx-A1/log.jsonl.gz",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/adv-e32-d1gx-A1/log.jsonl.gz",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/adv-v2-A3/log.jsonl.gz",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/adv-v2-A3/log.jsonl.gz",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/adv-v2-A3/log.jsonl.gz",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/adv-e32-d1gx-A3/log.jsonl.gz",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/adv-e32-d1gx-A3/log.jsonl.gz",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/adv-e32-d1gx-A3/log.jsonl.gz"
+ ],
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "values": {
+  "A1": {
+   "plain": {
+    "n_targets": 356,
+    "lin_slope_per_doubling": 0.205078,
+    "lin_intercept": -0.062542,
+    "logit_fit": [
+     0.248677,
+     -1.654533
+    ],
+    "mean_drop_at": {
+     "16": 0.726534,
+     "32": 0.986925,
+     "64": 1.189881,
+     "128": 1.381818,
+     "256": 1.554478
+    },
+    "evaded_at": {
+     "16": 0.30618,
+     "32": 0.429775,
+     "64": 0.477528,
+     "128": 0.530899,
+     "256": 0.558989
+    }
+   },
+   "group-max": {
+    "n_targets": 353,
+    "lin_slope_per_doubling": 0.017371,
+    "lin_intercept": -0.033531,
+    "logit_fit": [
+     0.797191,
+     -10.099079
+    ],
+    "mean_drop_at": {
+     "16": 0.032199,
+     "32": 0.05579,
+     "64": 0.071321,
+     "128": 0.094412,
+     "256": 0.099741
+    },
+    "evaded_at": {
+     "16": 0.0,
+     "32": 0.0,
+     "64": 0.008499,
+     "128": 0.014164,
+     "256": 0.01983
+    }
+   }
+  },
+  "A3": {
+   "plain": {
+    "n_targets": 350,
+    "lin_slope_per_doubling": 0.241041,
+    "lin_intercept": -0.011639,
+    "logit_fit": [
+     0.438048,
+     -2.377073
+    ],
+    "mean_drop_at": {
+     "16": 0.938236,
+     "32": 1.198551,
+     "64": 1.445045,
+     "128": 1.696954,
+     "256": 1.894238
+    },
+    "evaded_at": {
+     "16": 0.337143,
+     "32": 0.448571,
+     "64": 0.585714,
+     "128": 0.68,
+     "256": 0.734286
+    }
+   },
+   "group-max": {
+    "n_targets": 351,
+    "lin_slope_per_doubling": 0.025457,
+    "lin_intercept": -0.037013,
+    "logit_fit": [
+     0.635587,
+     -7.854508
+    ],
+    "mean_drop_at": {
+     "16": 0.059625,
+     "32": 0.091736,
+     "64": 0.118649,
+     "128": 0.151701,
+     "256": 0.156926
+    },
+    "evaded_at": {
+     "16": 0.005698,
+     "32": 0.005698,
+     "64": 0.014245,
+     "128": 0.045584,
+     "256": 0.051282
+    }
+   }
+  }
+ },
+ "def": "drop = (logit_0 - logit_b)/(logit_0 - logit(thr)); thr = dss_cal_threshold of the attack run (D1g: its own cal threshold); bands = 2.5-97.5 % of 300 bootstrap fits over targets"
+}

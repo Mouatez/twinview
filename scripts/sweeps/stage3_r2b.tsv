@@ -1,0 +1,6 @@
+# Stage 3 round 2b: c2-lean + ABE lambda 0.1 x 3 seeds. The seed method uses A+B+E (C is an ablation),
+# so the lean candidate is also run with ABE instead of ABEC (feasibility note stage3.md (not released) section 3).
+# name	kind	args
+s3r2-c4-lean-abe01-s0	train	--data $FEAS/data/stage3/S123456-json-512__N234-json-512.jsonl --pool mean --lr 2e-4 --tau 0.05 --batch 32 --min-steps 300 --runs random --train-pairs active --select-metric act_sa_mean --patience 1000 --max-static 576 --max-net 576 --lora-r 8 --lora-alpha 16 --lora-targets attn --nopcap ABE --lam 0.1 --seed 0
+s3r2-c4-lean-abe01-s1	train	--data $FEAS/data/stage3/S123456-json-512__N234-json-512.jsonl --pool mean --lr 2e-4 --tau 0.05 --batch 32 --min-steps 300 --runs random --train-pairs active --select-metric act_sa_mean --patience 1000 --max-static 576 --max-net 576 --lora-r 8 --lora-alpha 16 --lora-targets attn --nopcap ABE --lam 0.1 --seed 1
+s3r2-c4-lean-abe01-s2	train	--data $FEAS/data/stage3/S123456-json-512__N234-json-512.jsonl --pool mean --lr 2e-4 --tau 0.05 --batch 32 --min-steps 300 --runs random --train-pairs active --select-metric act_sa_mean --patience 1000 --max-static 576 --max-net 576 --lora-r 8 --lora-alpha 16 --lora-targets attn --nopcap ABE --lam 0.1 --seed 2

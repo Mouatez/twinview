@@ -1,0 +1,7 @@
+label	tex	source
+tab:main	sections/results.tex	paper/shared/tables/t3_main.md
+tab:family	sections/appendix.tex	paper/shared/tables/t4_family.md
+tab:general	sections/appendix.tex	paper/shared/tables/t5_general.md;paper/shared/tables/t8_vtunk.md;docs/full/full/f5c_f5_f-srand-jv3.json
+tab:ablation	sections/robust.tex	paper/shared/tables/t6_ablation.md
+tab:aut	sections/robust.tex	paper/shared/tables/t10_aut.md
+tab:defence	sections/robust.tex	paper/shared/tables/t12_defence.md;docs/full/full/e31.json

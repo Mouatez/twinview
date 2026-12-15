@@ -1,0 +1,66 @@
+{
+ "version": "spec_v1_drop-s1",
+ "made": "2026-12-03T11:11:20",
+ "git": "cb07f6a9a9cc35d12be6cb4de6f1e4f026d6e3c6",
+ "source": {
+  "f1": "../runs/2026-12-03-0915-study-f1-v2",
+  "f2": "../runs/2026-12-03-1032-study-f2-v2",
+  "decision": "../runs/2026-12-03-0915-study-f1-v2/decision.json"
+ },
+ "candidate": "T1-lean",
+ "why": "atoms with a significant utility gain and leakage below the threshold (rule 1), base masks",
+ "static": {
+  "atoms": [
+   "S3.url",
+   "S3.shell",
+   "S3.credential",
+   "S3.user_agent",
+   "S3.path",
+   "S3.xor",
+   "S4.functions",
+   "S4.objects",
+   "S4.needed",
+   "SB1.bag",
+   "SB2.net",
+   "SB3.shape"
+  ],
+  "masks": [
+   "alias",
+   "c2",
+   "tool"
+  ]
+ },
+ "network": {
+  "atoms": [
+   "N2.raw",
+   "N2.masked",
+   "N3.mix"
+  ],
+  "masks": [
+   "alias",
+   "c2"
+  ],
+  "noise_filter": true
+ },
+ "text": {
+  "format": "json {group title: {key: value(s)}}, compact separators (atoms.render)",
+  "budget_rule": "fair-share token budget per group (serialize.fair_shares)",
+  "budget_static": 1024,
+  "budget_network": 1024,
+  "budget_scores": {
+   "static": {
+    "T1-lean.S.512": 0.750125746725819,
+    "T1-lean.S.1024": 0.7509905236623606
+   },
+   "network": {
+    "T1-lean.N.512": 0.650004874831964,
+    "T1-lean.N.1024": 0.6570181766971257
+   }
+  },
+  "prefix": "jina view prefixes (model.PREFIXES['jina'])",
+  "tokenizer": "jina-code-embeddings-0.5b"
+ },
+ "cv_groups": "data/study/groups_tlsh30_dsmall.csv (nd_group + TLSH <= 30 single linkage, iotfw, msrc)",
+ "base": "spec_v1",
+ "note": "RQ1 confirm: spec v1 without S1 (ELF header)"
+}

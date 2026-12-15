@@ -1,0 +1,198 @@
+{
+ "figure": "g02_raincloud",
+ "size_in": [
+  5.48,
+  2.55
+ ],
+ "git": "0a75b47594b3bf227283af58cb33fdcb212385ad",
+ "work": "$WORK",
+ "generator": "src/full/paper/g02_*.py",
+ "shows": "cosine of true (binary, own pcap) pairs vs the hardest same-ISA negative, random-split test",
+ "sources": [
+  "2026-12-05-2157-xv-f-srand-jv3-s0/emb_static.npy, emb_net.npy, ids_*.json, units.jsonl",
+  "2026-12-06-0437-xv-f-srand-x0-s0/emb_static.npy, emb_net.npy, ids_*.json, units.jsonl",
+  "2026-12-06-0811-xv-f-srand-leaky-s0/emb_static.npy, emb_net.npy, ids_*.json, units.jsonl"
+ ],
+ "drawn_runs": {
+  "TwinView": "2026-12-05-2157-xv-f-srand-jv3-s0",
+  "frozen encoder": "2026-12-06-0437-xv-f-srand-x0-s0",
+  "no shortcut masks (leaky)": "2026-12-06-0811-xv-f-srand-leaky-s0"
+ },
+ "values_drawn": {
+  "s2p": {
+   "TwinView": {
+    "median_true": 0.920073,
+    "median_hneg": 0.934037,
+    "share_true_gt_hneg": 0.130935,
+    "n": 695
+   },
+   "frozen encoder": {
+    "median_true": 0.56107,
+    "median_hneg": 0.581987,
+    "share_true_gt_hneg": 0.007194,
+    "n": 695
+   },
+   "no shortcut masks (leaky)": {
+    "median_true": 0.949114,
+    "median_hneg": 0.906733,
+    "share_true_gt_hneg": 0.502158,
+    "n": 695
+   }
+  },
+  "p2s": {
+   "TwinView": {
+    "median_true": 0.920073,
+    "median_hneg": 0.935185,
+    "share_true_gt_hneg": 0.137339,
+    "n": 699
+   },
+   "frozen encoder": {
+    "median_true": 0.561267,
+    "median_hneg": 0.612218,
+    "share_true_gt_hneg": 0.008584,
+    "n": 699
+   },
+   "no shortcut masks (leaky)": {
+    "median_true": 0.949114,
+    "median_hneg": 0.90476,
+    "share_true_gt_hneg": 0.493562,
+    "n": 699
+   }
+  }
+ },
+ "all_seeds": {
+  "TwinView": {
+   "2026-12-05-2157-xv-f-srand-jv3-s0": {
+    "p2s": {
+     "median_true": 0.920073,
+     "median_hneg": 0.935185,
+     "share_true_gt_hneg": 0.137339,
+     "n": 699
+    },
+    "s2p": {
+     "median_true": 0.920073,
+     "median_hneg": 0.934037,
+     "share_true_gt_hneg": 0.130935,
+     "n": 695
+    }
+   },
+   "2026-12-05-2157-xv-f-srand-jv3-s1": {
+    "p2s": {
+     "median_true": 0.915454,
+     "median_hneg": 0.936027,
+     "share_true_gt_hneg": 0.134478,
+     "n": 699
+    },
+    "s2p": {
+     "median_true": 0.915563,
+     "median_hneg": 0.934969,
+     "share_true_gt_hneg": 0.115108,
+     "n": 695
+    }
+   },
+   "2026-12-05-2158-xv-f-srand-jv3-s2": {
+    "p2s": {
+     "median_true": 0.918918,
+     "median_hneg": 0.936087,
+     "share_true_gt_hneg": 0.154506,
+     "n": 699
+    },
+    "s2p": {
+     "median_true": 0.918787,
+     "median_hneg": 0.933918,
+     "share_true_gt_hneg": 0.119424,
+     "n": 695
+    }
+   },
+   "2026-12-05-2158-xv-f-srand-jv3-s3": {
+    "p2s": {
+     "median_true": 0.916177,
+     "median_hneg": 0.93245,
+     "share_true_gt_hneg": 0.147353,
+     "n": 699
+    },
+    "s2p": {
+     "median_true": 0.916177,
+     "median_hneg": 0.933665,
+     "share_true_gt_hneg": 0.12518,
+     "n": 695
+    }
+   },
+   "2026-12-05-2158-xv-f-srand-jv3-s4": {
+    "p2s": {
+     "median_true": 0.917324,
+     "median_hneg": 0.935487,
+     "share_true_gt_hneg": 0.135908,
+     "n": 699
+    },
+    "s2p": {
+     "median_true": 0.917461,
+     "median_hneg": 0.936613,
+     "share_true_gt_hneg": 0.129496,
+     "n": 695
+    }
+   }
+  },
+  "frozen encoder": {
+   "2026-12-06-0437-xv-f-srand-x0-s0": {
+    "p2s": {
+     "median_true": 0.561267,
+     "median_hneg": 0.612218,
+     "share_true_gt_hneg": 0.008584,
+     "n": 699
+    },
+    "s2p": {
+     "median_true": 0.56107,
+     "median_hneg": 0.581987,
+     "share_true_gt_hneg": 0.007194,
+     "n": 695
+    }
+   }
+  },
+  "no shortcut masks (leaky)": {
+   "2026-12-06-0811-xv-f-srand-leaky-s0": {
+    "p2s": {
+     "median_true": 0.949114,
+     "median_hneg": 0.90476,
+     "share_true_gt_hneg": 0.493562,
+     "n": 699
+    },
+    "s2p": {
+     "median_true": 0.949114,
+     "median_hneg": 0.906733,
+     "share_true_gt_hneg": 0.502158,
+     "n": 695
+    }
+   },
+   "2026-12-06-2105-xv-f-srand-leaky-s1": {
+    "p2s": {
+     "median_true": 0.945944,
+     "median_hneg": 0.898191,
+     "share_true_gt_hneg": 0.505007,
+     "n": 699
+    },
+    "s2p": {
+     "median_true": 0.945884,
+     "median_hneg": 0.898902,
+     "share_true_gt_hneg": 0.510791,
+     "n": 695
+    }
+   },
+   "2026-12-07-0633-xv-f-srand-leaky-s2": {
+    "p2s": {
+     "median_true": 0.944852,
+     "median_hneg": 0.903376,
+     "share_true_gt_hneg": 0.503577,
+     "n": 699
+    },
+    "s2p": {
+     "median_true": 0.944822,
+     "median_hneg": 0.904389,
+     "share_true_gt_hneg": 0.515108,
+     "n": 695
+    }
+   }
+  }
+ },
+ "def": "s2p: true = max cos to own pcaps; hardest negative = max cos to pcaps of other same-ISA test binaries. p2s: true = cos to own binary; hardest negative = max cos to other same-ISA test binaries with pcaps. Active test pcaps only. Box = IQR, white tick = median, dots = up to 600 queries."
+}

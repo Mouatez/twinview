@@ -1,0 +1,8 @@
+# Stage 2 cost: train.py --dry-run (10 steps) on real data, kv format, network max 576 (budget 512 + 64).
+# name	kind	args
+s2cost-s512-b32	train	--data $FEAS/data/stage2/sall-kv-512.jsonl --max-static 576 --max-net 576 --batch 32 --dry-run
+s2cost-s512-b64	train	--data $FEAS/data/stage2/sall-kv-512.jsonl --max-static 576 --max-net 576 --batch 64 --dry-run
+s2cost-s1024-b32	train	--data $FEAS/data/stage2/sall-kv-1024.jsonl --max-static 1088 --max-net 576 --batch 32 --dry-run
+s2cost-s1024-b64	train	--data $FEAS/data/stage2/sall-kv-1024.jsonl --max-static 1088 --max-net 576 --batch 64 --dry-run
+s2cost-s2048-b32	train	--data $FEAS/data/stage2/sall-kv-2048.jsonl --max-static 2112 --max-net 576 --batch 32 --dry-run
+s2cost-s2048-b64	train	--data $FEAS/data/stage2/sall-kv-2048.jsonl --max-static 2112 --max-net 576 --batch 64 --dry-run

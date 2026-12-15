@@ -1,0 +1,275 @@
+\section{Security Evaluation: Shortcuts, Drift and an Adaptive Attacker}
+\label{sec:robust}
+\label{sec:rq6}
+
+This section answers \RQ6 in four steps: shortcuts and ablations, fixed evasion edits, time drift, and a white-box attacker with a defence.
+
+\subsection{Shortcuts and component ablations}
+\label{sec:ablation}
+Table~\ref{tab:ablation} removes one component at a time.
+
+\begin{table*}[!htbp]
+\caption{Ablations on the \Srand test set. Cell: mean ($\Delta$ to the full model). * = $|\Delta| > 2\times$ the larger seed SD and $> 0.005$. Seeds: full model 5; objective and mask rows 3; frozen encoder and group drops 1.}
+\label{tab:ablation}
+\small
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+Configuration & \Ds F1 & \Dps F1 & \Fss & \Fpp & \Fsp & \Fps & \Rsp & \Rps \\
+\midrule
+Full \sys & 0.999 & 0.998 & 0.941 & 0.907 & 0.924 & 0.877 & 0.250 & 0.278 \\
+\midrule
+Frozen encoder (no training) & 0.997 & 0.000* & 0.935 & 0.903 & 0.310* & 0.404* & 0.040* & 0.041* \\
+Pair loss $\Lsp$ only & 0.990 & 0.746* & 0.964* & 0.929 & 0.889 & 0.496* & 0.225* & 0.226* \\
+No firmware term $\Lneg$ & 0.997 & 0.979* & 0.936 & 0.910 & 0.910 & 0.907 & 0.199* & 0.220* \\
+No family term $\Lfam$ & 0.999 & 0.999 & 0.939 & 0.906 & 0.894 & 0.594* & 0.253 & 0.272 \\
+No $(s,s)$ pairs & 0.998 & 0.998 & 0.941 & 0.935 & 0.900 & 0.915 & 0.250 & 0.284 \\
+No $(p,p)$ pairs & 0.999 & 0.998 & 0.941 & 0.929 & 0.933 & 0.882 & 0.259 & 0.283 \\
+No false-negative mask & 0.999 & 0.996 & 0.946 & 0.909 & 0.911 & 0.840* & 0.323* & 0.353* \\
+Hashed-token MLP encoder & 0.998 & 0.999 & 0.912 & 0.840* & 0.880* & 0.749 & 0.265* & 0.307* \\
+No view prefix & 0.999 & 0.998 & 0.949 & 0.886 & 0.926 & 0.878 & 0.251 & 0.277 \\
+\midrule
+Leaky (no masks) & 0.999 & 0.997 & 0.945 & 0.937 & 0.925 & 0.842* & 0.637* & 0.634* \\
+More toolchain masks & 0.998 & 0.997 & 0.930 & 0.905 & 0.919 & 0.852 & 0.252 & 0.270 \\
+Network: header fields only & 0.999 & 0.998 & 0.942 & 0.897 & 0.930 & 0.877 & 0.254 & 0.275 \\
+Network: protocols only & 0.999 & 0.996 & 0.938 & 0.647* & 0.645* & 0.605* & 0.041* & 0.059* \\
+\midrule
+Drop header & 0.999 & 0.998 & 0.934 & 0.921 & 0.936 & 0.809* & 0.260 & 0.278 \\
+Drop strings & 0.999 & 0.995 & 0.939 & 0.908 & 0.907 & 0.820* & 0.166* & 0.176* \\
+Drop imports & 0.999 & 0.996 & 0.919* & 0.915 & 0.936 & 0.833* & 0.246 & 0.278 \\
+Drop cross-ISA atoms & 0.999 & 0.995 & 0.844* & 0.889 & 0.928 & 0.794* & 0.242 & 0.271 \\
+Drop endpoints & 0.999 & 0.997 & 0.959 & 0.842 & 0.833* & 0.869 & 0.230* & 0.272 \\
+Drop protocol mix & 0.999 & 0.998 & 0.943 & 0.905 & 0.903 & 0.891 & 0.245 & 0.274 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{The masks remove the C2 shortcut and nothing else.}
+The leaky model without masks has the same detection and in-view family values, but its retrieval rises from 0.25 to 0.64.
+Its pcap$\rightarrow$static transfer is lower (0.842 against 0.877): a model that matches C2 strings learns less family structure.
+More toolchain masks cost at most 0.025 on any task, so toolchain strings carry no task.
+
+\paragraph{The split matters.}
+A random split of runs puts runs of one binary in train and test.
+It inflates retrieval from 0.250 to 0.400, \Fps from 0.877 to 0.940 and \Fpp from 0.907 to 0.977.
+This is why we split by binary hash.
+
+\paragraph{Each loss term has a role.}
+Without training, the cross-view tasks fail (\Fsp 0.310, \Fps 0.404, R 0.04).
+With $\Lsp$ alone, \Dps falls to 0.746 and \Fps to 0.496: the pair loss alone links pairs but does not align the families or separate firmware.
+Without $\Lfam$, \Fps falls to 0.594; this term carries the cross-view family transfer.
+Without $\Lneg$, \Dps falls to 0.979 and R by 0.05.
+Without the false-negative mask, R rises to 0.32, but \Fps falls to 0.840. The model then learns to separate runs of one campaign: this helps the exact link and harms the family.
+The view prefix and the $(p,p)$ pairs are not necessary on the \Srand split.
+A model without the $(s,s)$ pairs is higher on \Fps (0.915) and \Fpp (0.935), but within two seed SDs. We keep the planned recipe, because we do not choose on test data.
+A hashed bag-of-tokens MLP with the same loss reaches the same detection but loses 0.07 on \Fpp and 0.13 on \Fps; the language model adds the cross-view family structure.
+The network view needs its endpoints: a protocol-only network text loses 0.26--0.28 on every network and cross-view task. Fig.~\ref{fig:forest} shows each effect of Tables~\ref{tab:main} and~\ref{tab:ablation} with its 95\,\% confidence interval: the cross-view tasks separate the methods, and in-view detection does not.
+
+\begin{figure*}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{g01_forest}
+  \caption{The cross-view tasks separate the methods; in-view detection does not. Forest plot of effects on the \Srand test set. Each row is a baseline or an ablation; the marker is the difference to the full \sys model and the bar its 95\,\% CI. Left of zero = worse than \sys. Arrows mark effects outside the panel: no shortcut masks $+0.39$ (\Rsp) and $+0.36$ (\Rps); protocol-only network text $-0.26$ (\Fpp); frozen encoder + CCA $-0.09$ and hand-made features + CCA $-0.10$ (\Ds F1).}
+  \label{fig:forest}
+  \Description{A forest plot with one panel per task; rows are methods, points are effect sizes with confidence bars.}
+\end{figure*}
+
+\paragraph{The tasks form two groups.}
+Fig.~\ref{fig:corr} relates the tasks over all 58 models. Retrieval in the two directions moves as one ($\rho$ 0.94), and retrieval moves with the cross-view family transfer (Fig.~\ref{fig:corr}b). The in-view static family is almost independent of retrieval ($\rho$ 0.17, Fig.~\ref{fig:corr}c). Thus an in-view score cannot select a cross-view model, and our validation score includes both kinds of task (\S\ref{sec:repro}).
+
+\begin{figure*}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{g06_corr}
+  \caption{Retrieval and cross-view family transfer move together, but the static family does not depend on retrieval. (a)~Spearman $\rho$ of the task metrics over the 58 models that we trained on the \Srand split (main seeds, ablations, group drops, mask variants and CCA baselines). (b), (c)~One point per model, coloured by its kind; R is the mean MRR of both directions.}
+  \label{fig:corr}
+  \Description{A lower-triangle correlation heat map and two scatter plots of task metrics over trained models.}
+\end{figure*}
+
+\subsection{Fixed evasion edits}
+\label{sec:fixed}
+Fig.~\ref{fig:facets} applies common edits without knowledge of the model.
+Padding, fragmentation, timing jitter and random noise packets change the network family by little.
+Dummy flows are the strongest network edit: \Fpp falls from 0.902 to 0.861, 0.800 and 0.716 with 1, 5 and 20 flows.
+On the static side, stripping does not change detection (recall 0.9975 against 0.998).
+On \upxpairs, UPX packing keeps a recall of 0.9996, and a packed binary and its unpacked copy have a cosine of 0.905. The two copies differ in the header, string and import atoms; the syscall atoms are the same, because the pipeline unpacks before the syscall bridge (Appendix~\ref{app:corpora}).
+The OLLVM passes keep a recall of 0.987 on \mollvm and 0.986--0.989 on the flattening and all-pass builds of \obfO.
+The \obfX builds get 0.51--0.76, and the \obfX build without any pass also gets only 0.66.
+Thus most of this gap comes from the \obfX build itself (new ISAs, dynamic glibc PIE, a new compiler), not from the passes.
+The passes that both obfuscators share (bcf, sub, split) get 0.89--0.91 on \iotobf.
+
+\begin{figure*}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{g08_facets}
+  \caption{Common edits without model knowledge leave detection almost unchanged; dummy flows are the strongest network edit. Small multiples of fixed evasion edits. Each panel is one edit family; the dashed line is the clean value. Top: network edits, measured on \Fpp, \Fsp, R and the cosine to the clean embedding. Bottom: static edits, measured on malware recall and family agreement; bands: $\pm$1 SD over 5 seeds. UPX packing: \upxpairs. OLLVM-style passes: \mollvm. IoT obfuscator passes: \iotobf; its ``none'' is the no-pass \obfX build, fla is \obfO only, bcf, sub and split pool both obfuscators, and all other passes are \obfX only.}
+  \label{fig:facets}
+  \Description{A grid of small line charts, one per edit type, with the metric against the edit strength.}
+\end{figure*}
+
+\subsection{Time drift and model updates}
+\label{sec:drift}
+We follow TESSERACT~\cite{pendlebury2019tesseract}.
+We cut the VirusTotal-known paired binaries into quarterly windows by first-submission date and fix the windows before any training.
+Six cuts run from 2017-03 to 2018-06. At each cut, a model trains on the binaries before the cut and is tested on the quarter that starts at the cut.
+We compare four update strategies, with 3 seeds each:
+\emph{no update} trains once at the first cut;
+\emph{head refit} keeps the encoder and refits the heads and the galleries at each cut;
+\emph{adapter fine-tune} continues the training of the previous adapter on the data before the cut (500 steps);
+\emph{full retrain} trains a new adapter from the base model at each cut.
+We report the area under time (AUT) over the six test windows (Table~\ref{tab:aut}, Fig.~\ref{fig:drift}).
+
+\begin{figure*}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{g05_lines}
+  \caption{An adapter fine-tune recovers most of the gain of a full retrain at a fraction of its cost. (a)--(d)~Time drift per quarterly test window for the four update strategies (mean over 3 seeds, bands = 95\,\% $t$ interval). (e) Training-set size on the \Srand split (1 seed per fraction; 100\,\% = 5 seeds). (f) AUT against GPU hours: adapter fine-tune is close to full retrain at 39\,\% of its cost.}
+  \label{fig:drift}
+  \Description{Line charts with confidence bands per retraining strategy over test windows, and a training-size curve.}
+\end{figure*}
+
+Detection does not drift: the recall at 1\,\% FPR stays at 0.987--0.992 for all strategies.
+Family and retrieval drift as new campaigns appear: without updates, the AUT of \Fss is 0.215, while the same task reaches an F1 of 0.941 when train and test come from the same period (\Srand split).
+A head refit raises it to 0.350 at 5.5 GPU-hours.
+An encoder update adds the rest: the adapter fine-tune reaches 0.408 and the full retrain 0.424, and their confidence intervals overlap.
+The adapter fine-tune also gives most of the retrieval gain (0.095 against 0.100) at 36.9 GPU-hours, 39\,\% of the 95.2 GPU-hours of the full retrain.
+For a security operations team, this gives a simple rule: refit the heads every quarter, and fine-tune the adapter when the family F1 of the newest window falls.
+Because the adapter is a 35\,MB file, the team can keep one adapter per window and re-embed old samples when an analyst needs the view of a past period.
+
+\begin{table}[!htbp]
+\caption{Time drift: AUT over six quarterly test windows (3 seeds, mean $\pm$ SD). Higher is better.}
+\label{tab:aut}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Metric & No update & Head refit & Adapter fine-tune & Full retrain \\
+\midrule
+\Ds recall@1\%FPR & \sd{0.988}{.008} & \sd{0.991}{.007} & \textbf{\sd{0.992}{.004}} & \sd{0.987}{.005} \\
+\Fss & \sd{0.215}{.058} & \sd{0.350}{.053} & \sd{0.408}{.044} & \textbf{\sd{0.424}{.025}} \\
+\Fps & \sd{0.125}{.065} & \sd{0.213}{.058} & \textbf{\sd{0.276}{.027}} & \sd{0.271}{.009} \\
+\Fpp & \sd{0.055}{.000} & \textbf{\sd{0.213}{.005}} & \sd{0.194}{.017} & \sd{0.202}{.011} \\
+R & \sd{0.058}{.003} & \sd{0.074}{.003} & \sd{0.095}{.003} & \textbf{\sd{0.100}{.002}} \\
+GPU-hours & 13.4 & 5.5 & 36.9 & 95.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{A white-box adaptive attacker}
+\label{sec:attack}
+\paragraph{Attacks.}
+The attacker of \S\ref{sec:threat} edits the atoms of its binary; the pipeline then renders and embeds the edited atoms exactly as in training.
+The cost of an attack is the number of tokens that it adds to the static text. An item can have 1 or 40 tokens, so an item count would not be a fair cost.
+We test five static attacks and one network attack:
+\textbf{\aAdd} adds benign strings, symbols and dead imports from the firmware training atoms;
+\textbf{\aPad} is \aAdd after a padding step that crowds the string budget;
+\textbf{\aStrip} is \aAdd plus benign header values and a strip of the symbol table;
+\textbf{\aRand} adds random benign items (the baseline for the adaptive gain);
+\textbf{\aTok} appends vocabulary tokens chosen by gradient (HotFlip-style; not feasible, a reference only);
+\textbf{\aFlow} adds up to 50 dummy flows to a run.
+The attacks \aAdd, \aPad and \aStrip use the greedy search of Algorithm~\ref{alg:attack}.
+The targets are 120 paired test binaries per seed, stratified by family; the attack keeps those that the model detects (about 118 per seed).
+
+\begin{algorithm}[t]
+\caption{Greedy feasible attack (\aAdd; \aPad and \aStrip add their first edits).}
+\label{alg:attack}
+\small
+\KwIn{atoms $x$ of a detected binary; candidate pool $C$ (benign strings, symbols, imports); detector score $g$; threshold $t$; budget $b$ tokens}
+$x' \leftarrow x$; $\textit{used} \leftarrow 0$\;
+\While{$g(x') \geq t$ \textbf{and} $\textit{used} < b$}{
+  rank $c\in C\setminus x'$ by the input-embedding gradient of $g$ along the tokens of $c$\;
+  re-score the top 16 exactly: $\delta_c \leftarrow \big(g(x') - g(x'\cup\{c\})\big) / \textit{tokens}(c)$\;
+  $c^\star \leftarrow \arg\max_c \delta_c$; $x' \leftarrow x'\cup\{c^\star\}$; $\textit{used} \leftarrow \textit{used} + \textit{tokens}(c^\star)$\;
+}
+\Return $x'$, success $= [g(x') < t]$\;
+\end{algorithm}
+
+\paragraph{Results.}
+Fig.~\ref{fig:asr} gives the attack success rate (ASR).
+The plain detector is not robust to this attacker.
+With 16 added tokens, about two to four benign strings, \aAdd evades \Ds for 31\,\% of the detected malware; with 256 tokens, for 56\,\%.
+The \aStrip attack reaches 74\,\%. The success depends on the family (Fig.~\ref{fig:asr}e): \aAdd evades 88\,\% of the mirai targets, 30\,\% of the gafgyt targets and none of the 15 tsunami targets. The median successful attack needs only 11 tokens for gafgyt and 14 for mirai, so the families differ in how many targets fall, not in how fast they fall.
+The greedy search needs a median of 15 tokens, against 59 for random items, so the adaptive gain is large at small budgets (0.31 against 0.04 at 16 tokens).
+The \aTok reference is weaker than the feasible attacks (0.33 at 256 tokens): single tokens pass through the render budget and move the score less than whole benign items.
+Most of the evasion transfers to the other seeds without knowledge of their weights (\aAdd 0.45, \aStrip 0.53).
+The family goal is harder: \aStrip flips the family for 41\,\%, and the network attack \aFlow flips the family for 22\,\% of the attacked runs with 50 flows (random flows: 12\,\%).
+
+\begin{figure*}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{g15_asr}
+  \caption{Only the \dMono and \dGM defences hold the adaptive attacker near zero, and only \dGM keeps a clean F1 above 0.99. (a)~Evasion of the plain detector against the token budget (3 seeds, bands $\pm$1 SD). (b)~\aAdd (solid) and \aStrip (dashed) against each defence. (c)~Family flip by dummy flows, greedy and random; dotted lines give the static attacks at 256 tokens. (d)~Success rate per seed at 256 tokens (dot = seed, bar = mean). (e)~Share of targets evaded after $t$ added tokens per family (plain detector, \aAdd solid, \aStrip dashed).}
+  \label{fig:asr}
+  \Description{ASR curves by token budget for each attack and each defence.}
+\end{figure*}
+
+\paragraph{The edits are real.}
+We repeat the string and symbol edits on copies of 89 binaries with \texttt{objcopy} and extract the atoms again with the normal static pipeline; no binary runs.
+The extractor finds all injected strings and 96.5\,\% of the injected symbols.
+The detection decision of the real edit equals the atom-level decision for all 89 binaries.
+
+\paragraph{Two causes.}
+The analysis of the successful paths shows two causes.
+(1)~\Ds scores one mean-pooled embedding of the whole text, so benign items pull the mean towards the benign region.
+(2)~The shared render budget lets added items push real items out of the text.
+Training with random benign-item injection (\dInj) removes cause (2): the padding attack \aPad falls from 0.48 to 0.08 at no clean cost.
+It does not remove cause (1): \aAdd still succeeds for 51\,\% and \aStrip for 66\,\%, although the attacker needs 2.5 times more tokens.
+
+\subsection{A group-max defence with a search-free bound}
+\label{sec:defence}
+Both causes come from the mixing of all groups in one embedding.
+We therefore score each atom group alone.
+Let $x$ have groups six groups $G$ (header, strings, imports, and the syscall, constant and string-shape atoms), and let $x_g$ be the text of group $g$ rendered alone with its full budget.
+One logistic head $h$ scores every group embedding, and the unit score is
+\begin{equation}
+s_{\mathrm{gm}}(x) = \max_{g\in G} h\big(\enc(\text{prefix}_s \oplus x_g)\big).
+\label{eq:d1g}
+\end{equation}
+Added benign items can only change the groups that the attacker can edit (strings, imports and syscalls for add-only edits).
+They cannot dilute a group that they do not touch, and they cannot push a group out of the text.
+This gives a bound without any search.
+If a group that the attacker cannot edit already scores above the threshold, no add-only edit can evade \dGM.
+The share of detected malware without such a group is an upper bound on the ASR of every add-only attacker.
+With strip and header edits, the attacker also controls the header and can remove the imports, and the bound grows accordingly.
+
+We compare \dGM with three other defences.
+The \dMono detector is a strictly monotone item detector~\cite{incer2018monotonic,fleshman2018nonnegative}. It scores each item alone and combines the scores with non-negative weights, so no added item can lower the score (\num{6400} random checks, 0 violations).
+The \dCap defence renders with fixed per-group caps and a rarity order.
+The combinations \dMono\,+\,\dCap and \Ds$\vee$\dMono combine a detector with the monotone floor.
+In every test, the attacker knows the defence and its threshold and scores every edit through it. Against \dGM, it also ranks the candidates by the gradient of the group head on its best editable group.
+
+\begin{table*}[!htbp]
+\caption{Defences: clean cost (\Srand test, malware vs firmware) and white-box ASR at 64 / 256 added tokens. The attacker knows the defence. 3 seeds. Bound = search-free upper bound on the ASR of any attacker of that class.}
+\label{tab:defence}
+\small
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+\multirow{2}{*}{Defence} & \multicolumn{3}{c}{Clean} & \multicolumn{3}{c}{ASR, tokens added} & \multirow{2}{*}{\makecell{Bound\\add-only / +strip}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ & F1 & AUROC & FPR & \makecell{add benign\\64 / 256} & \makecell{add\,+\,header\,+\,strip\\64 / 256} & \makecell{random\\256} & \\
+\midrule
+None (\Ds) & \sd{0.999}{.001} & 1.000 & 0.001 & 0.478 / 0.559 & 0.593 / 0.739 & 0.453 & -- \\
+\dInj & \sd{0.999}{.001} & 1.000 & 0.001 & 0.318 / 0.506 & 0.373 / 0.657 & -- & -- \\
+\dCap & \sd{0.999}{.000} & 1.000 & 0.002 & 0.558 / 0.633 & 0.758 / 0.844 & 0.486 & -- \\
+\dMono\,+\,\dCap & \sd{0.997}{.001} & 1.000 & 0.006 & 0.436 / 0.439 & 0.494 / 0.503 & 0.419 & -- \\
+\Ds or \dMono & \sd{0.998}{.001} & 1.000 & 0.005 & 0.396 / 0.424 & 0.458 / 0.494 & 0.391 & -- \\
+\dMono & \sd{0.835}{.034} & 0.862 & 0.076 & \textbf{0.000 / 0.000} & \textbf{0.025 / 0.025} & 0.000 & 0 / -- \\
+\textbf{\dGM (ours)} & \textbf{\sd{0.993}{.004}} & \textbf{0.999} & \textbf{0.010} & \textbf{0.009 / 0.020} & \textbf{0.020 / 0.057} & 0.000 & \sd{0.096}{.013} / \sd{0.167}{.047} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\paragraph{Results.}
+The \dGM detector keeps the clean detector almost unchanged (F1 0.993, FPR 0.010). At 256 tokens, it lowers the ASR from 0.56 to 0.02 for \aAdd and from 0.74 to 0.06 for \aStrip (Table~\ref{tab:defence}, Fig.~\ref{fig:asr}d).
+The search-free bound limits any add-only attacker to 9.6\,\% of the detected malware. An attacker who can also strip and edit the header gets at most 16.7\,\%. The observed values are far below these bounds.
+Fig.~\ref{fig:regress} shows why. Under the plain detector, the normalized score drop grows by 0.21 per doubling of the budget. Under \dGM, it grows by 0.02, because a benign item can lower only the score of its own group.
+The strict monotone detector \dMono gives an ASR of 0 for add-only attacks, but its clean F1 is 0.835, because single items of malware also occur in firmware.
+The \dCap defence alone makes the attack easier (\aStrip 0.84): fixed caps make the rarity order predictable.
+The OR combinations keep the clean values and remove only a quarter to a third of the evasions.
+All defended decisions hold in the problem space (89 of 89 edited binary copies agree for every defence).
+\finding{6}{The results do not rest on known shortcuts, and detection resists fixed edits and drift. A white-box attacker evades the plain detector, but the group-max detector closes most of this gap at a small clean cost, with a bound that needs no search.}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{g12_regress}
+  \caption{Under the group-max detector, added tokens barely move the score. Per-target effect of the added tokens (\aAdd top, \aStrip bottom; 3 seeds, about 350 targets). Left: normalized score drop (1 = the threshold is reached) with a linear fit over $\log_2$ tokens. Right: evasion (0/1) with a logistic fit. Bands: 95\,\% CI. One point per target and budget; dashed line = decision threshold (drop = 1); drops above 3 are drawn at 3. The plain detector loses 0.21--0.24 per doubling of the budget; \dGM loses 0.02--0.03.}
+  \label{fig:regress}
+  \Description{Scatter plot with regression lines; the defended line is flat, the undefended line slopes down.}
+\end{figure}

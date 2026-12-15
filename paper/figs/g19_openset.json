@@ -1,0 +1,231 @@
+{
+ "figure": "g19_openset",
+ "size_in": [
+  5.48,
+  2.4
+ ],
+ "git": "20c0bac33e7da50ca0442a5de7f733ab5a3fa8e4",
+ "work": "$WORK",
+ "generator": "src/full/paper/g19_*.py",
+ "shows": "(a) open-set AUROC per unseen family, static and network view, 10-NN and prototype scorers; (b, c) family recall per family and head on new 2021-22 binaries and on the malware-source corpus",
+ "sources": [
+  "$WORK/runs/2026-12-09-1411-f5-agg-c/f5_f-srand-jv3.json"
+ ],
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "values": {
+  "a": {
+   "static/hajime": {
+    "n": 18,
+    "10-NN distance": {
+     "mean": 0.994687,
+     "sd": 0.001873
+    },
+    "prototype distance": {
+     "mean": 0.979327,
+     "sd": 0.005477
+    }
+   },
+   "static/redmenshen": {
+    "n": 28,
+    "10-NN distance": {
+     "mean": 0.977604,
+     "sd": 0.012805
+    },
+    "prototype distance": {
+     "mean": 0.949522,
+     "sd": 0.017038
+    }
+   },
+   "static/pnscan": {
+    "n": 28,
+    "10-NN distance": {
+     "mean": 0.921311,
+     "sd": 0.028929
+    },
+    "prototype distance": {
+     "mean": 0.929903,
+     "sd": 0.039182
+    }
+   },
+   "static/lightaidra": {
+    "n": 28,
+    "10-NN distance": {
+     "mean": 0.833462,
+     "sd": 0.077447
+    },
+    "prototype distance": {
+     "mean": 0.882491,
+     "sd": 0.040499
+    }
+   },
+   "static/other families": {
+    "n": 5,
+    "10-NN distance": {
+     "mean": 0.589149,
+     "sd": 0.009956
+    },
+    "prototype distance": {
+     "mean": 0.943764,
+     "sd": 0.013751
+    }
+   },
+   "network/hajime": {
+    "n": 7,
+    "10-NN distance": {
+     "mean": 0.974867,
+     "sd": 0.029194
+    },
+    "prototype distance": {
+     "mean": 0.688862,
+     "sd": 0.246885
+    }
+   }
+  },
+  "b": {
+   "gafgyt": {
+    "10-NN, all binaries": {
+     "mean": 0.896732,
+     "sd": 0.018137
+    },
+    "10-NN, paired binaries": {
+     "mean": 0.864052,
+     "sd": 0.012572
+    },
+    "LR, paired binaries": {
+     "mean": 0.764706,
+     "sd": 0.012228
+    },
+    "10-NN, pcaps": {
+     "mean": 0.924183,
+     "sd": 0.017659
+    },
+    "prototypes, pcaps": {
+     "mean": 0.930719,
+     "sd": 0.017043
+    }
+   },
+   "mirai": {
+    "10-NN, all binaries": {
+     "mean": 0.998138,
+     "sd": 0.000285
+    },
+    "10-NN, paired binaries": {
+     "mean": 0.995341,
+     "sd": 0.001762
+    },
+    "LR, paired binaries": {
+     "mean": 0.994892,
+     "sd": 0.003961
+    },
+    "10-NN, pcaps": {
+     "mean": 0.989393,
+     "sd": 0.00209
+    },
+    "prototypes, pcaps": {
+     "mean": 0.990959,
+     "sd": 0.000926
+    }
+   },
+   "tsunami": {
+    "10-NN, all binaries": {
+     "mean": 1.0,
+     "sd": 0.0
+    },
+    "10-NN, paired binaries": {
+     "mean": 0.988235,
+     "sd": 0.026307
+    },
+    "LR, paired binaries": {
+     "mean": 0.858823,
+     "sd": 0.106858
+    },
+    "10-NN, pcaps": {
+     "mean": 1.0,
+     "sd": 0.0
+    },
+    "prototypes, pcaps": {
+     "mean": 0.976471,
+     "sd": 0.052613
+    }
+   },
+   "_n_class": {
+    "gafgyt": 153,
+    "mirai": 20949,
+    "tsunami": 17
+   },
+   "_detection_recall_cal": 0.999848,
+   "_macroF1": {
+    "10-NN, all binaries": 0.933811,
+    "10-NN, paired binaries": 0.87892,
+    "LR, paired binaries": 0.716862,
+    "10-NN, pcaps": 0.799916,
+    "prototypes, pcaps": 0.805002
+   }
+  },
+  "c": {
+   "gafgyt": {
+    "10-NN, all binaries": {
+     "mean": 1.0,
+     "sd": 0.0
+    },
+    "10-NN, paired binaries": {
+     "mean": 1.0,
+     "sd": 0.0
+    },
+    "LR, paired binaries": {
+     "mean": 1.0,
+     "sd": 0.0
+    },
+    "10-NN, pcaps": {
+     "mean": 1.0,
+     "sd": 0.0
+    },
+    "prototypes, pcaps": {
+     "mean": 1.0,
+     "sd": 0.0
+    }
+   },
+   "mirai": {
+    "10-NN, all binaries": {
+     "mean": 0.627273,
+     "sd": 0.025811
+    },
+    "10-NN, paired binaries": {
+     "mean": 0.529221,
+     "sd": 0.03271
+    },
+    "LR, paired binaries": {
+     "mean": 0.571429,
+     "sd": 0.054329
+    },
+    "10-NN, pcaps": {
+     "mean": 0.433766,
+     "sd": 0.029986
+    },
+    "prototypes, pcaps": {
+     "mean": 0.430519,
+     "sd": 0.019561
+    }
+   },
+   "_n_class": {
+    "gafgyt": 28,
+    "mirai": 308
+   },
+   "_detection_recall_cal": 0.984762,
+   "_macroF1": {
+    "10-NN, all binaries": 0.549574,
+    "10-NN, paired binaries": 0.485422,
+    "LR, paired binaries": 0.516118,
+    "10-NN, pcaps": 0.42397,
+    "prototypes, pcaps": 0.421915
+   }
+  }
+ },
+ "note": "mean \u00b1 SD over 5 seeds; (a) n = held-out test units per family; (b, c) n = binaries per family; 'new' = binaries not in any split"
+}

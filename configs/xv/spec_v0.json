@@ -1,0 +1,22 @@
+{
+ "name": "spec_v0",
+ "note": "Interim feature spec for Stage 2 until Stage 1 gives data/study/spec_v1.json. Static: all S1-S7 and S9 atoms (no S8: Ghidra subset only). Network: N1-N8 and N9a.k64. Masks: c2, tool (S1 metadata fields with gap >= 0.15, S7, S9, toolchain strings), alias (family names). Text format: atoms.render (json, fair-share budget).",
+ "static": {
+  "atoms": ["S1.machine", "S1.endian", "S1.class", "S1.type", "S1.osabi", "S1.flags", "S1.entry", "S1.interp",
+            "S1.linkage", "S1.stripped", "S1.has_shdr", "S1.size",
+            "S2.names", "S2.sizes", "S2.entropy",
+            "S3.ip", "S3.domain", "S3.url", "S3.shell", "S3.credential", "S3.user_agent", "S3.path", "S3.format",
+            "S3.other", "S3.xor",
+            "S4.functions", "S4.objects", "S4.needed",
+            "S5.mode", "S5.hist", "S5.insn", "S5.ngram",
+            "S6.bytes", "S7.packer", "S9.tool"],
+  "flags": ["c2", "tool", "alias"],
+  "budget": 512
+ },
+ "network": {
+  "atoms": ["N1.dns", "N2.raw", "N2.masked", "N2.scan", "N3.mix", "N4.flows", "N5.http", "N5.telnet", "N5.c2",
+            "N5.udp", "N6.timing", "N7.tags", "N8.seq", "N9a.k64"],
+  "flags": ["c2", "alias"],
+  "budget": 512
+ }
+}

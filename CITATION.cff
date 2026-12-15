@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this code, the models or the data, please cite the paper."
+title: "Linking IoT Malware Binaries to Their Network Traffic: Leak-Free Contrastive Embeddings for Attribution and Robust Detection"
+type: software
+authors:
+  - family-names: Karbab
+    given-names: ElMouatez Billah
+    email: mouatez@karbab.net
+    affiliation: "Joaan Bin Jassim Academy for Defence Studies, Al-Khor, Qatar"
+license: MIT
+repository-code: "https://github.com/Mouatez/twinview"
+url: "https://github.com/Mouatez/twinview"
+date-released: "2026-12-15"
+keywords:
+  - IoT malware
+  - contrastive learning
+  - cross-view retrieval
+  - code language models
+  - malware attribution
+preferred-citation:
+  type: unpublished
+  title: "Linking IoT Malware Binaries to Their Network Traffic: Leak-Free Contrastive Embeddings for Attribution and Robust Detection"
+  authors:
+    - family-names: Karbab
+      given-names: ElMouatez Billah
+      email: mouatez@karbab.net
+      affiliation: "Joaan Bin Jassim Academy for Defence Studies, Al-Khor, Qatar"
+  year: 2026
+  notes: "Manuscript (no DOI yet)."
+  url: "https://github.com/Mouatez/twinview/blob/main/paper/main.pdf"

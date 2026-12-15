@@ -1,0 +1,441 @@
+{
+ "_runs": [
+  "$WORK/runs/2026-12-08-1901-f5-agg-c/links/iotobf-srand/2026-12-05-2157-xv-f-srand-jv3-s0/score-obf",
+  "$WORK/runs/2026-12-08-1901-f5-agg-c/links/iotobf-srand/2026-12-05-2157-xv-f-srand-jv3-s1/score-obf",
+  "$WORK/runs/2026-12-08-1901-f5-agg-c/links/iotobf-srand/2026-12-05-2158-xv-f-srand-jv3-s2/score-obf",
+  "$WORK/runs/2026-12-08-1901-f5-agg-c/links/iotobf-srand/2026-12-05-2158-xv-f-srand-jv3-s3/score-obf",
+  "$WORK/runs/2026-12-08-1901-f5-agg-c/links/iotobf-srand/2026-12-05-2158-xv-f-srand-jv3-s4/score-obf"
+ ],
+ "iotobf|adec": {
+  "cos_to_none_mean": {
+   "mean": 0.9508,
+   "sd": 0.0051,
+   "n": 5
+  },
+  "family_acc": {
+   "mean": 0.6159,
+   "sd": 0.0568,
+   "n": 5
+  },
+  "n": {
+   "mean": 1195.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "n_ref_pairs": {
+   "mean": 1080.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "recall": {
+   "mean": 0.6288,
+   "sd": 0.0194,
+   "n": 5
+  }
+ },
+ "iotobf|all": {
+  "cos_to_none_mean": {
+   "mean": null,
+   "sd": null,
+   "n": 0
+  },
+  "family_acc": {
+   "mean": 0.9307,
+   "sd": 0.0149,
+   "n": 5
+  },
+  "n": {
+   "mean": 782.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "n_ref_pairs": {
+   "mean": null,
+   "sd": null,
+   "n": 0
+  },
+  "recall": {
+   "mean": 0.9864,
+   "sd": 0.0074,
+   "n": 5
+  }
+ },
+ "iotobf|bcf": {
+  "cos_to_none_mean": {
+   "mean": 0.9663,
+   "sd": 0.0036,
+   "n": 5
+  },
+  "family_acc": {
+   "mean": 0.8463,
+   "sd": 0.0175,
+   "n": 5
+  },
+  "n": {
+   "mean": 5470.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "n_ref_pairs": {
+   "mean": 1347.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "recall": {
+   "mean": 0.892,
+   "sd": 0.0073,
+   "n": 5
+  }
+ },
+ "iotobf|constenc": {
+  "cos_to_none_mean": {
+   "mean": 0.9655,
+   "sd": 0.0036,
+   "n": 5
+  },
+  "family_acc": {
+   "mean": 0.6068,
+   "sd": 0.0619,
+   "n": 5
+  },
+  "n": {
+   "mean": 887.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "n_ref_pairs": {
+   "mean": 809.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "recall": {
+   "mean": 0.6392,
+   "sd": 0.0159,
+   "n": 5
+  }
+ },
+ "iotobf|fla": {
+  "cos_to_none_mean": {
+   "mean": null,
+   "sd": null,
+   "n": 0
+  },
+  "family_acc": {
+   "mean": 0.9271,
+   "sd": 0.0132,
+   "n": 5
+  },
+  "n": {
+   "mean": 787.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "n_ref_pairs": {
+   "mean": null,
+   "sd": null,
+   "n": 0
+  },
+  "recall": {
+   "mean": 0.9886,
+   "sd": 0.0079,
+   "n": 5
+  }
+ },
+ "iotobf|flat": {
+  "cos_to_none_mean": {
+   "mean": 0.9744,
+   "sd": 0.0026,
+   "n": 5
+  },
+  "family_acc": {
+   "mean": 0.5553,
+   "sd": 0.0518,
+   "n": 5
+  },
+  "n": {
+   "mean": 378.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "n_ref_pairs": {
+   "mean": 330.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "recall": {
+   "mean": 0.7646,
+   "sd": 0.0368,
+   "n": 5
+  }
+ },
+ "iotobf|fmerge": {
+  "cos_to_none_mean": {
+   "mean": 0.9566,
+   "sd": 0.0032,
+   "n": 5
+  },
+  "family_acc": {
+   "mean": 0.6198,
+   "sd": 0.06,
+   "n": 5
+  },
+  "n": {
+   "mean": 564.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "n_ref_pairs": {
+   "mean": 536.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "recall": {
+   "mean": 0.6667,
+   "sd": 0.0238,
+   "n": 5
+  }
+ },
+ "iotobf|mba": {
+  "cos_to_none_mean": {
+   "mean": 0.9679,
+   "sd": 0.0034,
+   "n": 5
+  },
+  "family_acc": {
+   "mean": 0.6128,
+   "sd": 0.0616,
+   "n": 5
+  },
+  "n": {
+   "mean": 1131.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "n_ref_pairs": {
+   "mean": 1075.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "recall": {
+   "mean": 0.6654,
+   "sd": 0.0205,
+   "n": 5
+  }
+ },
+ "iotobf|none": {
+  "cos_to_none_mean": {
+   "mean": null,
+   "sd": null,
+   "n": 0
+  },
+  "family_acc": {
+   "mean": 0.6125,
+   "sd": 0.0548,
+   "n": 5
+  },
+  "n": {
+   "mean": 285.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "n_ref_pairs": {
+   "mean": null,
+   "sd": null,
+   "n": 0
+  },
+  "recall": {
+   "mean": 0.6632,
+   "sd": 0.0229,
+   "n": 5
+  }
+ },
+ "iotobf|sdiff": {
+  "cos_to_none_mean": {
+   "mean": 0.9663,
+   "sd": 0.0036,
+   "n": 5
+  },
+  "family_acc": {
+   "mean": 0.6129,
+   "sd": 0.0559,
+   "n": 5
+  },
+  "n": {
+   "mean": 589.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "n_ref_pairs": {
+   "mean": 540.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "recall": {
+   "mean": 0.639,
+   "sd": 0.0197,
+   "n": 5
+  }
+ },
+ "iotobf|shield": {
+  "cos_to_none_mean": {
+   "mean": 0.9696,
+   "sd": 0.0032,
+   "n": 5
+  },
+  "family_acc": {
+   "mean": 0.6158,
+   "sd": 0.0588,
+   "n": 5
+  },
+  "n": {
+   "mean": 214.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "n_ref_pairs": {
+   "mean": 214.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "recall": {
+   "mean": 0.7028,
+   "sd": 0.0213,
+   "n": 5
+  }
+ },
+ "iotobf|split": {
+  "cos_to_none_mean": {
+   "mean": 0.9715,
+   "sd": 0.0032,
+   "n": 5
+  },
+  "family_acc": {
+   "mean": 0.8732,
+   "sd": 0.0177,
+   "n": 5
+  },
+  "n": {
+   "mean": 572.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "n_ref_pairs": {
+   "mean": 120.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "recall": {
+   "mean": 0.9147,
+   "sd": 0.0068,
+   "n": 5
+  }
+ },
+ "iotobf|strenc": {
+  "cos_to_none_mean": {
+   "mean": 0.9362,
+   "sd": 0.0042,
+   "n": 5
+  },
+  "family_acc": {
+   "mean": 0.5476,
+   "sd": 0.0927,
+   "n": 5
+  },
+  "n": {
+   "mean": 1178.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "n_ref_pairs": {
+   "mean": 1075.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "recall": {
+   "mean": 0.507,
+   "sd": 0.1145,
+   "n": 5
+  }
+ },
+ "iotobf|sub": {
+  "cos_to_none_mean": {
+   "mean": 0.9664,
+   "sd": 0.0035,
+   "n": 5
+  },
+  "family_acc": {
+   "mean": 0.844,
+   "sd": 0.0187,
+   "n": 5
+  },
+  "n": {
+   "mean": 3244.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "n_ref_pairs": {
+   "mean": 810.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "recall": {
+   "mean": 0.8977,
+   "sd": 0.0073,
+   "n": 5
+  }
+ },
+ "iotobf|vcall": {
+  "cos_to_none_mean": {
+   "mean": 0.9577,
+   "sd": 0.0043,
+   "n": 5
+  },
+  "family_acc": {
+   "mean": 0.6325,
+   "sd": 0.0495,
+   "n": 5
+  },
+  "n": {
+   "mean": 562.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "n_ref_pairs": {
+   "mean": 534.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "recall": {
+   "mean": 0.6633,
+   "sd": 0.0246,
+   "n": 5
+  }
+ },
+ "iotobf|vm": {
+  "cos_to_none_mean": {
+   "mean": 0.9442,
+   "sd": 0.0055,
+   "n": 5
+  },
+  "family_acc": {
+   "mean": 0.607,
+   "sd": 0.0544,
+   "n": 5
+  },
+  "n": {
+   "mean": 779.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "n_ref_pairs": {
+   "mean": 692.0,
+   "sd": 0.0,
+   "n": 5
+  },
+  "recall": {
+   "mean": 0.5936,
+   "sd": 0.0202,
+   "n": 5
+  }
+ }
+}

@@ -1,0 +1,244 @@
+{
+ "figure": "g17_confusion",
+ "size_in": [
+  5.48,
+  2.25
+ ],
+ "git": "0a75b47594b3bf227283af58cb33fdcb212385ad",
+ "work": "$WORK",
+ "generator": "src/full/paper/g17_*.py",
+ "shows": "row-normalised family confusion (gafgyt, mirai, tsunami) of F-ss, F-pp, F-sp, F-ps and the reliability of their top-label probability, random-split test, 5 seeds pooled",
+ "sources": [
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s0/xeval-2/preds.jsonl.gz",
+  "$WORK/runs/2026-12-05-2157-xv-f-srand-jv3-s1/xeval-2/preds.jsonl.gz",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s2/xeval-2/preds.jsonl.gz",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s3/xeval-2/preds.jsonl.gz",
+  "$WORK/runs/2026-12-05-2158-xv-f-srand-jv3-s4/xeval-2/preds.jsonl.gz"
+ ],
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "pooled": "5 seeds pooled",
+ "def": "val-chosen model per task (mean val macro-F1 over seeds); reliability: 10 equal-width bins, bins with >= 20 predictions drawn; ECE over all bins",
+ "values": {
+  "F-ss": {
+   "model": "lgbm",
+   "row_normalised": {
+    "gafgyt": {
+     "gafgyt": 0.9008,
+     "mirai": 0.097,
+     "tsunami": 0.0022
+    },
+    "mirai": {
+     "gafgyt": 0.0191,
+     "mirai": 0.9808,
+     "tsunami": 0.0001
+    },
+    "tsunami": {
+     "gafgyt": 0.0,
+     "mirai": 0.0,
+     "tsunami": 1.0
+    }
+   },
+   "counts_pooled": {
+    "gafgyt": {
+     "gafgyt": 4878,
+     "mirai": 525,
+     "tsunami": 12
+    },
+    "mirai": {
+     "gafgyt": 267,
+     "mirai": 13726,
+     "tsunami": 2
+    },
+    "tsunami": {
+     "gafgyt": 0,
+     "mirai": 0,
+     "tsunami": 90
+    }
+   },
+   "n_per_seed": 3900,
+   "ece": 0.037595,
+   "reliability": {
+    "conf": [
+     0.545302,
+     0.662849,
+     0.742248,
+     0.864264,
+     0.998909
+    ],
+    "acc": [
+     0.785714,
+     0.767857,
+     0.653333,
+     0.534722,
+     0.964553
+    ]
+   },
+   "n_pooled": 19500,
+   "share_conf_ge_0.9": 0.980872
+  },
+  "F-pp": {
+   "model": "lgbm",
+   "row_normalised": {
+    "gafgyt": {
+     "gafgyt": 0.9949,
+     "mirai": 0.0027,
+     "tsunami": 0.0023
+    },
+    "mirai": {
+     "gafgyt": 0.3088,
+     "mirai": 0.6882,
+     "tsunami": 0.0029
+    },
+    "tsunami": {
+     "gafgyt": 0.0,
+     "mirai": 0.0,
+     "tsunami": 1.0
+    }
+   },
+   "counts_pooled": {
+    "gafgyt": {
+     "gafgyt": 2542,
+     "mirai": 7,
+     "tsunami": 6
+    },
+    "mirai": {
+     "gafgyt": 105,
+     "mirai": 234,
+     "tsunami": 1
+    },
+    "tsunami": {
+     "gafgyt": 0,
+     "mirai": 0,
+     "tsunami": 55
+    }
+   },
+   "n_per_seed": 590,
+   "ece": 0.036108,
+   "reliability": {
+    "conf": [
+     0.999204
+    ],
+    "acc": [
+     0.966999
+    ]
+   },
+   "n_pooled": 2950,
+   "share_conf_ge_0.9": 0.986102
+  },
+  "F-sp": {
+   "model": "lgbm",
+   "row_normalised": {
+    "gafgyt": {
+     "gafgyt": 0.9871,
+     "mirai": 0.0106,
+     "tsunami": 0.0023
+    },
+    "mirai": {
+     "gafgyt": 0.1971,
+     "mirai": 0.8,
+     "tsunami": 0.0029
+    },
+    "tsunami": {
+     "gafgyt": 0.0,
+     "mirai": 0.0,
+     "tsunami": 1.0
+    }
+   },
+   "counts_pooled": {
+    "gafgyt": {
+     "gafgyt": 2522,
+     "mirai": 27,
+     "tsunami": 6
+    },
+    "mirai": {
+     "gafgyt": 67,
+     "mirai": 272,
+     "tsunami": 1
+    },
+    "tsunami": {
+     "gafgyt": 0,
+     "mirai": 0,
+     "tsunami": 55
+    }
+   },
+   "n_per_seed": 590,
+   "ece": 0.030277,
+   "reliability": {
+    "conf": [
+     0.9992
+    ],
+    "acc": [
+     0.97085
+    ]
+   },
+   "n_pooled": 2950,
+   "share_conf_ge_0.9": 0.988475
+  },
+  "F-ps": {
+   "model": "cproto",
+   "row_normalised": {
+    "gafgyt": {
+     "gafgyt": 0.9542,
+     "mirai": 0.0425,
+     "tsunami": 0.0033
+    },
+    "mirai": {
+     "gafgyt": 0.0984,
+     "mirai": 0.9002,
+     "tsunami": 0.0014
+    },
+    "tsunami": {
+     "gafgyt": 0.0,
+     "mirai": 0.0,
+     "tsunami": 1.0
+    }
+   },
+   "counts_pooled": {
+    "gafgyt": {
+     "gafgyt": 5167,
+     "mirai": 230,
+     "tsunami": 18
+    },
+    "mirai": {
+     "gafgyt": 1377,
+     "mirai": 12598,
+     "tsunami": 20
+    },
+    "tsunami": {
+     "gafgyt": 0,
+     "mirai": 0,
+     "tsunami": 90
+    }
+   },
+   "n_per_seed": 3900,
+   "ece": 0.278992,
+   "reliability": {
+    "conf": [
+     0.383155,
+     0.458369,
+     0.568583,
+     0.6298,
+     0.756158,
+     0.834812
+    ],
+    "acc": [
+     0.561644,
+     0.694969,
+     0.924621,
+     0.927104,
+     0.881467,
+     0.990812
+    ]
+   },
+   "n_pooled": 19500,
+   "share_conf_ge_0.9": 0.0
+  }
+ },
+ "note": "panel titles: test units per seed"
+}

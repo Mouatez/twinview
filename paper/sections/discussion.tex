@@ -1,0 +1,67 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Applications}
+\paragraph{Sandbox triage and linking.}
+A sandbox feed gives many pcaps whose binary is not at hand, for example traffic from a honeypot or an IDS alert.
+\sys ranks the binaries of a collection for such a pcap; the right binary is in the top 10 for about half of the queries without any C2 indicator.
+The reverse query gives an analyst the expected traffic of a new binary before it runs. Both queries are nearest-neighbour searches over fixed vectors, so a standard similarity index such as FAISS~\cite{johnson2021faiss} scales them to millions of samples.
+The ranking quality depends on the size of the gallery (Fig.~\ref{fig:scaling}). With 10 random malware binaries of any ISA as distractors, the MRR is 0.86; with \num{1000}, 0.35; with \num{30000}, 0.05. The frozen encoder stays below 0.18 at every size.
+A deployment should therefore first narrow the gallery, for example to the ISA of the pcap, a time window or a predicted family, and then rank.
+
+\begin{figure}[!tbp]
+  \centering
+  \begin{minipage}[c]{0.5\linewidth}
+    \includegraphics[width=\linewidth]{g21_scaling}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.46\linewidth}
+    \caption{Retrieval degrades smoothly with the gallery size and stays far above the frozen encoder. Run$\rightarrow$binary MRR against the number of distractor binaries of any ISA (5 seeds). A gallery that the analyst narrows first, for example to the ISA of the pcap, keeps the MRR high.}
+    \label{fig:scaling}
+  \end{minipage}
+  \Description{A falling curve of retrieval quality against gallery size, far above the frozen encoder.}
+\end{figure}
+
+\paragraph{Attribution without antivirus labels.}
+Almost a quarter of our paired binaries are unknown to VirusTotal.
+For these samples, a family from the $k$-NN of the shared space agrees with public YARA rules in 98\,\% of the cases.
+Because the space is shared, a family label that an analyst gives to one run also labels the binaries near it, and the reverse.
+This turns a small set of labelled traffic into labels for a large static collection.
+
+\paragraph{A defence pattern for language-model detectors.}
+The two causes of the evasion, pooling over all content and a shared text budget, are not specific to IoT malware.
+Any detector that renders a sample as one text and pools one embedding has them.
+The group-max design and its search-free bound transfer to such detectors. Score the groups apart and take the maximum. Then count the samples for which a group that the attacker cannot edit already decides.
+
+\subsection{Limitations}
+\label{sec:limits}
+\paragraph{Labels and families.}
+AVClass2 gives a family for \num{7122} paired binaries, and three families cover 99\,\% of them (gafgyt \num{4984}, mirai \num{1923}, tsunami 166).
+The family results therefore describe the large Linux botnet families. Rare families enter only the open-set tests (\S\ref{sec:rq5}), where we measure novelty and not attribution.
+The clean-label analysis (\S\ref{sec:rq3}) shows that part of the remaining error is label noise, so the true error of the model can be lower or higher than the reported one.
+
+\paragraph{One sandbox, short runs.}
+All runs come from one QEMU sandbox with a 30-minute capture~\cite{torabi2020inferring}, and only \num{4557} of \num{10668} binaries make traffic beyond the noise filter.
+The network results thus describe active runs of this sandbox. A sandbox with other network access (for example, a live C2 or a sinkhole) can change the endpoint group, which carries most of the network attribution (Fig.~\ref{fig:polar}).
+
+\paragraph{The link is a ranking aid.}
+An MRR of 0.25 means that about half of the queries do not find their partner in the top 10.
+A link from \sys is evidence for an analyst, not proof. We do not claim that it can replace a shared indicator when one exists; the C2 string match is stronger when the C2 address is not masked.
+
+\paragraph{The benign side.}
+Benign data comes from one firmware corpus and has no traffic.
+The vendor holdout (\S\ref{sec:rq4}) and the matched test set limit the risk that the detector learns the corpus. They cannot exclude benign software outside firmware images, such as packages that a user installs on a router.
+
+\paragraph{The attacker.}
+The bound of \S\ref{sec:defence} holds for add-only attackers. With strip and header edits, the bound grows to 16.7\,\%, and an attacker who rewrites the code of the binary is outside our threat model.
+On the network side, we test only dummy flows.
+
+\paragraph{Ethics.}
+We do not execute any sample. All pcaps come from an existing sandbox data set~\cite{torabi2020inferring} and serve as offline data.
+We release hashes, labels and masked texts, but no binaries and no raw pcaps. The released texts are the masked texts that the model reads, so they hold no C2 address.
+
+\subsection{Future work}
+\label{sec:future}
+(1)~A second benign source, and benign traffic from real IoT devices, would allow a traffic-only detector and a network-side defence; the network view in this work has no benign traffic.
+(2)~A campaign definition from shared code instead of shared C2 addresses would let \sys link in-the-wild samples to known campaigns. At a precision of 0.9, the current C2-based campaigns link few in-the-wild samples.
+(3)~Training with cut traffic would make early detection from the first packets a design goal; today \Fpp with the first 10 packets is 0.72, against 0.90 with all packets.
+(4)~The group-max idea can combine with certified training~\cite{gibert2023certified} to cover removal edits (strip, header) with a proof, and with a network-side group detector against dummy flows.

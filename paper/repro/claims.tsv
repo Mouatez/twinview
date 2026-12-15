@@ -1,0 +1,47 @@
+id	tex	printed	source	locator	scale	note
+n_paired	sections/intro.tex	10668	paper/shared/tables/t2_dataset.md	md:paired malware (pcap v2)|2#1	1	paired binaries
+n_runs	sections/intro.tex	14972	paper/shared/tables/t2_dataset.md	md:paired malware (pcap v2)|2#2	1	sandbox runs
+n_iotmal	sections/data.tex	72777	paper/shared/tables/t2_dataset.md	md:iotmal (static malware)|2	1	static-only malware after dedup
+n_iotfw	sections/data.tex	117206	paper/shared/tables/t2_dataset.md	md:iotfw benign (exec pool)|2	1	firmware executables
+r_sp	sections/intro.tex	0.25	paper/shared/tables/t3_main.md	md:Ours: jina + LoRA, one space (5 seeds)|2	1	S-rand R s->p MRR
+r_ps	figs/overview_tikz.tex	0.28	paper/shared/tables/t3_main.md	md:Ours: jina + LoRA, one space (5 seeds)|3	1	S-rand R p->s MRR
+bl_r_sp		0.24	paper/shared/tables/t3_main.md	md:Frozen jina + CCA (5)|2	1	best non-contrastive baseline
+bl_r_ps		0.26	paper/shared/tables/t3_main.md	md:Frozen jina + CCA (5)|3	1	
+f_sp	sections/intro.tex	0.92	paper/shared/tables/t3_main.md	md:Ours: jina + LoRA, one space (5 seeds)|9	1	F-sp
+f_ps	sections/intro.tex	0.88	paper/shared/tables/t3_main.md	md:Ours: jina + LoRA, one space (5 seeds)|10	1	F-ps
+cca_sp	figs/overview_tikz.tex	0.69	paper/shared/tables/t3_main.md	md:Frozen jina + CCA (5)|9	1	
+cca_ps	figs/overview_tikz.tex	0.49	paper/shared/tables/t3_main.md	md:Frozen jina + CCA (5)|10	1	
+dps_f1	sections/intro.tex	0.998	paper/shared/tables/t3_main.md	md:Ours: jina + LoRA, one space (5 seeds)|6	1	pcap-only threshold
+matched_auroc	sections/results.tex	1.000	paper/shared/tables/t7_shortcut.md	md:Ours, matched test units|4	1	shortcut-matched test
+aut_t0			paper/shared/tables/t10_aut.md	md:| F-ss ||2	1	helper
+aut_t2			paper/shared/tables/t10_aut.md	md:| F-ss ||4	1	helper
+aut_t3			paper/shared/tables/t10_aut.md	md:| F-ss ||5	1	helper
+gpu_t2			paper/shared/tables/t10_aut.md	md:GPU-h|4	1	helper
+gpu_t3			paper/shared/tables/t10_aut.md	md:GPU-h|5	1	helper
+drift_gain	sections/intro.tex	92		expr:(v['aut_t2']-v['aut_t0'])/(v['aut_t3']-v['aut_t0'])	100	T2 share of the T3 gain
+drift_cost	sections/intro.tex	39		expr:v['gpu_t2']/v['gpu_t3']	100	T2 GPU-h share
+asr_a1	sections/robust.tex	56	paper/shared/tables/t12_defence.md	md:none (E31 D-ss)|7	100	A1 @256 plain
+asr_a3	sections/intro.tex	74	paper/shared/tables/t12_defence.md	md:none (E31 D-ss)|9	100	A3 @256 plain
+d1g_a1		2	paper/shared/tables/t12_defence.md	md:D1g max over groups|7	100	A1 @256 D1g
+d1g_a3		6	paper/shared/tables/t12_defence.md	md:D1g max over groups|9	100	A3 @256 D1g
+d1g_f1	sections/robust.tex	0.993	paper/shared/tables/t12_defence.md	md:D1g max over groups|2	1	clean F1
+bound	sections/intro.tex	10	docs/full/full/e31.json	json:defences|d1g_bound|bound_add_only|mean	100	search-free bound
+bound_a3	sections/robust.tex	16.7	docs/full/full/e31.json	json:defences|d1g_bound|bound_a3|mean	100	
+leaky_r	sections/intro.tex	0.64	paper/shared/tables/t6_ablation.md	md:L leaky (no masks)|8	1	MRR without masks
+l3_r	sections/intro.tex	0.72	paper/shared/tables/t3_main.md	md:L3 C2 string match|2	1	C2 string match
+x0_r	sections/intro.tex	0.04	paper/shared/tables/t3_main.md	md:Frozen jina, no training|2	1	frozen encoder
+pool_n	sections/intro.tex	100206	docs/full/full/f5c_f5_f-srand-jv3.json	json:metrics|E11/n_neg|mean	1	firmware pool
+pool_tpr	sections/intro.tex	0.999	docs/full/full/f5c_f5_f-srand-jv3.json	json:metrics|E11/lr/TPR@0.1%FPR|mean	1	TPR at 0.1 % FPR
+pool_tpr01	sections/results.tex	0.952	docs/full/full/f5c_f5_f-srand-jv3.json	json:metrics|E11/lr/TPR@0.01%FPR|mean	1	TPR at 0.01 % FPR
+pool_prec1	sections/results.tex	0.951	docs/full/full/f5c_f5_f-srand-jv3.json	json:metrics|E11/lr/cal/prec@0.01|mean	1	precision at 1 % prevalence
+pool_prec01	sections/results.tex	0.681	docs/full/full/f5c_f5_f-srand-jv3.json	json:metrics|E11/lr/cal/prec@0.001|mean	1	precision at 0.1 % prevalence
+yara	sections/intro.tex	98	paper/shared/tables/t8_vtunk.md	md:kNN family = YARA family|4	100	VT-unknown kNN = YARA
+yara_avc	sections/results.tex	97.4	paper/shared/tables/t8_vtunk.md	md:YARA family = AVClass family|4	100	rule check
+ari	figs/overview_tikz.tex	0.66	docs/full/full/f5c_f5_f-srand-jv3.json	json:metrics|cluster/ours/agreement/ARI_static_vs_network|mean	1	Fig. 1 (c)
+ari_frozen	figs/overview_tikz.tex	0.18	docs/full/full/f5c_f5_f-srand-jv3.json	json:metrics|cluster/frozen/agreement/ARI_static_vs_network|mean	1	
+aut_t0_txt	sections/robust.tex	0.215	paper/shared/tables/t10_aut.md	md:| F-ss ||2	1	drift text
+aut_t3_txt	sections/robust.tex	0.424	paper/shared/tables/t10_aut.md	md:| F-ss ||5	1	
+case_a_own	sections/results.tex	0.947	paper/shared/extra/cases.md	md:487ef0de5c7d71967d7647e7e5e206cc_293307006|1	1	Table 5 case A: own run is the nearest test run
+case_b_static	sections/results.tex	0.99	paper/shared/extra/cases.md	md:e6baf2dc9b0a|1	1	Table 5 case B: nearest mirai binaries
+case_e_fw	sections/results.tex	0.97	paper/shared/extra/cases.md	md:bd12d627ee78|1	1	Table 5 case E: nearest firmware binary
+case_e_run	sections/results.tex	0.70	paper/shared/extra/cases.md	md:a41b730743a9992ba5024103f9e6d9e1_024823918|1	1	Table 5 case E: nearest malware run

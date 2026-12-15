@@ -1,0 +1,80 @@
+\documentclass[acmsmall,review]{acmart}
+\acmJournal{TOPS}
+\acmYear{2026}
+\setcopyright{none}
+\acmDOI{}
+
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc,shapes.geometric,shapes.misc,decorations.pathreplacing}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\usepackage{subcaption}
+\usepackage{wrapfig}
+\usepackage{siunitx}
+\sisetup{group-separator={\,},group-minimum-digits=4}
+\usepackage{xspace}
+\usepackage[most]{tcolorbox}
+
+\graphicspath{{figs/}{shared/figs/}{shared/extra/}}
+
+% Let floats sit close to their first reference.
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.85}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\dblfloatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\setcounter{dbltopnumber}{3}
+
+\input{macros}
+
+\begin{document}
+
+\title[Linking IoT Malware Binaries to Their Network Traffic]{Linking IoT Malware Binaries to Their Network Traffic: Leak-Free Contrastive Embeddings for Attribution and Robust Detection}
+
+\author{ElMouatez Billah Karbab}
+\email{mouatez@karbab.net}
+\affiliation{\institution{Joaan Bin Jassim Academy for Defence Studies}\city{Al-Khor}\country{Qatar}}
+
+\input{sections/abstract}
+
+\begin{CCSXML}
+<ccs2012>
+<concept><concept_id>10002978.10002997.10002998</concept_id><concept_desc>Security and privacy~Malware and its mitigation</concept_desc><concept_significance>500</concept_significance></concept>
+<concept><concept_id>10002978.10003014.10003017</concept_id><concept_desc>Security and privacy~Mobile and wireless security</concept_desc><concept_significance>300</concept_significance></concept>
+<concept><concept_id>10010147.10010257.10010293.10010294</concept_id><concept_desc>Computing methodologies~Neural networks</concept_desc><concept_significance>300</concept_significance></concept>
+</ccs2012>
+\end{CCSXML}
+\ccsdesc[500]{Security and privacy~Malware and its mitigation}
+\ccsdesc[300]{Security and privacy~Mobile and wireless security}
+\ccsdesc[300]{Computing methodologies~Neural networks}
+
+\keywords{IoT malware, contrastive learning, cross-view retrieval, code language models, malware attribution, concept drift, adversarial robustness}
+
+\maketitle
+
+\input{sections/intro}
+\input{sections/background}
+\input{sections/related}
+\input{sections/method}
+\input{sections/data}
+\input{sections/results}
+\input{sections/robust}
+\input{sections/discussion}
+\input{sections/conclusion}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\appendix
+\input{sections/appendix}
+
+\end{document}
