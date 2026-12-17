@@ -18,7 +18,7 @@ keywords:
   - code language models
   - malware attribution
 preferred-citation:
-  type: unpublished
+  type: article
   title: "Linking IoT Malware Binaries to Their Network Traffic: Leak-Free Contrastive Embeddings for Attribution and Robust Detection"
   authors:
     - family-names: Karbab
@@ -26,5 +26,5 @@ preferred-citation:
       email: mouatez@karbab.net
       affiliation: "Joaan Bin Jassim Academy for Defence Studies, Al-Khor, Qatar"
   year: 2026
-  notes: "Manuscript (no DOI yet)."
-  url: "https://github.com/Mouatez/twinview/blob/main/paper/main.pdf"
+  journal: "arXiv preprint arXiv:2612.25906"
+  url: "https://arxiv.org/abs/2612.25906"

@@ -2,7 +2,7 @@
 
 This repository holds the code, the nix environments, the paper sources and the figures of the paper:
 
-> ElMouatez Billah Karbab. *Linking IoT Malware Binaries to Their Network Traffic: Leak-Free Contrastive Embeddings for Attribution and Robust Detection.* Manuscript, 2026 (no DOI yet). PDF: [`paper/main.pdf`](https://github.com/Mouatez/twinview/blob/main/paper/main.pdf).
+> ElMouatez Billah Karbab. *Linking IoT Malware Binaries to Their Network Traffic: Leak-Free Contrastive Embeddings for Attribution and Robust Detection.* arXiv:2612.25906, 2026. arXiv: <https://arxiv.org/abs/2612.25906>. Hugging Face paper page: <https://huggingface.co/papers/2612.25906>. PDF: <https://arxiv.org/pdf/2612.25906>. The LaTeX sources are in [`paper/`](paper/).
 
 TwinView writes the static view (ELF binary) and the network view (sandbox pcap) of an IoT malware sample as structured text.
 One code language model (`jinaai/jina-code-embeddings-0.5b` with LoRA) embeds both texts into one space.
@@ -90,7 +90,9 @@ Use `CITATION.cff`, or this BibTeX entry:
   author = {Karbab, ElMouatez Billah},
   title  = {Linking {IoT} Malware Binaries to Their Network Traffic: Leak-Free Contrastive Embeddings for Attribution and Robust Detection},
   year   = {2026},
-  note   = {Manuscript},
-  url    = {https://github.com/Mouatez/twinview/blob/main/paper/main.pdf}
+  note   = {arXiv preprint arXiv:2612.25906},
+  eprint = {2612.25906},
+  archivePrefix = {arXiv},
+  url    = {https://arxiv.org/abs/2612.25906}
 }
 ```
